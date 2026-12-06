@@ -9,7 +9,7 @@ export default defineConfig({
     starlight({
       title: 'basetime',
       description:
-        'Official documentation for basetime — client hub, 5-stage CRM pipeline, 90-day client portals, scheduling, auto-time tracking, signed estimates, invoicing, live reports, teams, webhooks, and MCP AI tools.',
+        'Official documentation for basetime — client hub, 5-stage CRM pipeline, 90-day client portals, scheduling, auto-time tracking, signed estimates, invoicing, live reports, teams, webhooks, MCP OAuth 2.1, and API tokens.',
       favicon: '/favicon.svg',
       head: [
         {
@@ -213,7 +213,7 @@ export default defineConfig({
           label: 'Developers & API',
           items: [
             {
-              label: 'API Tokens & MCP AI Tools',
+              label: 'MCP OAuth 2.1 & API Tokens',
               slug: 'developers/api-tokens-and-mcp',
             },
             {

@@ -1,22 +1,62 @@
 ---
-title: API Tokens & MCP AI Tools
-description: Authenticate with scoped bt_* API tokens on paid plans at POST https://app.baseti.me/api/mcp over JSON-RPC 2.0 across 15 team-permissioned workspace and CRM tools.
+title: MCP OAuth 2.1 & API Tokens
+description: Connect Claude, ChatGPT, Claude Code, Cursor, VS Code, and scripts to https://app.baseti.me/api/mcp over Streamable HTTP JSON-RPC 2.0 using one-click OAuth 2.1 + DCR or scoped bt_* API tokens across 15 team-permissioned tools.
 ---
 
 import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
-basetime provides a native **Model Context Protocol (MCP)** endpoint over HTTP JSON-RPC 2.0 so AI assistants (such as Claude Desktop or Cursor) and automation scripts can read and update workspace and CRM records securely using scoped `bt_*` API tokens.
+basetime provides a native, stateless **Model Context Protocol (MCP)** endpoint over Streamable HTTP JSON-RPC 2.0 at `https://app.baseti.me/api/mcp` with two authentication methods:
+
+- **One-click OAuth 2.1 + PKCE (`S256`) + Dynamic Client Registration (DCR)** — Connect **Claude** (Web & Desktop) and **ChatGPT** using a custom MCP connector URL with automatic discovery and interactive workspace consent.
+- **Scoped `bt_*` API tokens** — Authenticate **Claude Code**, **Cursor**, **VS Code**, **n8n/Make**, and custom automation scripts with explicit `read` and/or `write` bearer tokens.
 
 ## Endpoint & Authentication
 
-- **Endpoint:** `POST https://app.baseti.me/api/mcp` (`GET` returns `405`)
-- **Protocol version:** `2024-11-05` (JSON-RPC 2.0 — supports `initialize`, `notifications/initialized` returning `204`, `ping`, `tools/list`, and `tools/call`)
-- **Authentication:** `Authorization: Bearer bt_<token>`
-- **Plan requirement:** **Active paid subscription required** — workspaces on the cardless 30-day free trial or with lapsed/canceled subscriptions receive `403` (JSON-RPC `-32003`)
-- **Content-Type:** `application/json` (requests without `application/json` return `415`)
-- **Limits:** `65,536` bytes (`64 KB`) max request body (`413` if exceeded); **`60` calls per minute per API token** (`429` with `Retry-After: 60` when exceeded); up to **50 active API tokens** per workspace
+- **Endpoint & Transport:** `https://app.baseti.me/api/mcp` over stateless Streamable HTTP JSON-RPC 2.0:
+  - `POST` handles JSON-RPC requests (`Content-Type: application/json`; requests without `application/json` return `415`).
+  - `GET` returns `401` when unauthenticated or `405` when authenticated (SSE streaming is not offered).
+  - `DELETE` returns `405`.
+  - `OPTIONS` returns `204` with MCP CORS headers.
+- **Supported MCP protocol versions:** `2025-06-18` (default), `2025-03-26`, and `2024-11-05` (negotiated via `initialize` and the `MCP-Protocol-Version` header).
+- **JSON-RPC methods:** `initialize`, `notifications/initialized` (and any `notifications/*`, returning HTTP `202` with an empty body), `ping`, `tools/list`, and `tools/call`.
+- **Authentication:** OAuth 2.1 Bearer access token (via PKCE `S256`, DCR, and consent at `https://app.baseti.me/oauth/consent`) **or** scoped `bt_*` API token (`Authorization: Bearer bt_<token>`).
+- **RFC 9728 Discovery & `401` Challenge:**
+  - Unauthenticated `POST` or `GET` requests to `/api/mcp` return HTTP `401` with `WWW-Authenticate: Bearer resource_metadata="https://app.baseti.me/.well-known/oauth-protected-resource"` (exposed via `Access-Control-Expose-Headers`).
+  - Protected Resource Metadata endpoints (`GET https://app.baseti.me/.well-known/oauth-protected-resource` and `GET https://app.baseti.me/.well-known/oauth-protected-resource/api/mcp`) return:
+    - `resource`: `"https://app.baseti.me/api/mcp"`
+    - `authorization_servers`: `["https://rewascpiidsslerpjyng.supabase.co/auth/v1"]`
+    - `scopes_supported`: `["openid", "email", "profile", "offline_access"]`
+    - `bearer_methods_supported`: `["header"]`
+    - `resource_documentation`: `"https://docs.baseti.me/developers/api-tokens-and-mcp/"`
+- **Plan requirement:** **Active paid subscription required** — workspaces on the cardless 30-day free trial or with lapsed/canceled plans receive HTTP `403` (JSON-RPC `-32003`) for both OAuth 2.1 connections and `bt_*` API tokens.
+- **Limits:** `65,536` bytes (`64 KB`) max request body (`413` if exceeded); **`60` calls per minute per bearer token** (`429` with `Retry-After: 60` when exceeded); up to **50 active `bt_*` API tokens** per workspace.
 
-## Creating & Revoking Scoped API Tokens
+## Connecting with OAuth 2.1 (Claude & ChatGPT)
+
+basetime supports **one-click OAuth 2.1 custom MCP connector authentication** for **Claude** (Web & Desktop) and **ChatGPT**—you add `https://app.baseti.me/api/mcp` directly as a custom connector URL without manually creating client IDs, secrets, or `bt_*` tokens.
+
+<Steps>
+
+1. **Add `https://app.baseti.me/api/mcp` as a custom MCP connector**
+
+   In **Claude** (Web or Desktop) or **ChatGPT**, add `https://app.baseti.me/api/mcp` as a custom MCP connector URL. The client automatically discovers basetime's authorization server via RFC 9728 (`/.well-known/oauth-protected-resource`) and registers itself via Dynamic Client Registration (DCR).
+
+2. **Sign in and approve consent**
+
+   Sign in to your basetime workspace when prompted and review and approve the requested access on `https://app.baseti.me/oauth/consent` (requires an **active paid subscription**; unavailable during the cardless 30-day free trial).
+
+3. **Manage or revoke connected AI apps anytime**
+
+   Connected OAuth 2.1 AI apps appear under **Settings → Integrations → Webhooks & API → Connected AI Apps (OAuth 2.1)**. Clicking disconnect/revoke immediately terminates active sessions—and revocation remains available even if a subscription lapses.
+
+</Steps>
+
+- **OAuth 2.1 security & scope binding:** Connections enforce **PKCE (`S256`)**, Dynamic Client Registration, strict `client_id` and **RFC 8707 `resource`/`aud`** validation, and live session revocation checks on every request.
+- **OIDC scopes & workspace RBAC:** Standard OIDC scopes (`openid`, `email`, `profile`, `offline_access`) grant MCP read/write access bounded strictly by the authenticated user's live workspace role and granular Team RBAC permissions.
+
+## Creating & Revoking Scoped `bt_*` API Tokens
+
+Use scoped `bt_*` API tokens for **Claude Code**, **Cursor**, **VS Code**, **n8n/Make**, and custom automation scripts that expect a static bearer token.
 
 <Steps>
 
@@ -38,9 +78,9 @@ basetime provides a native **Model Context Protocol (MCP)** endpoint over HTTP J
 
 ## Team Roles & Permission Enforcement
 
-In team workspaces, non-leaders need the **Manage integrations** permission to create or use API tokens and can only view and revoke their **own** tokens (Team Leaders manage all workspace tokens). Removing a teammate or revoking **Manage integrations** invalidates their tokens immediately.
+Permission rules apply identically to **both OAuth 2.1 connections and `bt_*` API tokens**. In team workspaces, non-leaders need the **Manage integrations** permission to connect OAuth 2.1 AI apps or create and use `bt_*` API tokens. Non-leaders can only view and revoke their **own** `bt_*` tokens and **Connected AI Apps (OAuth 2.1)**, while Team Leaders manage all workspace `bt_*` tokens (and workspace webhooks remain Leader-only). Removing a teammate or revoking **Manage integrations** immediately blocks their `/api/mcp` requests across both OAuth 2.1 sessions and `bt_*` tokens.
 
-Every `/api/mcp` request re-checks the token owner's active account status, team membership, role, assigned projects, and granular permissions—a token never grants access beyond what that teammate is authorized to read or modify:
+Every `/api/mcp` request re-checks the authenticated user's active account status, team membership, role, assigned projects, and granular permissions—neither an OAuth 2.1 session nor a `bt_*` token ever grants access beyond what that teammate is authorized to read or modify:
 
 - **Team Leader only:** `create_client` and modifying `contactEmail` via `update_client`.
 - **`manage_projects`:** Required for `create_task` (scoped to assigned projects and clients).
@@ -50,6 +90,8 @@ Every `/api/mcp` request re-checks the token owner's active account status, team
 - **`view_team_time`:** Without it, non-leaders only see their own time entries in `budget_status` and `unbilled_summary`.
 
 ## All 15 MCP Tools
+
+Every tool returned by `tools/list` publishes a human-readable `title` and MCP tool `annotations` (`readOnlyHint`, `destructiveHint: false`, `idempotentHint`, `openWorldHint: false`): **8 read tools** (`readOnlyHint: true`) and **7 non-destructive write tools** (`readOnlyHint: false`, `destructiveHint: false`). The **Scope** column indicates the required `bt_*` token scope (`read` or `write`); OAuth 2.1 sessions grant read/write access bounded by the user's live workspace role and Team RBAC permissions.
 
 ### Workspace, Tasks, Time & Billing Tools (7 Tools)
 
@@ -78,15 +120,24 @@ Every `/api/mcp` request re-checks the token owner's active account status, team
 
 ## Outbound Webhooks from MCP Mutations
 
-Mutating MCP tools (`create_task`, `log_time`, `create_client`, `update_client`, `create_opportunity`, and `update_opportunity_stage`) emit corresponding workspace [outbound webhooks](/developers/webhooks/) on a best-effort basis with `"source": "mcp"` inside `data`.
+Mutating MCP tools (`create_task`, `log_time`, `create_client`, `update_client`, `create_opportunity`, and `update_opportunity_stage`) emit corresponding workspace [outbound webhooks](/developers/webhooks/) on a best-effort basis with `"source": "mcp"` inside `data` whether called via OAuth 2.1 or `bt_*` API tokens.
 
 <Aside type="tip">
   If an automation consumes basetime webhooks and also calls `/api/mcp`, inspect `data.source === "mcp"` in incoming payloads to avoid infinite feedback loops.
 </Aside>
 
-## Quick Test with `curl`
+## Quick Test & Client Configuration
 
 <Tabs>
+  <TabItem label="RFC 9728 discovery">
+```bash
+# Inspect Protected Resource Metadata
+curl -sS https://app.baseti.me/.well-known/oauth-protected-resource
+
+# Unauthenticated requests return 401 with WWW-Authenticate resource_metadata
+# curl -i https://app.baseti.me/api/mcp
+```
+  </TabItem>
   <TabItem label="initialize">
 ```bash
 curl -sS https://app.baseti.me/api/mcp \
@@ -97,7 +148,7 @@ curl -sS https://app.baseti.me/api/mcp \
     "id": 1,
     "method": "initialize",
     "params": {
-      "protocolVersion": "2024-11-05",
+      "protocolVersion": "2025-06-18",
       "capabilities": {},
       "clientInfo": { "name": "my-client", "version": "1.0.0" }
     }
@@ -109,6 +160,7 @@ curl -sS https://app.baseti.me/api/mcp \
 curl -sS https://app.baseti.me/api/mcp \
   -H "Authorization: Bearer $BASETIME_API_TOKEN" \
   -H "Content-Type: application/json" \
+  -H "MCP-Protocol-Version: 2025-06-18" \
   -d '{
     "jsonrpc": "2.0",
     "id": 2,
@@ -122,6 +174,7 @@ curl -sS https://app.baseti.me/api/mcp \
 curl -sS https://app.baseti.me/api/mcp \
   -H "Authorization: Bearer $BASETIME_API_TOKEN" \
   -H "Content-Type: application/json" \
+  -H "MCP-Protocol-Version: 2025-06-18" \
   -d '{
     "jsonrpc": "2.0",
     "id": 3,
@@ -134,5 +187,21 @@ curl -sS https://app.baseti.me/api/mcp \
     }
   }'
 ```
+  </TabItem>
+  <TabItem label="Client JSON (Cursor / Claude Code)">
+```json
+{
+  "mcpServers": {
+    "basetime": {
+      "type": "http",
+      "url": "https://app.baseti.me/api/mcp",
+      "headers": {
+        "Authorization": "Bearer bt_your_token_here"
+      }
+    }
+  }
+}
+```
+*For Claude (Web & Desktop) and ChatGPT custom connectors, enter `https://app.baseti.me/api/mcp` directly without headers—OAuth 2.1 discovery and DCR run automatically.*
   </TabItem>
 </Tabs>

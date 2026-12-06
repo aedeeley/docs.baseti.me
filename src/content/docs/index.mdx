@@ -1,10 +1,10 @@
 ---
 title: basetime Documentation
-description: Complete user, team, and developer documentation for basetime — clients, CRM pipeline, 90-day portals, scheduling, time tracking, signed estimates, invoicing, live reports, webhooks, and MCP AI tools.
+description: Complete user, team, and developer documentation for basetime — clients, CRM pipeline, 90-day portals, scheduling, time tracking, signed estimates, invoicing, live reports, webhooks, MCP OAuth 2.1, and API tokens.
 template: splash
 hero:
   title: All your client work, documented.
-  tagline: Everything you need to run clients, portals, projects, schedules, time tracking, signed estimates, invoices, teams, webhooks, and MCP tools in one focused workspace.
+  tagline: Everything you need to run clients, portals, projects, schedules, time tracking, signed estimates, invoices, teams, webhooks, and MCP OAuth 2.1 AI tools in one focused workspace.
   image:
     html: '<div class="bt-hero-stage"><img src="/screens/today.webp" alt="basetime Today command center showing KPI strip, Schedule, Focus timer, Up next, and command bar (fictional sample workspace data)" width="1280" height="800" loading="eager" decoding="async" /></div>'
   actions:
@@ -49,9 +49,9 @@ import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
     [Teams & Permissions](/teams-customization/teams-and-permissions/) &middot; [Themes & Accessibility](/teams-customization/themes-and-accessibility/)
   </Card>
   <Card title="Developers, Pricing & Security" icon="padlock">
-    Connect AI assistants using 15 scoped MCP tools, verify HMAC-SHA256 webhooks across 15 events, and inspect security, RLS, and commercial terms.
+    Connect Claude, ChatGPT, and developer tools via one-click OAuth 2.1 or scoped `bt_*` API tokens across 15 MCP tools, verify HMAC-SHA256 webhooks across 15 events, and inspect security, RLS, and commercial terms.
 
-    [API Tokens & MCP Tools](/developers/api-tokens-and-mcp/) &middot; [Pricing & Trial](/reference/pricing-plans-and-refunds/)
+    [MCP OAuth 2.1 & API Tokens](/developers/api-tokens-and-mcp/) &middot; [Pricing & Trial](/reference/pricing-plans-and-refunds/)
   </Card>
 </CardGrid>
 
@@ -79,8 +79,8 @@ import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
     href="/billing-reports/estimates-and-esignatures/"
   />
   <LinkCard
-    title="API Tokens & 15 MCP AI Tools"
-    description="Authenticate with bt_* tokens at /api/mcp over JSON-RPC 2.0 to read and update clients, pipeline deals, tasks, and time."
+    title="MCP OAuth 2.1, API Tokens & 15 AI Tools"
+    description="Connect Claude and ChatGPT with one-click OAuth 2.1 + DCR or authenticate Cursor, Claude Code, and scripts with bt_* tokens at /api/mcp over Streamable HTTP JSON-RPC 2.0."
     href="/developers/api-tokens-and-mcp/"
   />
   <LinkCard

@@ -24,7 +24,7 @@ Every teammate holds one of three base roles, customizable with granular permiss
 | **Manager** | Assigned projects & scoped operational control | Manages assigned projects and tasks; optionally granted timesheet approval, budget visibility, or invoicing permissions |
 | **Member** | Assigned work & personal time recording | Views assigned clients/projects/tasks and logs their own time; never sees private billing/rates unless explicitly granted |
 
-Granular permissions (such as **Manage invoices**, **Client communication**, **Manage integrations**—allowing non-leaders to manage their own API/MCP tokens while keeping workspace webhooks leader-only—viewing team reports, publishing shared reports, approving full-week timesheets, and viewing project hour budgets) are enforced both in the UI and at the API/PostgreSQL Row-Level Security layer.
+Granular permissions (such as **Manage invoices**, **Client communication**, **Manage integrations**—allowing non-leaders to connect OAuth 2.1 AI apps and manage their own personal `bt_*` API/MCP tokens while keeping workspace webhooks leader-only—viewing team reports, publishing shared reports, approving full-week timesheets, and viewing project hour budgets) are enforced both in the UI and at the API/PostgreSQL Row-Level Security layer.
 
 ## Inviting Teammates & Managing Seat Capacity
 
@@ -43,7 +43,7 @@ Granular permissions (such as **Manage invoices**, **Client communication**, **M
 
 3. **Removing members or transferring ownership**
 
-   - Removing a member stops active recording, revokes workspace access, and unassigns incomplete tasks while preserving historical time and work attribution.
+   - Removing a member stops active recording, revokes workspace access (immediately invalidating OAuth 2.1 MCP access and personal `bt_*` API tokens), and unassigns incomplete tasks while preserving historical time and work attribution.
    - Leaders can transfer workspace ownership to another member under **Team → Settings & plan** (or **Settings → Team**) while preserving the active subscription, payment method, and client portal links (leaders must transfer ownership before deleting their own user identity).
 
 </Steps>

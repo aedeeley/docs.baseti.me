@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting & FAQ
-description: Quick answers for missing navigation tabs, scheduled blocks not appearing in Reports, locked timesheets or signed estimates, missing currency values, expired 90-day portals, and mobile usage.
+description: Quick answers for missing navigation tabs, scheduled blocks not appearing in Reports, locked timesheets or signed estimates, missing currency values, expired 90-day portals, MCP OAuth 2.1 / API errors, and mobile usage.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -56,6 +56,19 @@ Portal links remain active for **90 days**. When a link expires:
 ### What happens when I disconnect Google or Outlook Calendar?
 
 Disconnecting under **Settings → Integrations** immediately revokes and deletes stored OAuth refresh tokens on basetime servers without deleting your basetime projects or time history. Any imported Google events that you edited in basetime retain a durable local copy.
+
+---
+
+### How do I connect or revoke Claude or ChatGPT with MCP OAuth 2.1?
+
+On any active paid plan, add `https://app.baseti.me/api/mcp` as a custom MCP connector URL in **Claude** (Web or Desktop) or **ChatGPT**, then sign in to basetime and approve access at `https://app.baseti.me/oauth/consent`—RFC 9728 discovery, PKCE (`S256`), and Dynamic Client Registration (DCR) run automatically without creating a `bt_*` token. To disconnect an app, open **Settings → Integrations → Webhooks & API → Connected AI Apps (OAuth 2.1)** and revoke it to terminate active sessions immediately (available even if a subscription lapses). See [MCP OAuth 2.1 & API Tokens](/developers/api-tokens-and-mcp/) for details.
+
+---
+
+### Why am I getting `401` or `403` errors from `/api/mcp`?
+
+- **`401 Unauthorized`:** Expected for unauthenticated RFC 9728 discovery probes (`WWW-Authenticate: Bearer resource_metadata="https://app.baseti.me/.well-known/oauth-protected-resource"`), or when your OAuth 2.1 session or `bt_*` API token has expired or been revoked. Reconnect the custom connector in your AI client or generate a new `bt_*` token.
+- **`403 Forbidden` (JSON-RPC `-32003`):** MCP access requires an **active paid subscription** (cardless 30-day free trials and lapsed/canceled plans are blocked) and valid Team RBAC permissions—non-leaders need **Manage integrations** to call `/api/mcp`, plus tool-specific permissions such as `manage_projects`, `view_budgets`, `client_communication`, or Team Leader status for `create_client` and `contactEmail` updates.
 
 ---
 
