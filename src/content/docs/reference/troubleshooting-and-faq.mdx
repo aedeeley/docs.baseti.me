@@ -18,7 +18,7 @@ Check three places:
 
 ### Why isn't a scheduled meeting or work block showing up in Reports or Invoice time import?
 
-basetime separates **planned schedule items** (`Event` and `Work`) from **worked time** (`Time` / `kind = time`) so future meetings or canceled blocks never inflate client bills.
+basetime separates **planned schedule items** (`Event` and `Work`) from **worked time** (**Time**) so future meetings or canceled blocks never inflate client bills.
 
 - Open the block on **Schedule**: either switch its type to **Time** to log actual hours, or keep it as an **Event**/**Work** block and enable **Auto track** so elapsed hours record automatically.
 - Adding **Auto track** to a block that is already in the past? Confirm the prompt in the editor to record those past elapsed hours.
@@ -46,7 +46,7 @@ In **Reports**, billable monetary totals are calculated from each **Client's cur
 
 ### What happens if a Client Portal link expires after 90 days?
 
-Portal links remain active for **90 days** (`PORTAL_LIFETIME_MS = 90 days`). When a link expires:
+Portal links remain active for **90 days**. When a link expires:
 
 - **Self-service client renewal:** If the client opens an expired link and has an email address on file, the expired page offers a **Request fresh link** button that emails a new 90-day portal URL directly to them.
 - **Leader renewal or rotation:** Inside **Client Hub → Client access**, the workspace leader can click **Renew**, **Replace link** (which immediately revokes older URLs), or **Send portal invite** anytime.

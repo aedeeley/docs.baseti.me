@@ -21,7 +21,7 @@ While running, a compact **Running timer bar** remains visible (including above 
 
 ### 2. Automatic Recording from Scheduled Blocks
 
-Enable **Auto track** on any scheduled `Event` or `Work` calendar block so elapsed work records automatically as a `Time` entry (`kind = time`):
+Enable **Auto track** on any scheduled `Event` or `Work` calendar block so elapsed work records automatically as a **Time** entry:
 
 - **Background accuracy:** A server-side worker reconciles elapsed authorized time every minute even when your browser tab is closed, using a per-plan cursor so historical edits never duplicate or regenerate already recorded time.
 - **Manual timer precedence:** If you start a manual Focus timer during an auto-tracked block, automatic recording pauses cleanly with zero overlapping double-counted entries, then resumes cleanly when you stop.
@@ -42,5 +42,5 @@ Working on a flight or in spotty reception? basetime's Progressive Web App (PWA)
 - **Team approval lock:** When a team workspace enables weekly Monday–Sunday timesheet approvals, entries inside a submitted or approved week lock in the database (including imports and automatic recording) until an authorized approver returns or reopens the week.
 
 <Aside type="tip">
-  Remember: only **Time** entries (`kind = time`) appear in **Reports**, **Team budgets**, and **Invoice → Import unbilled time**. Planned meetings or work blocks without **Auto track** never inflate client bills.
+  Remember: only **Time** entries appear in **Reports**, **Team budgets**, and **Invoice → Import unbilled time**. Planned meetings or work blocks without **Auto track** never inflate client bills.
 </Aside>

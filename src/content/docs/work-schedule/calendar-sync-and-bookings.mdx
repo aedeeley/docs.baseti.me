@@ -17,7 +17,7 @@ Connect **Google Calendar** or **Microsoft Outlook Calendar** under **Settings â
 
 ## Importing `.ics` Files (Apple Calendar & More)
 
-Need a one-off or periodic import from **Apple Calendar** or another `.ics` feed? Use **Import `.ics`** (`POST /api/ical/import`) on Schedule to parse and bring standard iCalendar events onto your calendar.
+Need a one-off or periodic import from **Apple Calendar** or another `.ics` feed? Use **Import `.ics`** on Schedule to parse and bring standard iCalendar events onto your calendar.
 
 ## Public Booking Links (`/book/<id>`)
 
@@ -41,7 +41,7 @@ Open **Schedule â†’ Booking links** (`/calendar?bookings=1`) to create shareable
 
    When a guest submits their name, email, phone number, and optional notes:
    - basetime rechecks Schedule, all other booking links owned by the host, connected Google/Outlook calendars, and saved Holidays in a race-safe transaction.
-   - Confirmed reservations add a meeting onto the host's Schedule, give the guest an `.ics` calendar download, and (when `auto_create_lead` is enabled) automatically match an existing client or create a new `lead` client + CRM opportunity.
+   - Confirmed reservations add a meeting onto the host's Schedule, give the guest an `.ics` calendar download, and (when automatic lead creation is enabled) automatically match an existing client or create a new lead client + CRM opportunity.
 
 </Steps>
 

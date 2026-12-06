@@ -9,19 +9,19 @@ import { Aside, Steps } from '@astrojs/starlight/components';
 
 ## How 90-Day Portal Links Work
 
-Every generated portal link stays active for **90 days** (`PORTAL_LIFETIME_MS = 90 * 86400000`). Inside **Client Hub → Client access** (restricted to the workspace owner/team leader on team accounts), you can:
+Every generated portal link stays active for **90 days**. Inside **Client Hub → Client access** (restricted to the workspace owner/team leader on team accounts), you can:
 
 - **Create & Copy link:** Generate a cryptographic bearer link (`/client-portal/...`) stored hashed in the database.
 - **Send portal invite:** Email the link directly to your client (when outbound email is configured).
 - **Preview client view:** Inspect the exact client-facing portal experience before sharing.
 - **Renew, Replace, or Disable:** Extend a link for another 90 days, rotate the link (immediately invalidating older links and previously sent email URLs), or disable portal access altogether.
-- **Self-service expiry renewal:** If a 90-day link expires while a client tries to open it, the expired portal page lets the client request a fresh 90-day link (`POST /api/clients/portal/renew`), which emails a new link to the client's email on file.
+- **Self-service expiry renewal:** If a 90-day link expires while a client tries to open it, the expired portal page lets the client request a fresh 90-day link, which emails a new link to the client's email on file.
 
 ## Selective Project & Task Sharing
 
 Portals never expose your entire backlog by default. Under **Client access**, choose exactly which projects and tasks are shared on that client's portal:
 
-- Share specific active projects, milestones, and client-facing next steps (`client_next_step`).
+- Share specific active projects, milestones, and client-facing next steps.
 - Keep internal preparation tasks, drafts, and private projects invisible until you are ready.
 
 ## Information Requests & Response-to-Task Conversion
@@ -46,14 +46,14 @@ Structured **Information Requests** keep client decisions and asset collection o
 
 ## Strict Portal Privacy Boundary
 
-basetime enforces strict column-level and server-side filtering (`portalData()`) so internal CRM and operational records can never leak into a client portal:
+basetime enforces strict column-level and server-side filtering so internal CRM and operational records can never leak into a client portal:
 
 | Visible in Client Portal | Always Hidden / Private |
 | :--- | :--- |
-| Shared `message` thread entries | Private notes (`kind = 'note'`) |
-| Shared projects, tasks & `client_next_step` | Manual `call`, `meeting`, and `email_log` touchpoints & system events |
-| Issued estimates, invoices & payment links (excluding drafts/voids) | Multi-stakeholder `client_contacts`, `crm_opportunities`, `tags`, `custom_fields`, `lead_source` |
-| Shared `project_deliverables`, embeds & versions | `next_follow_up_*`, `billing_address`, `tax_id`, and other clients |
+| Shared client messages | Private internal notes |
+| Shared projects, tasks & client next steps | Manual call, meeting, and email touchpoints & internal system events |
+| Issued estimates, invoices & payment links (excluding drafts/voids) | Internal stakeholder contacts, CRM opportunities, tags, custom fields & lead source |
+| Shared project deliverables, embeds & versions | Follow-up dates/notes, internal billing addresses, tax IDs, and other clients |
 | Information requests & client submissions | Unshared projects/tasks, internal task notes, hourly rates, recorded time entries, and project budgets |
 
 <Aside type="note">

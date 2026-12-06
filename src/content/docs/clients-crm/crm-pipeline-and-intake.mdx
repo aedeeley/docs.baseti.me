@@ -16,8 +16,8 @@ basetime integrates lead capture and opportunity tracking directly into **Work â
 
 ## Directory, Pipeline & Intake Views
 
-- **Directory:** Filter clients by relationship status (`All`, `Active`, `Leads`, `Past`), `Follow-ups due`, `Quiet` (active clients with no `last_activity_at` within 30 days), assigned team `owner_user_id`, or `tags` (up to 20 tags per client). Search across client names, contact names/emails, `lead_source`, `next_follow_up_note`, and tags, and sort by follow-up due date, recent activity, name, or last updated.
-- **Pipeline:** Visualizes up to **500 opportunities** (`MAX_OPPORTUNITIES = 500`) across five stages:
+- **Directory:** Filter clients by relationship status (`All`, `Active`, `Leads`, `Past`), `Follow-ups due`, `Quiet` (active clients with no recorded activity within 30 days), assigned team owner, or tags (up to 20 tags per client). Search across client names, contact names/emails, lead source, follow-up note, and tags, and sort by follow-up due date, recent activity, name, or last updated.
+- **Pipeline:** Visualizes up to **500 opportunities** across five stages:
   1. `Inquiry`
   2. `Discovery`
   3. `Proposal`
@@ -29,7 +29,7 @@ basetime integrates lead capture and opportunity tracking directly into **Work â
 
 Every pipeline card supports drag-and-drop and accessible `<select>` stage controls, per-stage counts, currency-grouped totals, open-pipeline totals (`Inquiry` + `Discovery` + `Proposal`), `No next step` warnings, linked projects/estimates/owners, and one-click **Create estimate** shortcuts:
 
-- **Inbound leads from Intake & Bookings:** Public intake submissions and booking pages (when `auto_create_lead` is enabled) automatically match existing clients by email (including secondary `client_contacts` emails) or create a new `lead` client with `lead_source` set to `intake` or `booking`, log a timeline activity, and open an `Inquiry` or `Discovery` opportunity.
+- **Inbound leads from Intake & Bookings:** Public intake submissions and booking pages (when automatic lead creation is enabled) automatically match existing clients by email (including secondary stakeholder contact emails) or create a new lead client with lead source set to Intake or Booking, log a timeline activity, and open an `Inquiry` or `Discovery` opportunity.
 - **Sending an estimate:** Automatically advances an open `Inquiry` or `Discovery` opportunity for that client to `Proposal`.
 - **Winning a deal:** Moving an opportunity to `Won`â€”or having a client sign an estimateâ€”automatically marks the opportunity won, logs a system timeline activity, and promotes a `lead` client to `active`.
 
