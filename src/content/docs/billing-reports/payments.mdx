@@ -1,0 +1,45 @@
+---
+title: Payments, Stripe & PayPal
+description: Accept online invoice payments via Stripe Connect (1% capped at $10), attach seller-managed PayPal links ($0 basetime fee), or log partial and offline payments.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+basetime gives you flexible ways to collect client invoice payments—whether online via Stripe Checkout, through your own PayPal link, or offline via ACH/check/cash.
+
+## Payment Options & Platform Fee Schedule
+
+| Method | Client Experience | basetime Platform Fee |
+| :--- | :--- | :--- |
+| **Stripe Connect** | Direct Stripe-hosted Checkout (card, ACH, and Stripe-supported local methods) right from the invoice link | **1% capped at $10 USD** per online payment (**$0** on charges under $10 USD; **$0** for grandfathered Founding/pre-rollout accounts) |
+| **PayPal Invoice Link (Manual)** | **Open PayPal invoice** button linking to a PayPal invoice you create | **$0 basetime fee** (standard PayPal fees apply) |
+| **Offline / Manual Ledger** | Record full or partial **Bank transfer**, **Cash**, **Check**, **PayPal**, or **Other** payments | **$0 basetime fee** |
+
+*(Standard Stripe processing fees apply directly through your connected Stripe account. Card numbers and security codes execute strictly on Stripe-hosted surfaces and never touch basetime servers.)*
+
+## Setting Up Stripe Connect or PayPal
+
+<Steps>
+
+1. **Connect Stripe for built-in Checkout**
+
+   Open **Settings → Business** (from the bottom-left user popup or **Billing → Invoices**), click **Connect Stripe**, and complete Stripe Connect onboarding. Once verified, eligible issued invoices automatically show online Stripe Checkout and update to **Paid** automatically via cryptographically verified webhooks.
+
+2. **Attach a PayPal link per invoice (optional)**
+
+   Create an invoice inside PayPal matching the currency and amount due, then open your basetime invoice and paste the PayPal customer link into the **PayPal invoice (manual)** card. Attaching a PayPal link replaces the Stripe button on that invoice so clients see one clear checkout path.
+
+3. **Record manual or partial payments**
+
+   Click **Record payment** on any issued invoice to log full or partial payments via **Bank transfer**, **Cash**, **Check**, **PayPal invoice**, or **Other**, with payment date and optional reference note. Partial payments automatically recalculate the remaining balance due.
+
+</Steps>
+
+## Payouts, Refunds, Disputes & Sales Tax
+
+- **Payouts & refunds:** Client funds settle directly into your connected Stripe account. Inspect payout schedules, issue client refunds, and respond to chargebacks directly inside your **Stripe Dashboard** (linked from **Settings → Business**). Note that basetime's 1% capped platform fee on Stripe Checkout is non-refundable if an invoice charge is later refunded.
+- **Taxes & seller responsibility:** You are the seller/merchant of record for client invoices—configure applicable tax rates on line items and invoices based on your business requirements.
+
+<Aside type="note">
+  Holding a completion balance on an invoice? Online checkout and recorded payments exclude items marked **At project completion** until you click **Release completion payment** on that invoice.
+</Aside>

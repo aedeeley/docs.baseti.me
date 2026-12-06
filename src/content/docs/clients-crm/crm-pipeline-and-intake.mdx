@@ -1,0 +1,38 @@
+---
+title: CRM Pipeline & Intake Forms
+description: Track leads across basetime's 5-stage opportunity pipeline, capture website leads via public intake forms, and convert won deals directly into active client projects.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import ScreenFrame from '../../../components/ScreenFrame.astro';
+
+basetime integrates lead capture and opportunity tracking directly into **Work → Clients**, switching cleanly between three sub-views—**Directory**, **Pipeline**, and **Intake**—so leads flow straight into projects, schedules, estimates, and invoices without copying data across apps.
+
+<ScreenFrame
+  src="/screens/pipeline.webp"
+  alt="CRM Opportunity Pipeline board showing five deal stages, values, expected close dates, and client directory"
+  caption="5-stage CRM Opportunity Pipeline showing per-stage deal counts, currency-grouped values, and next-step indicators."
+/>
+
+## Directory, Pipeline & Intake Views
+
+- **Directory:** Filter clients by relationship status (`All`, `Active`, `Leads`, `Past`), `Follow-ups due`, `Quiet` (active clients with no `last_activity_at` within 30 days), assigned team `owner_user_id`, or `tags` (up to 20 tags per client). Search across client names, contact names/emails, `lead_source`, `next_follow_up_note`, and tags, and sort by follow-up due date, recent activity, name, or last updated.
+- **Pipeline:** Visualizes up to **500 opportunities** (`MAX_OPPORTUNITIES = 500`) across five stages:
+  1. `Inquiry`
+  2. `Discovery`
+  3. `Proposal`
+  4. `Won`
+  5. `Lost`
+- **Intake:** Build shareable public lead-intake forms (`/intake/...`) to qualify inbound inquiries directly into your CRM.
+
+## Automated Deal Lifecycle
+
+Every pipeline card supports drag-and-drop and accessible `<select>` stage controls, per-stage counts, currency-grouped totals, open-pipeline totals (`Inquiry` + `Discovery` + `Proposal`), `No next step` warnings, linked projects/estimates/owners, and one-click **Create estimate** shortcuts:
+
+- **Inbound leads from Intake & Bookings:** Public intake submissions and booking pages (when `auto_create_lead` is enabled) automatically match existing clients by email (including secondary `client_contacts` emails) or create a new `lead` client with `lead_source` set to `intake` or `booking`, log a timeline activity, and open an `Inquiry` or `Discovery` opportunity.
+- **Sending an estimate:** Automatically advances an open `Inquiry` or `Discovery` opportunity for that client to `Proposal`.
+- **Winning a deal:** Moving an opportunity to `Won`—or having a client sign an estimate—automatically marks the opportunity won, logs a system timeline activity, and promotes a `lead` client to `active`.
+
+<Aside type="note" title="Lightweight CRM by design">
+  basetime's CRM is intentionally focused on client-work pipelines. It does **not** include a visual multi-step workflow/automation builder, two-way Gmail/IMAP inbox synchronization, mass email marketing drip campaigns, or probability-weighted revenue forecasting. For automated integrations when leads or deals change, see [Outbound Webhooks & HMAC](/developers/webhooks/) and [API Tokens & MCP AI Tools](/developers/api-tokens-and-mcp/).
+</Aside>

@@ -1,0 +1,78 @@
+---
+title: Troubleshooting & FAQ
+description: Quick answers for missing navigation tabs, scheduled blocks not appearing in Reports, locked timesheets or signed estimates, missing currency values, expired 90-day portals, and mobile usage.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Quick solutions to the most common workspace questions.
+
+### Why don't I see Billing, Team, or another section in my navigation?
+
+Check three places:
+1. **Navigation layout:** Click **Edit layout** in the navigation rail (or open **Settings → Navigation**) to confirm the destination wasn't hidden or reordered.
+2. **Team role permissions:** On a team workspace, **Billing** (`Estimates`, `Invoices`, `Payments`) only appears if your role includes **Manage invoices** permission, and **Reports** has its own permission toggle. Ask your Team Leader under **Team → Members**.
+3. **Quick Search fallback:** Even if a link is hidden from your rail, pressing <kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd> lets you jump straight to any permitted section.
+
+---
+
+### Why isn't a scheduled meeting or work block showing up in Reports or Invoice time import?
+
+basetime separates **planned schedule items** (`Event` and `Work`) from **worked time** (`Time` / `kind = time`) so future meetings or canceled blocks never inflate client bills.
+
+- Open the block on **Schedule**: either switch its type to **Time** to log actual hours, or keep it as an **Event**/**Work** block and enable **Auto track** so elapsed hours record automatically.
+- Adding **Auto track** to a block that is already in the past? Confirm the prompt in the editor to record those past elapsed hours.
+
+---
+
+### Why is a time entry, estimate, or invoice locked from editing?
+
+basetime locks records intentionally in two scenarios to protect payroll and contract integrity:
+
+- **Submitted or approved team timesheet:** Time entries inside a submitted or approved Monday–Sunday week lock in the database. Ask an authorized approver in **Team → Timesheets** to click **Return** or **Reopen** (with a reason) for that specific week.
+- **Signed estimates & linked invoices:** Once a client signs an estimate via 6-digit email OTP, line items, optional add-ons, and child schedule amounts lock under the **SHA-256 scope fingerprint**. Create a new **Estimate** or **Change Order** for additional scope rather than editing the signed contract.
+
+---
+
+### Why does my Report show accurate hours, but `$0` or blank dollar values?
+
+In **Reports**, billable monetary totals are calculated from each **Client's current hourly rate and currency** (not historical invoice overrides):
+
+1. Check that the recorded time entries are linked to the right **Client**.
+2. Open that client in **Work → Clients** and confirm a positive **Hourly rate** and **Currency** are saved.
+3. Open **Filters** inside **Reports** and verify billable value display isn't toggled off, then click **Generate report** to refresh. *(Multi-currency clients always display separate totals per currency without silent conversion.)*
+
+---
+
+### What happens if a Client Portal link expires after 90 days?
+
+Portal links remain active for **90 days** (`PORTAL_LIFETIME_MS = 90 days`). When a link expires:
+
+- **Self-service client renewal:** If the client opens an expired link and has an email address on file, the expired page offers a **Request fresh link** button that emails a new 90-day portal URL directly to them.
+- **Leader renewal or rotation:** Inside **Client Hub → Client access**, the workspace leader can click **Renew**, **Replace link** (which immediately revokes older URLs), or **Send portal invite** anytime.
+
+---
+
+### What happens when I disconnect Google or Outlook Calendar?
+
+Disconnecting under **Settings → Integrations** immediately revokes and deletes stored OAuth refresh tokens on basetime servers without deleting your basetime projects or time history. Any imported Google events that you edited in basetime retain a durable local copy.
+
+---
+
+### Why does Interactive Demo say changes are read-only?
+
+The public Interactive Demo ([baseti.me/demo](https://baseti.me/demo)) mounts an isolated, read-only sample workspace populated with fictional *Juniper Studio* / *Cedar & Finch Architecture* data so anyone can explore every view without signing up. To save your own clients, schedules, and invoices, start a free 30-day trial at [app.baseti.me](https://app.baseti.me/signup).
+
+---
+
+### Which browsers are supported, and how do I use basetime on mobile?
+
+basetime supports modern desktop and mobile browsers (Chrome, Safari, Firefox, Edge). On narrow mobile screens:
+
+- The left sidebar automatically shifts to a **bottom navigation bar** (matching your custom destination order).
+- Tap **More** at the bottom-right to reach **Quick Search**, **Settings**, **Help & FAQ**, and your **Account menu**.
+- Installable PWA caching queues timer start/stop actions offline and syncs automatically when connectivity returns.
+
+<Aside type="tip">
+  Still stuck? Reach out via [baseti.me/contact](https://baseti.me/contact) or email **info@baseti.me** (or **info@pri5m.com** for account billing, refunds, and privacy requests).
+</Aside>

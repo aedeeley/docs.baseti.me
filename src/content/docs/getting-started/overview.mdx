@@ -1,0 +1,48 @@
+---
+title: Workspace Overview
+description: How basetime connects clients, CRM pipeline, projects, schedule, time tracking, billing, reports, and team collaboration in one focused workspace.
+---
+
+import ScreenFrame from '../../../components/ScreenFrame.astro';
+import ThemeDiagram from '../../../components/ThemeDiagram.astro';
+
+**basetime** brings client relationships, project delivery, scheduling, time tracking, signed estimates, invoicing, live reporting, and team collaboration into one connected workspace—replacing separate CRM, Kanban, calendar, timer, e-signature, and billing tools with a single source of truth.
+
+<ThemeDiagram
+  lightSrc="/diagrams/readme-workflow-light.svg"
+  darkSrc="/diagrams/readme-workflow-dark.svg"
+  alt="Connected client lifecycle from booking and onboarding through proposals, delivery, time tracking, and billing"
+  caption="Connected client lifecycle inside basetime: every lead, project, scheduled block, recorded hour, and invoice shares the same underlying records."
+/>
+
+## Main Workspace Areas
+
+Every primary workflow lives in a predictable destination inside the left navigation rail (or optional horizontal top navigation):
+
+| Destination | What Lives There | Key Workflows |
+| :--- | :--- | :--- |
+| **Today** | Command Center & daily hub | Live KPIs, `Needs attention` queue, `Today's agenda`, `Focus timer`, `Cash flow & billing`, `Project health`, `My tasks`, and `Scratchpad` |
+| **Schedule** | Calendar, timers & booking links | Day, 5-day, and Month views, automatic time recording, Google & Outlook Calendar sync, `.ics` imports, recurring holidays, and `/book/<id>` links |
+| **Work (Manage)** | Clients, Projects & Tasks | Client `Directory`, 5-stage `Pipeline`, public `Intake` forms, 360&deg; Client Hub, 90-day client portals, versioned deliverables, and Board/List/Table tasks |
+| **Billing** | Estimates, Invoices & Payments | Interactive estimates with email OTP e-signatures, multi-currency invoices (165 currencies), retainers, expenses, Stripe Connect (1% capped at $10), and PayPal ($0) |
+| **Reports** | Live analytics & sharing | `Time`, `Margin & tax`, and `Pipeline` tabs, `Saved views`, CSV/PDF exports, and read-only `/reports/shared/<token>` snapshots |
+| **Team** | Multi-seat collaboration | `Members`, `Assignments`, Monday–Sunday `Timesheets`, `Budgets` (80%/100% alerts), `Settings`, and `Plan & seats` |
+
+<ScreenFrame
+  src="/screens/today.webp"
+  alt="basetime Today command center showing KPI strip, Schedule, Focus timer, Up next, and command bar"
+  caption="Today Command Center showing live metrics, scheduled blocks, focus timer, and quick navigation."
+/>
+
+## Supporting Surfaces
+
+- **Persistent Messages Dock:** Anchored at the bottom-right with **Inbox**, **Clients**, and **Alerts** tabs backed by real-time Cloudflare Durable Objects WebSockets, quoted replies, `@mentions`, and clickable work chips.
+- **Quick Search (`⌘K` / `Ctrl+K`):** Jump directly to any client, project, task, or setting, run quick actions, or search the built-in 15-category Help Center.
+- **User Popup & Settings:** Click your avatar in the bottom-left corner anytime to open **Settings** (Account, Business & White-Label, Integrations & Webhooks/MCP, Appearance & Accessibility) or replay the guided tutorial.
+- **Public & Client Surfaces:** Client portals (`/client-portal/...`), estimate signing links, invoice payment pages, intake forms (`/intake/...`), booking pages (`/book/<id>`), and shared reports (`/reports/shared/<token>`) never require your clients to create a basetime password or account.
+
+## Next Steps
+
+- Follow the [5-Minute Quickstart](/getting-started/quickstart/) to configure your first client, project, and invoice.
+- Learn keyboard shortcuts and layout controls in [Navigation & Shortcuts](/getting-started/navigation-and-shortcuts/).
+- Bringing an existing client list? Start with [Importing & Exporting Clients](/getting-started/importing-clients/).

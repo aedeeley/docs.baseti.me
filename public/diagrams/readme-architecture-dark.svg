@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 416" width="1200" height="416" role="img" aria-label="basetime system architecture and integrations diagram in dark mode">
+  <rect x="1" y="1" width="1198" height="414" rx="20" fill="#0D1117" stroke="#262B36" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="28" y="37" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#F1F5F9">Architecture &amp; Integrations</text>
+  <text x="28" y="59" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="500" fill="#94A3B8">Full-stack TypeScript workspace · Real-time WebSocket sync · Encrypted OAuth &amp; signed webhooks</text>
+
+  <rect x="960" y="21" width="212" height="32" rx="16" fill="#172554" stroke="#1E40AF" stroke-width="1" />
+  <text x="1066" y="41" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#60A5FA">Zero external data brokers</text>
+
+
+  <g transform="translate(28, 82)">
+    <rect x="0" y="0" width="268" height="276" rx="14" fill="#141923" stroke="#2A3140" stroke-width="1.25" />
+    <text x="16" y="24" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#60A5FA" letter-spacing="0.06em">01 · SURFACES</text>
+    <text x="16" y="45" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#F1F5F9">Workspace &amp; Portals</text>
+    <rect x="14" y="60" width="240" height="56" rx="9" fill="#1B2230" stroke="#2A3140" stroke-width="1" />
+    <text x="26" y="83" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#F1F5F9">Next.js 16 App Router</text>
+    <text x="26" y="101" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#94A3B8">React 19 · TypeScript · Server Actions</text>
+    <rect x="14" y="128" width="240" height="56" rx="9" fill="#1B2230" stroke="#2A3140" stroke-width="1" />
+    <text x="26" y="151" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#F1F5F9">90-Day Client Portals</text>
+    <text x="26" y="169" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="500" fill="#94A3B8">/client-portal/, /d/, /book/, /intake/, /reports/shared/</text>
+    <rect x="14" y="196" width="240" height="56" rx="9" fill="#1B2230" stroke="#2A3140" stroke-width="1" />
+    <text x="26" y="219" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#F1F5F9">Offline-Ready PWA</text>
+    <text x="26" y="237" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#94A3B8">Queued timer &amp; installable shell</text>
+  </g>
+  <line x1="300" y1="220" x2="315" y2="220" stroke="#64748B" stroke-width="1.6" stroke-dasharray="3 3" />
+  <path d="M311,216 L317,220 L311,224" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+
+  <g transform="translate(320, 82)">
+    <rect x="0" y="0" width="268" height="276" rx="14" fill="#141923" stroke="#2A3140" stroke-width="1.25" />
+    <text x="16" y="24" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#60A5FA" letter-spacing="0.06em">02 · EDGE &amp; REALTIME</text>
+    <text x="16" y="45" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#F1F5F9">API &amp; Live Sync</text>
+    <rect x="14" y="60" width="240" height="56" rx="9" fill="#1B2230" stroke="#2A3140" stroke-width="1" />
+    <text x="26" y="83" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#F1F5F9">Cloudflare Workers</text>
+    <text x="26" y="101" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#94A3B8">@opennextjs/cloudflare · Edge API</text>
+    <rect x="14" y="128" width="240" height="56" rx="9" fill="#1B2230" stroke="#2A3140" stroke-width="1" />
+    <text x="26" y="151" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#F1F5F9">Durable Objects Sync</text>
+    <text x="26" y="169" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#94A3B8">WebSockets · HMAC-SHA256 tickets</text>
+    <rect x="14" y="196" width="240" height="56" rx="9" fill="#1B2230" stroke="#2A3140" stroke-width="1" />
+    <text x="26" y="219" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#F1F5F9">Alerts &amp; Schedules</text>
+    <text x="26" y="237" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#94A3B8">Reminders &amp; recurring invoice jobs</text>
+  </g>
+  <line x1="592" y1="220" x2="607" y2="220" stroke="#64748B" stroke-width="1.6" stroke-dasharray="3 3" />
+  <path d="M603,216 L609,220 L603,224" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+
+  <g transform="translate(612, 82)">
+    <rect x="0" y="0" width="268" height="276" rx="14" fill="#141923" stroke="#2A3140" stroke-width="1.25" />
+    <text x="16" y="24" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#60A5FA" letter-spacing="0.06em">03 · DATA &amp; AUTH</text>
+    <text x="16" y="45" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#F1F5F9">Persistence &amp; Security</text>
+    <rect x="14" y="60" width="240" height="56" rx="9" fill="#1B2230" stroke="#2A3140" stroke-width="1" />
+    <text x="26" y="83" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#F1F5F9">Supabase PostgreSQL</text>
+    <text x="26" y="101" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#94A3B8">Row-Level Security (RLS) isolation</text>
+    <rect x="14" y="128" width="240" height="56" rx="9" fill="#1B2230" stroke="#2A3140" stroke-width="1" />
+    <text x="26" y="151" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#F1F5F9">Supabase Auth</text>
+    <text x="26" y="169" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#94A3B8">Google, Microsoft, GitHub, email &amp; OTP</text>
+    <rect x="14" y="196" width="240" height="56" rx="9" fill="#1B2230" stroke="#2A3140" stroke-width="1" />
+    <text x="26" y="219" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#F1F5F9">AES-GCM Token Vault</text>
+    <text x="26" y="237" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#94A3B8">Encrypted OAuth tokens &amp; secrets</text>
+  </g>
+  <line x1="884" y1="220" x2="899" y2="220" stroke="#64748B" stroke-width="1.6" stroke-dasharray="3 3" />
+  <path d="M895,216 L901,220 L895,224" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+
+  <g transform="translate(904, 82)">
+    <rect x="0" y="0" width="268" height="276" rx="14" fill="#141923" stroke="#2A3140" stroke-width="1.25" />
+    <text x="16" y="24" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#60A5FA" letter-spacing="0.06em">04 · INTEGRATIONS</text>
+    <text x="16" y="45" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#F1F5F9">Payments, AI &amp; Events</text>
+    <rect x="14" y="60" width="240" height="56" rx="9" fill="#1B2230" stroke="#2A3140" stroke-width="1" />
+    <text x="26" y="83" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#F1F5F9">Stripe &amp; PayPal</text>
+    <text x="26" y="101" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#94A3B8">Stripe 1% (max $10) · $0 manual/PayPal</text>
+    <rect x="14" y="128" width="240" height="56" rx="9" fill="#1B2230" stroke="#2A3140" stroke-width="1" />
+    <text x="26" y="151" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#F1F5F9">Calendars &amp; Email</text>
+    <text x="26" y="169" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#94A3B8">Google &amp; Outlook 2-way · Resend</text>
+    <rect x="14" y="196" width="240" height="56" rx="9" fill="#1B2230" stroke="#2A3140" stroke-width="1" />
+    <text x="26" y="219" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#F1F5F9">Webhooks &amp; MCP Server</text>
+    <text x="26" y="237" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#94A3B8">15 HMAC events · 15 MCP AI tools</text>
+  </g>
+
+  <!-- Bottom Security Bar -->
+  <rect x="28" y="372" width="1144" height="30" rx="8" fill="#111620" stroke="#2A3140" stroke-width="1" />
+  <text x="44" y="391" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#F1F5F9">Security boundaries:</text>
+  <text x="176" y="391" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#94A3B8">Strict Referrer-Policy on /client-portal/, /d/, /book/, /intake/, /reports/shared/ · Scoped REST &amp; MCP tokens · SHA-256 e-sign audit · Rate-limited auth</text>
+</svg>

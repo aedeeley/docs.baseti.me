@@ -1,0 +1,52 @@
+---
+title: Importing & Exporting Clients
+description: Import clients from CSV or vCard (with Harvest, Toggl, Bonsai, HoneyBook, and Dubsado presets), avoid duplicates, and run formula-safe CSV exports.
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Move existing client lists into basetime quickly without re-entering contacts one by one, and export clean spreadsheets whenever you need them.
+
+## CSV Client Import (Up to 250 Rows per File)
+
+Open **Work → Clients** and click **Import CSV** to upload a `.csv` file or paste CSV rows directly.
+
+<Steps>
+
+1. **Choose a preset or download the Sample CSV**
+
+   basetime supports standard CSV headers as well as automatic column mapping presets for **Harvest**, **Toggl Track**, **Bonsai**, **HoneyBook**, and **Dubsado**. Click **Sample CSV** inside the dialog if you want a clean starting template.
+
+2. **Upload or paste up to 250 rows**
+
+   Each batch accepts up to **250 client rows** (`CSV_IMPORT_MAX_ROWS = 250`). If you have a larger directory, split it into files of 250 rows or fewer.
+
+3. **Review validation & duplicate skipping**
+
+   Before anything is saved, the importer previews valid rows alongside clear per-row diagnostics:
+   - Existing clients and in-batch duplicates are skipped automatically without overwriting existing history.
+   - `lead_source` and `tags` (up to **20 tags** per client) are preserved.
+   - Imported clients automatically receive distinct colors from the 23-color mineral palette.
+
+4. **Confirm import**
+
+   Click **Import clients** to save the validated records.
+
+</Steps>
+
+## vCard, Duplicate Warnings & Client Merge
+
+- **vCard import:** Import individual or batched `.vcf` contact cards alongside CSV imports.
+- **Live duplicate warnings:** When creating a new client manually in the client editor, basetime checks existing active records and warns you if a client already shares the same name or email.
+- **Non-destructive client merge:** If two records for the same client already exist, a team leader (or solo workspace owner) can merge them via the client actions (`POST /api/clients/[id]/merge`). Merging moves all projects, tasks, calendar entries, contacts (preserving a single primary contact), activities, bookings, intake submissions, deliverables, expenses, recurring invoice schedules, and CRM opportunities onto the target client, revokes the old portal links, archives the duplicate source client, and logs a `client_merged` event on the timeline.
+
+<Aside type="caution">
+  Client merging is restricted to the workspace leader and is disabled while the interactive tutorial is active.
+</Aside>
+
+## Formula-Safe CSV Export
+
+From **Work → Clients**, export your currently filtered active client list to CSV (`/api/clients/export`).
+
+- Every exported cell passes through `sanitizeCsvCell` to neutralize leading spreadsheet formula prefixes (`=`, `+`, `-`, `@`, and control characters) before RFC-4180 quoting, protecting anyone opening the file in Excel or Google Sheets from CSV formula injection.
+- Need a full workspace backup instead of just clients? Download a complete **JSON export** anytime under [Account, Sign-In & Data Export](/reference/account-and-settings/).

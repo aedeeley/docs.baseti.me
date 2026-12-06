@@ -1,0 +1,53 @@
+---
+title: Teams, Roles & Permissions
+description: Set up a multi-seat team workspace, invite teammates, assign Leader, Manager, and Member roles with granular permission overrides, manage seat billing, and transfer ownership.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import ScreenFrame from '../../../components/ScreenFrame.astro';
+
+Upgrade any workspace into a collaborative **Team** under **Team** in the main navigation—managing **Members**, **Assignments**, **Timesheets**, **Budgets**, **Settings**, and **Plan & seats** in one place.
+
+<ScreenFrame
+  src="/screens/team.webp"
+  alt="Team workspace showing Members, Assignments, Timesheets, Budgets, Settings, and Plan and seats tabs"
+  caption="Team workspace managing Members, Assignments, Timesheets, Budgets, Settings, and Plan & seats."
+/>
+
+## Roles & Granular Permissions
+
+Every teammate holds one of three base roles, customizable with granular permission overrides by the **Leader**:
+
+| Role | Default Scope | Typical Responsibilities |
+| :--- | :--- | :--- |
+| **Leader** | Full workspace, billing & ownership control | Controls subscription & seats, White-Label add-on, client portal links, client merges, custom fields, ownership transfers, and role overrides |
+| **Manager** | Assigned projects & scoped operational control | Manages assigned projects and tasks; optionally granted timesheet approval, budget visibility, or invoicing permissions |
+| **Member** | Assigned work & personal time recording | Views assigned clients/projects/tasks and logs their own time; never sees private billing/rates unless explicitly granted |
+
+Granular permissions (such as `manage_invoices`, `client_communication`, viewing team reports, publishing shared reports, approving full-week timesheets, and viewing project hour budgets) are enforced both in the UI and at the API/PostgreSQL Row-Level Security layer.
+
+## Inviting Teammates & Managing Seat Capacity
+
+<Steps>
+
+1. **Invite by verified email**
+
+   Open **Team → Members** and send an invitation. Invitations reserve a seat for **7 days** and require the recipient to authenticate using the **matching verified email address**.
+
+2. **Seat pricing & trial capacity**
+
+   - **30-day free trial:** Includes up to **5 team seats** free.
+   - **Paid workspaces:** **$19/month** (**$180/year**) for the first seat, plus **+$9/month** (**+$84/year**, saving $24/year) per additional seat up to **100 self-serve seats** (**1,000 max**).
+   - **Adding seats mid-cycle:** Shows a live Stripe proration quote and takes effect upon payment.
+   - **Reducing seats:** Scheduled for your next renewal without partial refunds; capacity cannot fall below active members plus unexpired invitations.
+
+3. **Removing members or transferring ownership**
+
+   - Removing a member stops active recording, revokes workspace access, and unassigns incomplete tasks while preserving historical time and work attribution.
+   - Leaders can transfer workspace ownership to another member under **Team → Settings** while preserving the active subscription, payment method, and client portal links (leaders must transfer ownership before deleting their own user identity).
+
+</Steps>
+
+<Aside type="note">
+  Joining an existing team consumes personal trial eligibility if you haven't subscribed separately. Internal team channels and direct messages in the **Messages** dock stay strictly separated from external client portals.
+</Aside>

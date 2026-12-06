@@ -1,0 +1,59 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+---
+
+<Default {...Astro.props} />
+
+<div class="bt-footer">
+  <div class="bt-footer-links">
+    <a href="https://baseti.me">baseti.me</a>
+    <a href="https://app.baseti.me">Open App</a>
+    <a href="https://baseti.me/demo">Live Demo</a>
+    <a href="https://baseti.me/pricing">Pricing</a>
+    <a href="https://baseti.me/security">Security</a>
+    <a href="https://baseti.me/privacy">Privacy</a>
+    <a href="https://baseti.me/terms">Terms</a>
+    <a href="https://baseti.me/dpa">DPA</a>
+    <a href="/llms.txt">llms.txt</a>
+    <a href="mailto:info@baseti.me">info@baseti.me</a>
+  </div>
+  <p class="bt-footer-meta">
+    &copy; 2026 Prism Limited &middot; basetime &mdash; All your client work, in one focused app.
+  </p>
+</div>
+
+<style>
+  .bt-footer {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--sl-color-hairline-light);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .bt-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.125rem;
+    font-size: var(--sl-text-xs);
+  }
+
+  .bt-footer-links a {
+    color: var(--sl-color-gray-3);
+    text-decoration: none;
+  }
+
+  .bt-footer-links a:hover,
+  .bt-footer-links a:focus-visible {
+    color: var(--sl-color-white);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .bt-footer-meta {
+    margin: 0;
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-4);
+  }
+</style>

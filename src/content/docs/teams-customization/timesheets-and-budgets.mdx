@@ -1,0 +1,30 @@
+---
+title: Timesheets & Project Budgets
+description: Review and approve Monday–Sunday weekly team timesheets with database-level editing locks, and monitor project hour budgets with 80% and 100% threshold alerts.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Team workspaces add optional weekly timesheet sign-off and automated project hour-budget monitoring so leaders and managers catch scope creep early without blocking day-to-day tracking.
+
+## Weekly Monday–Sunday Timesheet Approvals
+
+Open **Team → Timesheets** to enable and review weekly team submissions:
+
+- **Monday–Sunday weeks:** Weeks align to Monday through Sunday in the workspace timezone.
+- **Database-level locking:** Once a member submits a week—or an authorized approver approves it—all `Time` entries in that period lock at the PostgreSQL layer (including manual edits, CSV/time imports, and automatic scheduled block recording).
+- **Delegation & self-approval guard:** Leaders can grant explicit full-week approval rights to Managers, though delegated approvers cannot approve their own timesheets.
+- **Return & Reopen with reason:** If an entry needs a correction, an authorized approver clicks **Return** or **Reopen** with a required reason note, unlocking only that week while keeping other weeks untouched. Approvers can also submit a former member's completed week with a reason.
+- **Invoicing protection:** New invoice time allocations require every covered Monday–Sunday week to be approved first (historical allocations and already-issued invoices remain intact).
+
+## Project Hour Budgets & 80% / 100% Alerts
+
+Open **Team → Budgets** (or edit any project in **Work → Projects**) to set a target hour budget:
+
+- **Based on real worked time:** Budget consumption totals all team-recorded `Time` entries (both approved and unapproved) and excludes planned `Event`/`Work` blocks that haven't been recorded.
+- **Non-blocking alerts:** When recorded team hours reach **80%** and **100%** of a project's budget target, authorized Leaders and Managers receive one notification per threshold for that budget revision. Active timers are **never forcefully stopped** at 100%.
+- **Permission scoping:** Only members with the budget permission see aggregate project hour budgets and target hours—ordinary project responses omit budget figures for members without access.
+
+<Aside type="tip">
+  Need to add approved scope after hitting 100% of a project's hours? Create a **Change Order** or new **Estimate** on the project and update the target budget hours—fresh 80%/100% thresholds reset cleanly for the new revision.
+</Aside>

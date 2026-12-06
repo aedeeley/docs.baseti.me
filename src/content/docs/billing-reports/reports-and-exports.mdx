@@ -1,0 +1,40 @@
+---
+title: Live Reports, Exports & Sharing
+description: Analyze Time, Margin & tax, and CRM Pipeline performance, save reusable filter presets, export CSV or PDF snapshots, and publish read-only shared report links.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import ScreenFrame from '../../../components/ScreenFrame.astro';
+
+**Reports** turns your recorded time, expenses, invoices, and pipeline deals into instant breakdowns across three specialized tabs—**Time**, **Margin & tax**, and **Pipeline**.
+
+<ScreenFrame
+  src="/screens/reports.webp"
+  alt="Live Reports workspace with Time, Margin & tax, and Pipeline tabs, Hours and Value chart, billable donut, Saved views, Export, and Share"
+  caption="Live Reports workspace showing Hours and Value charts, billable share donut, Saved views, CSV/PDF exports, and Share controls."
+/>
+
+## Three Report Dimensions
+
+1. **Time:** Inspect **Overview** (KPI totals, billable share donut, Hours/Value charts, grouped summaries) and **Time entries** (canonical recordings with search and expandable notes).
+   - Group by **Client**, **Project**, **Task**, **Day**, **Week** (starting Monday), or **All time**.
+   - Filter by up to **200 Clients**, **200 Projects** (including archived records), **Team members**, **Billable vs. Non-billable**, **Billed vs. Unbilled**, date presets in your **profile timezone**, and whether to include entry details, monetary values, or open running timers.
+2. **Margin & tax:** Compare billable time value, billable/non-billable expenses, project profitability/margins, and collected tax summaries.
+3. **Pipeline (CRM Insights):** Track open pipeline value grouped by currency, win rate, median days to win, client health (`active`, `lead`, and `quiet >30d`), lead-source attribution, and top 15 active clients by collected revenue and open balance.
+
+## Frozen Snapshots, Saved Views & Exports
+
+- **Frozen generation model:** Changing filters shows an update notice without mutating the displayed report until you click **Generate report** (`Apply filters`). PDFs, CSVs, and published links always reflect that exact frozen snapshot—even if source time entries or hourly rates change afterwards.
+- **Saved views:** Save filter combinations as reusable presets (filter presets save your filters, not access permissions—when teammates open a shared preset, basetime reapplies their own role permissions).
+- **CSV & PDF Exports:** Export UTF-8 BOM formula-safe CSVs (with exact seconds and decimal hours) or download crisp rendered PDFs. *(Trial accounts include up to 2 report exports; unlimited exports require a paid plan.)*
+
+## Read-Only Shared Report Links
+
+Open **Share report → Publish report** to generate a fixed, unauthenticated URL at `/reports/shared/<token>` (or email formatted report snapshots):
+
+- **Privacy-sanitized snapshots:** Hidden individual entry details, hidden monetary values, internal database IDs, and automatic-recording source metadata are stripped before storage.
+- **Permanent until unpublished:** Shared report links do not expire automatically, stay frozen against later edits, and send `no-store`, `no-referrer`, and `noindex` headers. Click **Unpublish** anytime to withdraw the URL permanently (re-publishing generates a fresh URL).
+
+<Aside type="tip">
+  Remember two calculation rules: (1) Reports only count **recorded `Time` entries** (`kind = time`), not unrecorded planned meetings; (2) billable values use each client's **current hourly rate and currency** and keep each currency separate without converting exchange rates.
+</Aside>

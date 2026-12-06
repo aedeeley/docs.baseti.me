@@ -1,0 +1,45 @@
+# Security and caching headers for Cloudflare Workers Static Assets
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), usb=(), payment=()
+
+# Apply HSTS only on the production custom domain
+https://docs.baseti.me/*
+  Strict-Transport-Security: max-age=31536000
+
+# Fingerprinted Astro bundles can be cached immutably
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Search index & static media
+/pagefind/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/fonts/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/screens/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/diagrams/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/og.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/favicon.svg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/favicon-32.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/apple-touch-icon.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/basetime-logo.svg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/basetime-mark-1024.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

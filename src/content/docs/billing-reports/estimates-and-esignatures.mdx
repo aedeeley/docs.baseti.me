@@ -1,0 +1,63 @@
+---
+title: Estimates & Verified E-Signatures
+description: Create interactive estimates with optional client-toggleable services, custom deposit/installment schedules, 6-digit email OTP verification, SHA-256 scope locking, and automatic initial invoicing.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import ScreenFrame from '../../../components/ScreenFrame.astro';
+
+Turn proposals into signed agreements and scheduled invoices without third-party e-signature subscriptions.
+
+<ScreenFrame
+  src="/screens/estimates.webp"
+  alt="Estimates workspace showing Draft, Sent and open, and Accepted totals with status filter pills"
+  caption="Estimates workspace tracking Draft, Sent and open, and Accepted agreement totals across status filters."
+/>
+
+## Interactive Optional Services & Payment Schedules
+
+When building an estimate under **Billing → Estimates**:
+
+- **Optional client-toggleable services:** Mark specific line items as optional add-ons. When your client opens the link, they can check or uncheck optional services and see the total and payment schedule recalculate live before signing.
+- **Payment schedules:** Choose **full payment on signature**, a **percentage or fixed deposit + balance**, or **2–5 equal installments** with configurable days between payments (starting from the signature date in your workspace timezone).
+- **Item-level payment timing:** Configure each item to **Follow payment schedule**, **Before project starts** (allocated to the first payment), or **At project completion** (held as **Awaiting completion** until you click **Release completion payment** on the invoice).
+- **Recipient preview:** Inspect the exact customer signing page (including unsaved draft changes) before issuing a live link or email.
+
+## Verified E-Signature & Automatic Invoicing Flow
+
+<Steps>
+
+1. **Issue and send the estimate**
+
+   Issuing creates a private bearer signing link and optionally emails the client. If the client has an open `Inquiry` or `Discovery` opportunity in the CRM pipeline, sending the estimate advances it to `Proposal`.
+
+2. **Client reviews & requests a 6-digit email OTP**
+
+   The client reviews scope, optional add-ons, payment schedule, and agreement terms directly in their browser (no PDF reader or account required), types their full legal name, and confirms electronic consent, authority, and intent to be bound.
+
+   Clicking to verify sends a **6-digit verification code** strictly to the recipient email stored on the issued agreement (the email address cannot be substituted in the form):
+   - Codes expire after **10 minutes**
+   - Up to **5 incorrect attempts** allowed
+   - **60-second** resend cooldown, up to **5 codes per agreement per hour**
+   - Stored hashed and consumed once upon signing
+
+3. **SHA-256 snapshot locking**
+
+   Entering the code and clicking **Verify and sign** freezes the agreement permanently and records:
+   - Server signature timestamp
+   - Verified recipient email and verification timestamp
+   - Exact consent text and version
+   - Canonical **SHA-256 document fingerprint** of the accepted scope and add-ons
+
+4. **Automatic initial invoice & signed PDF archive**
+
+   In the same transaction as acceptance, basetime:
+   - Archives a separate signed PDF containing the signature record and agreed schedule, and queues a signed-copy email to the client.
+   - Creates the scheduled child invoices and **automatically issues the first invoice** (with PDF email queued; later installment invoices stay as drafts for your review).
+   - Promotes a `lead` client to `active`, marks linked pipeline opportunities `Won`, and emits the `estimate.accepted` and `opportunity.won` webhooks.
+
+</Steps>
+
+<Aside type="note" title="Contract & legal scope">
+  basetime's typed e-signature verifies access to the issued recipient mailbox at signing time—it does not establish government identity or use certificate-based digital signatures. Under the U.S. federal E-SIGN Act (15 U.S.C. &sect; 7001), enforceability still depends on your agreement terms and applicable jurisdiction. Once signed, an agreement locks permanently; new scope requires a separate estimate or change order.
+</Aside>

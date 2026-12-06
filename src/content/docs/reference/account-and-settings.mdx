@@ -1,0 +1,44 @@
+---
+title: Account, Sign-In & Data Export
+description: Manage OAuth sign-in providers, email OTP codes, profile avatar, timezone, 165 default currencies, full JSON backups, weekly digests, and account deletion.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Open your profile card in the bottom-left corner of the workspace anytime to access **Settings → Account** (including inline settings search to jump straight to any option).
+
+## Sign-In Methods & Linked Providers
+
+Under **Settings → Account → Sign-in & security**, you can authenticate with—and link multiple providers to—the same workspace account:
+
+- **One-click OAuth:** **Google**, **Microsoft**, or **GitHub**
+- **Email & password:** Traditional credentials with **Change password** inside Settings or **Forgot password** (`/forgot-password`) when signed out
+- **Passwordless Link or code:** Request a one-time sign-in link and 6-digit email code from `/login` or `/signup`
+
+<Aside type="note">
+  Signing in with **Google Sign-in** only verifies your identity (name and email address)—it does **not** grant basetime access to your Google Calendar or Gmail. To sync external events, connect Google Calendar separately under **Settings → Integrations**.
+</Aside>
+
+## Profile Avatar, Timezone & 165 Currencies
+
+- **Profile photo & display name:** Custom uploaded profile avatars are preserved across Google/OAuth sign-ins and are never overwritten.
+- **Timezone:** Setting your exact profile timezone is essential—Calendar day boundaries, **Reports** date presets, **Weekly Monday digests**, estimate signature due dates, and **Booking links** availability all calculate against it.
+- **Default currency:** Choose from **165 supported ISO currencies** (`USD`, `EUR`, `GBP`, `CAD`, `AUD`, and more) to pre-fill new clients and billing documents.
+
+## Weekly Monday Summary & Full JSON Export
+
+Under **Settings → Account → Privacy & data**:
+
+- **Weekly Monday summary email:** Toggle a concise Monday morning digest summarizing open tasks, unbilled hours, and overdue invoices.
+- **Download JSON export:** Export a complete, portable JSON backup of your clients, projects, tasks, calendar entries, messages, and invoices anytime. *(On team workspaces, workspace-wide JSON exports are restricted to the team leader.)*
+
+## Account Deletion & 90-Day Data Retention
+
+Canceling a subscription or letting a free trial expire **never deletes your data immediately**. basetime retains workspace records for **at least 90 days** so you can export a JSON backup or resubscribe without losing client history (with advance notice sent to your account email before any routine cleanup of long-inactive accounts).
+
+To request immediate permanent deletion of your account or stored data:
+
+1. Download a backup via **Settings → Account → Privacy & data → Download JSON export**.
+2. If you lead a team workspace, transfer ownership first under **Team → Settings** (non-leaders must leave or be removed before deleting an identity).
+3. Cancel any active subscription under **Manage billing**.
+4. Email **info@pri5m.com** from your registered account email specifying what you would like permanently deleted. *(Certain billing, tax, signed-agreement audit, and statutory withdrawal records must be retained where legally required.)*

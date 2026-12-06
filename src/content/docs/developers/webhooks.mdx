@@ -1,0 +1,160 @@
+---
+title: Outbound Webhooks & HMAC
+description: Subscribe to 15 workspace and CRM events over HTTPS, verify X-Basetime-Signature HMAC-SHA256 payloads safely, and inspect delivery logs.
+---
+
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Subscribe to real-time **HMAC-SHA256 signed webhooks** under **Settings → Integrations** to connect basetime events to Zapier, Make, Cloudflare Workers, or your own backend.
+
+## Endpoint Requirements (SSRF-Safe HTTPS)
+
+To keep webhook delivery safe and reliable, every destination URL is validated before saving and again before dispatch:
+
+- **HTTPS required on port 443:** URLs must start with `https://` using the default port (`443`), with no embedded username/password credentials and no control characters (`8`–`2,048` characters).
+- **Public domains only:** Localhost, `.local`, `.internal`, single-label hosts, raw IPv6 literals, and private/loopback/link-local IPv4 ranges (`10.0.0.0/8`, `127.0.0.0/8`, `169.254.0.0/16`, `172.16.0.0/12`, `192.168.0.0/16`, `100.64.0.0/10`) are rejected, as are `baseti.me` platform hostnames.
+- **No redirects & 8-second timeout:** Deliveries disallow HTTP redirects (`redirect: 'error'`) and time out after **8,000 ms**. Return any `2xx` HTTP status promptly to mark the delivery `delivered`.
+
+Each webhook receives a dedicated signing secret prefixed with `whsec_`, encrypted at rest using **AES-256-GCM** on basetime servers.
+
+## All 15 Subscribable Event Types (Plus Test Event)
+
+### Workspace, Time, Tasks, Billing & Bookings (8 Events)
+
+| Event Type | Trigger |
+| :--- | :--- |
+| `time_entry.created` | A new recorded time entry (`kind = time`) is created |
+| `time_entry.stopped` | A running Focus timer stops and saves duration |
+| `task.created` | A new task is created |
+| `task.completed` | A task moves to `complete` |
+| `invoice.sent` | An invoice is issued / sent to a client |
+| `invoice.paid` | An invoice transitions to paid |
+| `booking.confirmed` | A guest confirms a booking via `/book/<id>` |
+| `booking.cancelled` | A confirmed booking is cancelled |
+
+### CRM, Intake, Pipeline & Estimates (7 Events)
+
+| Event Type | Trigger |
+| :--- | :--- |
+| `client.created` | A new client or lead is created |
+| `client.status_changed` | A client moves between `lead`, `active`, and `past` |
+| `intake.submitted` | A public intake form (`/intake/...`) is submitted |
+| `opportunity.created` | A new CRM opportunity is created |
+| `opportunity.stage_changed` | An opportunity moves between pipeline stages |
+| `opportunity.won` | An opportunity reaches `Won` |
+| `estimate.accepted` | A client verifies email OTP and signs an estimate |
+
+*(You can also trigger `webhook.test` anytime from **Settings → Integrations** to test signature verification end-to-end without waiting for a live record mutation.)*
+
+## Request Headers & JSON Envelope
+
+Every `POST` request uses `Content-Type: application/json` and `User-Agent: basetime-webhooks/1.0`, along with four custom headers:
+
+| Header | Example / Meaning |
+| :--- | :--- |
+| `X-Basetime-Event` | Event name (e.g., `invoice.paid`) |
+| `X-Basetime-Delivery` | Unique UUID for this delivery attempt |
+| `X-Basetime-Timestamp` | Unix epoch timestamp in seconds (used in HMAC signature) |
+| `X-Basetime-Signature` | `t=<unix_timestamp>,v1=<hex_hmac_sha256>` |
+
+Payload JSON structure:
+
+```json
+{
+  "id": "550e8400-e29b-41d4-a716-446655440000",
+  "type": "invoice.paid",
+  "created_at": "2026-12-06T16:45:00.000Z",
+  "workspace_id": "a1b2c3d4-...",
+  "data": {
+    "invoiceId": "inv_123",
+    "clientId": "cli_456"
+  }
+}
+```
+
+## Verifying `X-Basetime-Signature`
+
+basetime computes an **HMAC-SHA256** hex digest over `${timestamp}.${rawBody}` using your `whsec_...` signing secret. Always verify against the **raw UTF-8 request body** using a constant-time comparison, and reject stale timestamps (e.g., older than 5 minutes) to prevent replay attacks.
+
+<Tabs>
+  <TabItem label="Node.js / TypeScript">
+```ts
+import { createHmac, timingSafeEqual } from 'node:crypto';
+
+export function verifyBasetimeWebhook(
+  secret: string,
+  signatureHeader: string,
+  rawBody: string,
+  maxAgeSeconds = 300,
+): boolean {
+  const parts = Object.fromEntries(
+    signatureHeader.split(',').map((part) => {
+      const [k, ...v] = part.trim().split('=');
+      return [k, v.join('=')];
+    }),
+  );
+
+  const timestamp = Number(parts.t);
+  const providedHex = parts.v1 ?? '';
+  if (!Number.isFinite(timestamp) || !/^[a-f0-9]{64}$/i.test(providedHex)) {
+    return false;
+  }
+
+  const nowSeconds = Math.floor(Date.now() / 1000);
+  if (Math.abs(nowSeconds - timestamp) > maxAgeSeconds) {
+    return false;
+  }
+
+  const expectedHex = createHmac('sha256', secret)
+    .update(`${timestamp}.${rawBody}`)
+    .digest('hex');
+
+  const left = Buffer.from(expectedHex, 'hex');
+  const right = Buffer.from(providedHex, 'hex');
+  return left.length === right.length && timingSafeEqual(left, right);
+}
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+import hashlib
+import hmac
+import time
+
+
+def verify_basetime_webhook(
+    secret: str,
+    signature_header: str,
+    raw_body: bytes,
+    max_age_seconds: int = 300,
+) -> bool:
+    parts = dict(
+        item.strip().split("=", 1)
+        for item in signature_header.split(",")
+        if "=" in item
+    )
+    try:
+        timestamp = int(parts.get("t", ""))
+    except ValueError:
+        return False
+
+    provided_hex = parts.get("v1", "").lower()
+    if len(provided_hex) != 64:
+        return False
+
+    if abs(int(time.time()) - timestamp) > max_age_seconds:
+        return False
+
+    signed_payload = f"{timestamp}.".encode("utf-8") + raw_body
+    expected_hex = hmac.new(
+        secret.encode("utf-8"), signed_payload, hashlib.sha256
+    ).hexdigest()
+
+    return hmac.compare_digest(expected_hex, provided_hex)
+```
+  </TabItem>
+</Tabs>
+
+<Aside type="tip">
+  Check delivery status (`pending`, `delivered`, `failed`), HTTP response codes, and retry attempts anytime in **Settings → Integrations** under each webhook's delivery log.
+</Aside>

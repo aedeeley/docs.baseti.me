@@ -1,0 +1,61 @@
+---
+title: Themes, Nav & Accessibility
+description: Personalize your workspace with 9 built-in visual styles, light/dark/system modes, 23 mineral highlight colors, 8 accessibility profiles, reading tints, and custom navigation.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import ThemeDiagram from '../../../components/ThemeDiagram.astro';
+
+Every member can tailor basetime's appearance, spacing density, navigation layout, and accessibility profile without affecting teammates, public booking pages, or client portals.
+
+<ThemeDiagram
+  lightSrc="/diagrams/readme-themes-light.svg"
+  darkSrc="/diagrams/readme-themes-dark.svg"
+  alt="Nine workspace themes (Classic, Slate, Catppuccin, Monokai, Nord, Gruvbox, Solarized, Everforest, Rosé Pine) and 23 mineral highlight colors"
+  caption="Nine built-in workspace styles paired with the 23-color mineral highlight palette for clients and calendar blocks."
+/>
+
+## 9 Built-In Workspace Styles
+
+Open **Settings → Appearance → App style** to switch immediately between nine calm, full-bleed themes—each supporting **Light**, **Dark**, and **System** color modes plus **Comfortable** or **Compact** density:
+
+| Style | Color Character |
+| :--- | :--- |
+| **Classic** *(Default)* | Crisp white and deep-ink monochrome workspace with calm blue focus and live accents |
+| **Slate** | Cool steel-blue accents across soft cool-gray light and midnight-slate dark surfaces |
+| **Catppuccin** | Pastel Latte light and velvety Mocha dark surfaces with soft violet and sky accents |
+| **Monokai** | Warm paper light and classic dark studio tones with magenta, lime, and cyan highlights |
+| **Nord** | Arctic frost-blue light and polar night dark surfaces with muted glacial teal accents |
+| **Gruvbox** | Warm amber parchment light and retro dark surfaces with burnt-orange and gold cues |
+| **Solarized** | Daylight cream and deep precision-teal dark palette with balanced cyan and cobalt accents |
+| **Everforest** | Botanical sage light and forest canopy dark surfaces with calm leaf-green accents |
+| **Rosé Pine** | Dawn rose parchment and dusk violet dark surfaces with muted rose and iris accents |
+
+Client and calendar highlight colors stay consistent across all nine themes using basetime's **23-color mineral palette**, keeping work color-coding recognizable in both light and dark modes.
+
+## 8 Accessibility Profiles & Reading Controls
+
+Configure **Settings → Appearance & accessibility** using any of **8 curated accessibility profiles** (or customize individual controls into a **Custom** profile):
+
+1. **Default** — Standard balanced contrast, spacing, typography, and motion
+2. **Low vision** — Increased contrast, larger text scaling (up to `200%`), stronger focus rings, and larger click targets
+3. **Blind / screen reader** — Verbose screen reader live-region announcements and streamlined landmark navigation
+4. **Dyslexia-friendly** — Dyslexia-friendly/legible font options, relaxed line/letter/word/paragraph spacing, and optional reading tints
+5. **ADHD focus** — Reduced motion, reading guide bar/spotlight (`28px`–`96px`), and calmer visual contrast
+6. **Seizure-safe** — Motion disabled (`none`), reduced saturation levels (`0%`–`150%`), and calm luminance
+7. **Motor / keyboard** — Extra-large target sizes (`large` / `extra-large`), thick high-visibility focus outlines, and larger cursor options
+8. **Color-blind safe** — Color-vision filters (`protanopia`, `deuteranopia`, `tritanopia`, `achromatopsia`) paired with non-color state labels
+
+Additional fine-grained toggles include **4 reading tints** (`Warm cream`, `Soft blue`, `Mint calm`, `Rose tint` at `10%`–`35%` opacity), **5 accessible font families**, and movable accessibility toolbar placement.
+
+## Navigation Layout & Sidebar Modules
+
+Under **Settings → Navigation** (or **Edit layout** in the sidebar):
+
+- Toggle between **Sidebar** (with collapse support) and **Horizontal top navigation**.
+- Reorder or hide main destinations (`Today`, `Schedule`, `Work`, `Billing`, `Reports`, `Team`).
+- Pin up to **3 optional sidebar modules** from the 9-module library (`Clients`, `Invoiced & owed`, `Projects`, `Tasks`, `Up next`, `Focus timer`, `Recent alerts`, `Weekly time`, `Quick actions`).
+
+<Aside type="tip">
+  All appearance, accessibility, Today, and navigation preferences sync per account in PostgreSQL across every signed-in device and browser tab—only a minimal non-sensitive boot hint (`basetime:visual-boot:v1`) stays in browser storage to prevent flash-of-unstyled-theme on load, and it clears automatically on sign-out.
+</Aside>

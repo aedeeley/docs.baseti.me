@@ -1,0 +1,41 @@
+---
+title: Deliverables & Approvals
+description: Share versioned files, Figma/Loom/Docs/staging embeds, and payment-locked downloads in Client Portals with Approve and Request changes tracking.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import ScreenFrame from '../../../components/ScreenFrame.astro';
+
+Inside any project or Client Hub, **Deliverables** let you share files, interactive embeds, and external links with explicit version history, clear client sign-off, and optional payment gates.
+
+<ScreenFrame
+  src="/screens/project.webp"
+  alt="Project detail showing team hour budget bar, Client Billing Strip, deliverables, and tasks"
+  caption="Project view uniting the hour budget progress bar, Client Billing Strip, versioned deliverables, and tasks."
+/>
+
+## Supported Deliverable Types
+
+Create deliverables under `project_deliverables` with versioned releases (`deliverable_versions`) and changelogs:
+
+- **Files:** Upload assets directly for client download inside the portal.
+- **Interactive Embeds:** Embed **Figma** prototypes, **Loom** walkthrough videos, **Google Docs**, **staging** previews, or **other** supported links directly inside the portal frame.
+- **External Links:** Share repositories, drives, or hosted builds with structured version notes.
+
+## Version Changelogs & Client Review
+
+Each new upload or update creates a numbered version with changelog notes so clients always know what changed between rounds. Inside the 90-day Client Portal, clients can review the deliverable and record a clear outcome:
+
+- **Approve** — Marks the deliverable approved with a timestamped workflow record.
+- **Request changes** — Captures client feedback notes directly back on the project and Client Hub timeline.
+
+<Aside type="note">
+  Deliverable approvals and Information Request decisions are **project workflow records**—distinct from legally verified estimate e-signatures, which require a typed legal name, electronic consent, and 6-digit email OTP verification. See [Estimates & Verified E-Signatures](/billing-reports/estimates-and-esignatures/).
+</Aside>
+
+## Optional Payment-Locked Downloads
+
+When sharing final deliverable files, you can link a deliverable to an issued invoice (`payment_locked_document_id`):
+
+- While the linked invoice has an unpaid balance, the client can preview status in the portal alongside a direct prompt to pay the invoice, while file downloads stay locked.
+- As soon as the linked invoice clears (via Stripe Checkout or a recorded manual/PayPal payment), download access unlocks automatically.

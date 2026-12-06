@@ -1,0 +1,50 @@
+---
+title: Calendar Sync & Booking Links
+description: Connect two-way Google and Outlook Calendars, import .ics calendar files, and publish passwordless guest booking links that check conflicts and auto-create CRM leads.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Keep external meetings in view and let clients self-schedule available slots without back-and-forth emails.
+
+## Two-Way Google & Outlook Calendar Sync
+
+Connect **Google Calendar** or **Microsoft Outlook Calendar** under **Settings → Integrations** (note that signing in with Google/Microsoft OAuth for authentication does *not* automatically grant calendar permissions—you connect calendar sync explicitly):
+
+- **Encrypted storage:** OAuth refresh tokens are encrypted at rest with **AES-256-GCM** on the server and never exposed to browser clients.
+- **Conflict checking:** Connected calendar events appear on **Schedule**, count against **Find time**, and are checked live when loading and reserving public **Booking links** (if a calendar availability check fails, basetime never advertises unchecked slots).
+- **Clean disconnect:** Disconnecting Google or Outlook Calendar under **Settings → Integrations** immediately revokes and deletes stored OAuth tokens without deleting your basetime history. Any imported Google events already edited in basetime retain a durable local copy.
+
+## Importing `.ics` Files (Apple Calendar & More)
+
+Need a one-off or periodic import from **Apple Calendar** or another `.ics` feed? Use **Import `.ics`** (`POST /api/ical/import`) on Schedule to parse and bring standard iCalendar events onto your calendar.
+
+## Public Booking Links (`/book/<id>`)
+
+Open **Schedule → Booking links** (`/calendar?bookings=1`) to create shareable appointment pages tailored to each meeting type:
+
+<Steps>
+
+1. **Configure meeting details**
+
+   Set a custom meeting title, description, location/video URL, duration, and host timezone. Booking links belong to the individual host, including inside team workspaces.
+
+2. **Define available & blocked windows**
+
+   Add repeating availability rules (every day, weekdays, selected weekdays, or specific dates) and override windows for lunch breaks or focus blocks (**blocked windows always take precedence**). Set **buffers** between meetings, **minimum notice period**, and **booking horizon**.
+
+3. **Share `/book/<id>` with guests**
+
+   Toggle the link active and click **Copy link** (pause anytime to stop new bookings without canceling existing appointments). Guests see slots automatically converted into their own local browser timezone and never need a basetime account.
+
+4. **Automatic conflict & lead capture**
+
+   When a guest submits their name, email, phone number, and optional notes:
+   - basetime rechecks Schedule, all other booking links owned by the host, connected Google/Outlook calendars, and saved Holidays in a race-safe transaction.
+   - Confirmed reservations add a meeting onto the host's Schedule, give the guest an `.ics` calendar download, and (when `auto_create_lead` is enabled) automatically match an existing client or create a new `lead` client + CRM opportunity.
+
+</Steps>
+
+<Aside type="note">
+  Public booking pages send `no-store`, `no-referrer`, and `noindex` headers and never expose host contact details in public availability payloads. Hosts can cancel confirmed reservations from **Booking links** anytime to release the slot.
+</Aside>

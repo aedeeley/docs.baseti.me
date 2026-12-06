@@ -1,0 +1,49 @@
+---
+title: Today Command Center
+description: Organize your daily workflow with Today Command Center presets, customizable modules, Plan day and Wrap up briefings, daily goals, and scratchpad notes.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Today** is your daily command center—surfacing what needs your attention right now alongside your agenda, focus timer, cash flow, project health, tasks, and notes without switching tabs.
+
+## Presets: Command Center, Money & Pipeline, Focus Day
+
+Open **Customize** at the top of Today (or choose a layout template) to switch between three core hub presets—or build your own **Custom** arrangement:
+
+| Preset | Purpose | Default Modules |
+| :--- | :--- | :--- |
+| **Command Center** | Full daily business pulse | `Needs attention`, `Today's agenda`, `Cash flow & billing`, `My tasks`, `Project health`, `Clients & pipeline` |
+| **Money & Pipeline** | Revenue, invoices & follow-ups first | `Cash flow & billing`, `Needs attention`, `Project health`, `Clients & pipeline`, `Weekly pace` |
+| **Focus Day** | Calm execution view | `Today's agenda`, `My tasks`, `Scratchpad` |
+
+basetime also includes **8 schematic layout templates** grouped by **Plan & focus** (`Daily overview`, `Deep work`, `Deadline day`), **Client work** (`Project studio`, `Meeting day`, `Appointments & jobs`), and **Review & catch up** (`Weekly review`, `Billing desk`). Preview the schematic grid before clicking **Use layout**.
+
+## All 9 Today Modules
+
+Add, hide, resize (`Small`, `Wide`, `Full width` and `Compact`, `Comfortable`, `Tall`), or reorder modules in **Customize**:
+
+1. **Needs attention** — Unified triage queue for overdue invoices, unreplied client messages, follow-ups due/overdue, untouched new leads (`>48h`), and quiet sent estimates (`>7d`), with one-click `+3d` snooze and **Done** actions.
+2. **Today's agenda** — Your day's timeline, meetings, confirmed bookings, and mini calendar (switchable between `Agenda` and `Calendar` views).
+3. **Cash flow & billing** *(requires billing access)* — Revenue trend, open invoices, ready-to-bill clients, and estimates.
+4. **My tasks** — Quick-add, priority focus, and tasks waiting on clients (independently filterable for all open, due today & overdue, or overdue only, showing 3, 5, or 10 items).
+5. **Project health** — Active projects with hour budget bars, deadlines, and unbilled hours ready to invoice.
+6. **Clients & pipeline** — Open leads and recently active clients at a glance.
+7. **Weekly pace** — Seven-day billable vs. non-billable hours compared against your daily hours goal.
+8. **Scratchpad** — Personal notes up to **10,000 characters** synced to your account across devices.
+9. **Team pulse** *(team workspaces)* — Pending Monday–Sunday timesheet approvals and unread team alerts.
+
+## Morning `Plan day` & Evening `Wrap up`
+
+- **Live KPI Strip:** Tracks hours logged today, open/overdue tasks, active projects, and ready-to-bill revenue at the top of Today.
+- **`Plan day` & `Wrap up` briefings:** Review scheduled meetings, carry-over tasks, and end-of-day unrecorded blocks without opening separate checklists.
+- **Daily hours goal:** Set a target between **0.5 and 24 hours** (in half-hour increments) to track pacing inside **Weekly pace**.
+
+## Edit Layout Mode vs. Settings
+
+- **Customize / Edit layout:** Changes what cards appear on Today, how tall or wide they are, and their order on your screen. Hiding a card never deletes any underlying clients, tasks, notes, or billing records—re-adding it from the card library restores it with its previous settings.
+- **Settings:** Controls global workspace rules such as App style, light/dark mode, navigation placement, timezone, currency, integrations, and billing.
+
+<Aside type="tip">
+  All Today preferences—including card order, daily goals, and your 10,000-character Scratchpad—sync securely to your account in PostgreSQL and update across open tabs via `BroadcastChannel`.
+</Aside>

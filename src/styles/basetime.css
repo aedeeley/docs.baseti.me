@@ -1,0 +1,358 @@
+/* Plus Jakarta Sans — latin-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/themes/plus-jakarta-sans-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Plus Jakarta Sans — latin */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/themes/plus-jakarta-sans-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+/* Dark theme tokens aligned to app.baseti.me Classic dark */
+:root,
+:root[data-theme='dark'],
+::backdrop {
+  --sl-font:
+    'Plus Jakarta Sans', -apple-system, 'SF Pro Text', 'Segoe UI', system-ui,
+    sans-serif;
+  --sl-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --sl-color-white: #ececef;
+  --sl-color-gray-1: #d8d8de;
+  --sl-color-gray-2: #c6c6ce;
+  --sl-color-gray-3: #8c8c96;
+  --sl-color-gray-4: #52525b;
+  --sl-color-gray-5: #1c1c22;
+  --sl-color-gray-6: #0c0c0e;
+  --sl-color-black: #030304;
+
+  --sl-color-accent-low: #102438;
+  --sl-color-accent: #6eaade;
+  --sl-color-accent-high: #b9d9ff;
+
+  --sl-color-text: var(--sl-color-gray-2);
+  --sl-color-text-accent: #7cb6e8;
+  --sl-color-text-invert: #030304;
+  --sl-color-bg: #030304;
+  --sl-color-bg-nav: #060607;
+  --sl-color-bg-sidebar: #060607;
+  --sl-color-bg-inline-code: #111114;
+  --sl-color-bg-accent: #7cb6e8;
+  --sl-color-hairline-light: rgba(255, 255, 255, 0.08);
+  --sl-color-hairline: rgba(255, 255, 255, 0.07);
+  --sl-color-hairline-shade: #020203;
+
+  --sl-color-blue-low: #0f1f30;
+  --sl-color-blue: #6eaade;
+  --sl-color-blue-high: #b9d9ff;
+  --sl-color-green-low: #0d2118;
+  --sl-color-green: #6cc49d;
+  --sl-color-green-high: #a6edbf;
+  --sl-color-orange-low: #261d0d;
+  --sl-color-orange: #dcae63;
+  --sl-color-orange-high: #fed485;
+  --sl-color-purple-low: #1d152b;
+  --sl-color-purple: #b48fdf;
+  --sl-color-purple-high: #ddd0f9;
+  --sl-color-red-low: #291319;
+  --sl-color-red: #df7a84;
+  --sl-color-red-high: #f6b8bf;
+
+  --bt-surface: #0c0c0e;
+  --bt-surface-subtle: #111114;
+  --bt-border: rgba(255, 255, 255, 0.09);
+  --bt-border-strong: rgba(255, 255, 255, 0.16);
+  --bt-hero-btn-bg: #ffffff;
+  --bt-hero-btn-fg: #030304;
+  --bt-hero-btn-hover: #e4e4e7;
+  --bt-mint-bg: #0d2118;
+  --bt-mint-fg: #6cc49d;
+  --bt-mint-border: rgba(108, 196, 157, 0.28);
+}
+
+/* Light theme tokens aligned to baseti.me DESIGN.md */
+:root[data-theme='light'],
+[data-theme='light'] ::backdrop {
+  color-scheme: light;
+  --sl-color-white: #17191c;
+  --sl-color-gray-1: #272c30;
+  --sl-color-gray-2: #454a53;
+  --sl-color-gray-3: #5f646e;
+  --sl-color-gray-4: #8b909a;
+  --sl-color-gray-5: #e2e4e8;
+  --sl-color-gray-6: #f5f6f8;
+  --sl-color-gray-7: #fafbfc;
+  --sl-color-black: #ffffff;
+
+  --sl-color-accent-low: #edf5fc;
+  --sl-color-accent: #315e8a;
+  --sl-color-accent-high: #204b75;
+
+  --sl-color-text: var(--sl-color-gray-2);
+  --sl-color-text-accent: #315e8a;
+  --sl-color-text-invert: #ffffff;
+  --sl-color-bg: #ffffff;
+  --sl-color-bg-nav: #ffffff;
+  --sl-color-bg-sidebar: #f7f8fa;
+  --sl-color-bg-inline-code: #f5f6f8;
+  --sl-color-bg-accent: #315e8a;
+  --sl-color-hairline-light: #ededf0;
+  --sl-color-hairline: #ededf0;
+  --sl-color-hairline-shade: #e4e4e7;
+
+  --sl-color-blue-low: #edf5fc;
+  --sl-color-blue: #315e8a;
+  --sl-color-blue-high: #204b75;
+  --sl-color-green-low: #edf4ef;
+  --sl-color-green: #2f7650;
+  --sl-color-green-high: #213c2b;
+  --sl-color-orange-low: #fef7e6;
+  --sl-color-orange: #875a00;
+  --sl-color-orange-high: #5e3e00;
+  --sl-color-purple-low: #f3effb;
+  --sl-color-purple: #7340ba;
+  --sl-color-purple-high: #4b2680;
+  --sl-color-red-low: #fcecf4;
+  --sl-color-red: #8b3e69;
+  --sl-color-red-high: #5f2546;
+
+  --bt-surface: #ffffff;
+  --bt-surface-subtle: #f7f8fa;
+  --bt-border: #ededf0;
+  --bt-border-strong: #d4d7de;
+  --bt-hero-btn-bg: #17191c;
+  --bt-hero-btn-fg: #ffffff;
+  --bt-hero-btn-hover: #2c3036;
+  --bt-mint-bg: #edf4ef;
+  --bt-mint-fg: #213c2b;
+  --bt-mint-border: #cde0d3;
+}
+
+/* Typography & accessibility */
+html {
+  letter-spacing: -0.008em;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sl-color-accent);
+  outline-offset: 3px;
+}
+
+.sl-markdown-content h1,
+.hero h1 {
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.sl-markdown-content h2,
+.sl-markdown-content h3 {
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.sl-markdown-content table,
+.sl-badge,
+.bt-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Calm charcoal primary CTA & bordered secondary CTA */
+.sl-link-button.primary {
+  background: var(--bt-hero-btn-bg);
+  border-color: var(--bt-hero-btn-bg);
+  color: var(--bt-hero-btn-fg);
+  border-radius: 11px;
+  font-weight: 600;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.sl-link-button.primary:hover,
+.sl-link-button.primary:focus-visible {
+  background: var(--bt-hero-btn-hover);
+  border-color: var(--bt-hero-btn-hover);
+  color: var(--bt-hero-btn-fg);
+}
+
+.sl-link-button.secondary {
+  background: var(--bt-surface);
+  border-color: var(--bt-border-strong);
+  color: var(--sl-color-white);
+  border-radius: 11px;
+  font-weight: 600;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.sl-link-button.secondary:hover,
+.sl-link-button.secondary:focus-visible {
+  background: var(--bt-surface-subtle);
+  border-color: var(--sl-color-gray-4);
+  color: var(--sl-color-white);
+}
+
+/* Cards & link cards */
+.card,
+.sl-link-card {
+  border-radius: 14px;
+  border-color: var(--bt-border);
+  background: var(--bt-surface);
+  box-shadow: none;
+}
+
+.sl-link-card:hover {
+  border-color: var(--bt-border-strong);
+  background: var(--bt-surface-subtle);
+}
+
+/* Asides: align tip with basetime sage green */
+.starlight-aside {
+  border-radius: 12px;
+}
+
+.starlight-aside--tip {
+  --sl-color-asides-text-accent: var(--sl-color-green-high);
+  --sl-color-asides-border: var(--sl-color-green);
+  background-color: var(--sl-color-green-low);
+}
+
+/* Keyboard keys */
+.sl-markdown-content kbd {
+  display: inline-block;
+  padding: 0.1rem 0.42rem;
+  font-family: var(--sl-font-mono);
+  font-size: 0.8em;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--sl-color-white);
+  background: var(--bt-surface-subtle);
+  border: 1px solid var(--bt-border-strong);
+  border-radius: 6px;
+}
+
+/* Double-bezel screenshot frame matching baseti.me mk-stage-window */
+.bt-screen-frame {
+  margin-block: 1.5rem;
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--bt-surface-subtle);
+  border: 1px solid var(--bt-border);
+}
+
+.bt-screen-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--bt-border);
+}
+
+.bt-screen-frame figcaption {
+  margin-top: 0.625rem;
+  padding-inline: 0.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--sl-color-gray-3);
+}
+
+/* Adaptive light/dark diagram switcher */
+.bt-diagram {
+  margin-block: 1.5rem;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--bt-surface-subtle);
+  border: 1px solid var(--bt-border);
+}
+
+.bt-diagram img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.bt-diagram figcaption {
+  margin-top: 0.625rem;
+  padding-inline: 0.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--sl-color-gray-3);
+}
+
+:root[data-theme='light'] .bt-diagram-dark {
+  display: none;
+}
+
+:root:not([data-theme='light']) .bt-diagram-light {
+  display: none;
+}
+
+/* Landing page quick-pill & mint highlight */
+.bt-mint-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  background: var(--bt-mint-bg);
+  color: var(--bt-mint-fg);
+  border: 1px solid var(--bt-mint-border);
+}
+
+/* Splash hero balanced stage */
+@media (min-width: 50rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: 2.5rem;
+    padding-block: clamp(2rem, 6vmin, 4.5rem);
+  }
+
+  .hero > .hero-html {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+.bt-hero-stage {
+  width: 100%;
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--bt-surface-subtle);
+  border: 1px solid var(--bt-border);
+}
+
+.bt-hero-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--bt-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

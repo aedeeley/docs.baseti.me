@@ -1,0 +1,40 @@
+---
+title: Projects, Tasks & Checklists
+description: Organize client delivery with List, Kanban Board, Cards, and Table task views, checklists, recurring tasks, reusable templates, hour budgets, retainers, and change orders.
+---
+
+import ScreenFrame from '../../../components/ScreenFrame.astro';
+
+basetime connects **Clients → Projects → Tasks → Time Entries** so work stays linked from initial proposal to final invoice without manual cross-referencing.
+
+<ScreenFrame
+  src="/screens/tasks.webp"
+  alt="Tasks Kanban Board showing Ready, In progress, Waiting, and Complete columns with steps and inline timers"
+  caption="Tasks Kanban Board displaying Ready, In progress, Waiting, and Complete columns with checklist steps and inline timers."
+/>
+
+## Views: List, Kanban Board, Cards & Table
+
+Switch seamlessly between four layouts under **Work → Projects** and **Work → Tasks**:
+
+- **Kanban Board:** Drag and drop tasks across four standard workflow columns—`Ready`, `In progress`, `Waiting`, and `Complete`.
+- **List & Cards:** Scan grouped tasks with client color indicators, due dates, note previews, and inline timers.
+- **Table:** Sort and review dense task attributes, assignees, estimated minutes, and status columns.
+
+Your preferred list/card density and sorting preferences (`recent`, `name`, `due date`, whether to show completed tasks or task note previews) are saved per account.
+
+## Inline Creation (`WorkAssociationSelect`)
+
+Every client, project, and task picker across basetime lets you create a new client, project, or task inline—even inside an empty or filtered search dropdown—immediately selecting the new record, preserving your current form draft, and inheriting the active client/project context.
+
+## Checklists, Recurring Tasks & Project Templates
+
+- **Task Checklists & Estimates:** Break tasks into checkable steps, add Markdown/plain notes, set estimated durations (`estimateMinutes`), and attach inline timers directly to individual tasks or projects.
+- **Recurring Tasks:** Configure tasks that automatically regenerate on repeating schedules for ongoing maintenance or monthly client work.
+- **Project Templates:** Save repeatable milestone and task checklists (`workspace_templates`) to spin up new client engagements in seconds.
+
+## Hour Budgets, Retainers & Change Orders
+
+- **Project Hour Budgets:** Set a target hour budget on any project to display a live progress bar against team-recorded time (excluding unrecorded planned schedule blocks). Team workspaces automatically trigger one alert at **80%** and **100%** for each budget revision without blocking active timers.
+- **Retainers & Change Orders:** Track recurring monthly client retainers alongside formal scope additions via **Change Orders** linked directly to projects and billing.
+- **Client Next Step (`client_next_step`):** Set an explicit next milestone label for shared portal visibility, or let basetime derive status automatically from active project work.

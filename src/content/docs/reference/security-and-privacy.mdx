@@ -1,0 +1,43 @@
+---
+title: Security, Privacy & Compliance
+description: How basetime isolates tenant workspaces with PostgreSQL RLS, encrypts integration secrets with AES-256-GCM, signs real-time WebSockets, verifies e-signatures, and protects your data.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import ThemeDiagram from '../../../components/ThemeDiagram.astro';
+
+basetime is built to keep client data, private internal notes, payment credentials, and external integration tokens cleanly isolated at every layer of the stack.
+
+<ThemeDiagram
+  lightSrc="/diagrams/readme-architecture-light.svg"
+  darkSrc="/diagrams/readme-architecture-dark.svg"
+  alt="Layered architecture across Web Surfaces, Cloudflare Workers, Supabase Auth and PostgreSQL RLS, and external integrations"
+  caption="basetime layered architecture across client/public surfaces, Cloudflare Workers edge runtime, Supabase Auth & PostgreSQL RLS, and external integrations."
+/>
+
+## Technical & Data Safeguards
+
+- **Tenant & Role Isolation:** Authentication uses **Supabase Auth** (Google, Microsoft, GitHub OAuth, email/password, and email OTP). Every database table enforces **PostgreSQL Row-Level Security (RLS)** combined with server-side ownership, team role, project membership, and column-level `SELECT` allowlists—ensuring private CRM notes, call logs, hourly rates, and unshared work never leak to unauthorized teammates or external portal visitors.
+- **AES-256-GCM Encrypted Secrets:** Third-party OAuth refresh tokens (Google and Outlook Calendar) and outbound webhook signing secrets (`whsec_*`) are encrypted at rest on the server using **AES-256-GCM** and are never exposed to browser clients.
+- **Real-Time Sync Hardening:** Live collaboration and the **Messages** dock run over **Cloudflare Durable Objects WebSockets** authorized by short-lived **HMAC-SHA256 tickets** rather than broad unauthenticated channels.
+- **Transport & Privacy Headers:** All production traffic requires HTTPS/TLS with **HSTS**, `X-Content-Type-Options: nosniff`, and `X-Frame-Options: SAMEORIGIN`. Authenticated, API, and tokenized client links enforce `Cache-Control: private, no-store`; shared portals, invoices, estimates, intake forms, booking pages, and published reports also send `Referrer-Policy: no-referrer` and `X-Robots-Tag: noindex, nofollow, noarchive`.
+- **Verified E-Signature Audit Integrity:** Estimate e-signatures log a 6-digit email OTP verification timestamp, typed legal name, consent version, and a canonical **SHA-256 document fingerprint** of accepted scope and optional add-ons.
+- **PCI-Minimized Payments & Signed Webhooks:** Card and bank checkout flows execute strictly on Stripe-hosted surfaces—full card numbers and security codes never touch basetime servers. Incoming Stripe webhooks and outgoing basetime webhooks are verified cryptographically with HMAC signatures.
+- **Google API Limited Use & Zero Ad Tracking:** basetime's use of Google Calendar API data adheres strictly to Google's **Limited Use** requirements (disconnecting under **Settings → Integrations** deletes stored OAuth tokens immediately). The signed-in workspace uses **zero advertising cookies or third-party behavioral ad trackers**, and error telemetry scrubs tokens, secrets, and email addresses before storage.
+
+## Data Ownership, DPA & Legal Operator
+
+- **You own your workspace data:** Export all records anytime as clean JSON (**Settings → Account → Privacy & data**) or filtered CSVs.
+- **Legal Operator:** **Prism Limited**, `5735 W Atlantic Pl, Lakewood, CO, USA` &middot; Phone: `(720) 598-2477`
+- **Official Trust & Legal Pages:**
+  - [Security Overview](https://baseti.me/security)
+  - [Privacy Policy](https://baseti.me/privacy)
+  - [Terms of Service](https://baseti.me/terms)
+  - [Data Processing Addendum (DPA)](https://baseti.me/dpa)
+  - [Refund Policy](https://baseti.me/refunds) &middot; [Acceptable Use](https://baseti.me/acceptable-use)
+
+## Responsible Vulnerability & DMCA Reporting
+
+<Aside type="caution">
+  If you discover a potential security issue, please report it privately before public disclosure by emailing **info@pri5m.com** with the subject **`Security report`** and clear reproduction steps scoped strictly to your own test account. Send written DMCA notices under 17 U.S.C. &sect; 512(c)(3) to the same address.
+</Aside>

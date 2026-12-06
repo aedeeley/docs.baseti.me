@@ -1,0 +1,120 @@
+---
+title: API Tokens & MCP AI Tools
+description: Authenticate with scoped bt_* API tokens at POST https://app.baseti.me/api/mcp using JSON-RPC 2.0 and connect AI assistants across 15 workspace and CRM tools.
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+basetime provides a native **Model Context Protocol (MCP)** endpoint over HTTP JSON-RPC 2.0 so AI assistants (such as Claude Desktop or Cursor) and automation scripts can read and update workspace and CRM records securely using scoped `bt_*` API tokens.
+
+## Endpoint & Authentication
+
+- **Endpoint:** `POST https://app.baseti.me/api/mcp`
+- **Protocol version:** `2024-11-05` (JSON-RPC 2.0)
+- **Authentication:** `Authorization: Bearer bt_<token>`
+- **Content-Type:** `application/json` (requests without `application/json` return `415`)
+- **Limits:** `65,536` bytes (`64 KB`) max request body (`413` if exceeded); **`60` calls per minute per API token** (`429` with `Retry-After: 60` when exceeded)
+
+## Creating & Revoking Scoped API Tokens
+
+<Steps>
+
+1. **Open API tokens in Settings**
+
+   Go to **Settings → Integrations** (requires an active paid subscription).
+
+2. **Choose a descriptive name and scopes**
+
+   Give the token a clear name (1–120 characters) and pick its access scopes:
+   - `read` — Allows calling read-only tools (`list_*`, `get_client`, `budget_status`, `unbilled_summary`).
+   - `write` — Required for mutating tools (`create_task`, `log_time`, `create_client`, `update_client`, `log_client_activity`, `create_opportunity`, `update_opportunity_stage`).
+
+3. **Save the `bt_*` token immediately**
+
+   basetime stores only a SHA-256 hash of the token and a short prefix (`token_prefix`). The full `bt_...` secret is displayed only once at creation. You can revoke any token immediately under **Settings → Integrations**.
+
+</Steps>
+
+<Aside type="note">
+  In team workspaces, API tokens respect the owning user's team role, project assignments, and permissions—a token never grants access beyond what that teammate is authorized to read or modify.
+</Aside>
+
+## All 15 MCP Tools
+
+### Workspace, Tasks, Time & Billing Tools (7 Tools)
+
+| Tool Name | Scope | Required Parameters | Optional Parameters & Behavior |
+| :--- | :--- | :--- | :--- |
+| `list_clients` | `read` | — | `includeArchived` (boolean), `query` (string), `limit` (`1`–`100`) |
+| `list_projects` | `read` | — | `clientId`, `status` (`active` \| `paused` \| `complete`), `includeArchived`, `limit` (`1`–`100`) |
+| `list_tasks` | `read` | — | `projectId`, `clientId`, `status` (`ready` \| `in_progress` \| `waiting` \| `complete`), `limit` (`1`–`100`) |
+| `create_task` | `write` | `title` (1–240 chars) | `projectId`, `clientId`, `notes` (max 5000), `dueAt`, `estimateMinutes` (&ge;0), `status` |
+| `log_time` | `write` | `title` (1–240 chars) | `minutes` (`1`–`1440`), `startAt`, `endAt`, `clientId`, `projectId`, `taskId`, `billable`, `notes` (max 5000) |
+| `budget_status` | `read` | — | `projectId` — summarizes project hour budgets against recorded time |
+| `unbilled_summary` | `read` | — | `clientId` — summarizes unbilled billable time grouped by client and currency |
+
+### CRM & Pipeline Tools (8 Tools)
+
+| Tool Name | Scope | Required Parameters | Optional Parameters & Behavior |
+| :--- | :--- | :--- | :--- |
+| `get_client` | `read` | `clientId` | Returns CRM details, contacts, open/recent opportunities, recent activity, and project count |
+| `create_client` | `write` | `name` (1–120 chars) | `contactName`, `contactEmail`, `contactPhone`, `website`, `relationshipStatus` (`lead` \| `active` \| `past`), `leadSource`, `tags` (max 20), `nextFollowUpOn` (`YYYY-MM-DD`), `nextFollowUpNote` |
+| `update_client` | `write` | `clientId` | Updates `relationshipStatus`, `nextFollowUpOn`, `nextFollowUpNote`, `leadSource`, `tags`, or primary contact fields (nullable fields supported) |
+| `log_client_activity` | `write` | `clientId`, `kind`, `body` | `kind`: `note` \| `call` \| `meeting` \| `email_log`; optional `projectId`, `subject`. Updates `last_activity_at` |
+| `list_opportunities` | `read` | — | `clientId`, `stage` (`Inquiry` \| `Discovery` \| `Proposal` \| `Won` \| `Lost`), `limit` (`1`–`100`) |
+| `create_opportunity` | `write` | `clientId`, `title` | `stage`, `valueCents`, `currency` (3-letter ISO), `expectedCloseOn`, `source`, `nextStepNote` |
+| `update_opportunity_stage` | `write` | `opportunityId`, `stage` | `lostReason`, `nextStepNote`. Moving a `lead` client's opportunity to `Won` promotes the client to `active` |
+| `list_follow_ups` | `read` | — | `dueBefore` (`YYYY-MM-DD`), `includeFuture` — lists unarchived clients with scheduled follow-ups sorted ascending |
+
+## Quick Test with `curl`
+
+<Tabs>
+  <TabItem label="initialize">
+```bash
+curl -sS https://app.baseti.me/api/mcp \
+  -H "Authorization: Bearer $BASETIME_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "initialize",
+    "params": {
+      "protocolVersion": "2024-11-05",
+      "capabilities": {},
+      "clientInfo": { "name": "my-client", "version": "1.0.0" }
+    }
+  }'
+```
+  </TabItem>
+  <TabItem label="tools/list">
+```bash
+curl -sS https://app.baseti.me/api/mcp \
+  -H "Authorization: Bearer $BASETIME_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/list",
+    "params": {}
+  }'
+```
+  </TabItem>
+  <TabItem label="tools/call">
+```bash
+curl -sS https://app.baseti.me/api/mcp \
+  -H "Authorization: Bearer $BASETIME_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 3,
+    "method": "tools/call",
+    "params": {
+      "name": "list_follow_ups",
+      "arguments": {
+        "includeFuture": false
+      }
+    }
+  }'
+```
+  </TabItem>
+</Tabs>

@@ -1,0 +1,28 @@
+---
+interface Props {
+  lightSrc: string;
+  darkSrc: string;
+  alt: string;
+  caption?: string;
+}
+
+const { lightSrc, darkSrc, alt, caption } = Astro.props;
+---
+
+<figure class="bt-diagram not-content">
+  <img
+    class="bt-diagram-light"
+    src={lightSrc}
+    alt={alt}
+    loading="lazy"
+    decoding="async"
+  />
+  <img
+    class="bt-diagram-dark"
+    src={darkSrc}
+    alt={alt}
+    loading="lazy"
+    decoding="async"
+  />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

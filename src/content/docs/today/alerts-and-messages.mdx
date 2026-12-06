@@ -1,0 +1,39 @@
+---
+title: Alerts Hub & Messages Dock
+description: Stay on top of smart CRM/budget alerts and real-time team and client conversations via the persistent Messages dock.
+---
+
+import ScreenFrame from '../../../components/ScreenFrame.astro';
+
+basetime pairs proactive workspace nudges in the **Alerts Hub** with real-time conversation threads in the **Persistent Messages Dock**—powered by Cloudflare Durable Objects WebSockets so updates arrive instantly across signed-in tabs and teammates.
+
+<ScreenFrame
+  src="/screens/messages.webp"
+  alt="Persistent Messages dock open over Today with Inbox, Clients, and Alerts tabs"
+  caption="Persistent Messages dock anchored at the bottom-right with Inbox, Clients, and Alerts tabs."
+/>
+
+## Persistent Messages Dock
+
+Click the **Messages** launcher in the bottom-right corner from any workspace route to open the compact dock without leaving your current task:
+
+- **Three organized tabs:**
+  - **Inbox:** Direct messages and internal team channels (participant-only DMs stay private).
+  - **Clients:** Threads tied directly to Client Hubs, keeping client-facing messages and team context separated from private internal channels.
+  - **Alerts:** Chronological feed of actionable workspace alerts.
+- **Rich workspace context:** Quote earlier messages, `@mention` teammates, and insert clickable **work reference chips** that jump straight to a client, project, or task.
+- **Keyboard & draft ergonomics:** Minimizing the dock preserves unsent drafts for your current session. Press <kbd>Esc</kbd> to dismiss an open mention/reference picker first, then minimize the dock and restore focus where you left off. On mobile, Messages sits cleanly above the bottom navigation bar.
+
+## Alerts Hub & Smart Triggers
+
+Both the **Alerts** tab in the Messages dock and Today's **Needs attention** module surface proactive reminders across your CRM, billing, and projects:
+
+| Alert Type | When It Triggers | Quick Actions |
+| :--- | :--- | :--- |
+| **Follow-ups due / overdue** | `next_follow_up_on` is today or in the past | Snooze **+3d**, log completion with **Done**, or open Client Hub |
+| **Untouched new leads** | A `lead` client has gone **>48 hours** with no `last_activity_at` and no scheduled follow-up | Schedule a follow-up, log a call/email, or send an intake/portal message |
+| **Quiet sent estimates** | An issued estimate has waited **>7 days** without a signature or a future follow-up date | Preview link, resend email, or set a follow-up |
+| **Project hour budget alerts** | Team recorded hours cross **80%** or **100%** of a project's budget target | Review project hours or issue a change order |
+| **Timesheet & invoice nudges** | Pending weekly timesheet approvals or overdue invoices | Approve/return week or send invoice reminder |
+
+You can snooze follow-ups directly from Today or mute specific notification categories in your alerts settings when you want a quieter workspace.

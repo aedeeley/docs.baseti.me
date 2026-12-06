@@ -1,0 +1,57 @@
+---
+title: Navigation & Shortcuts
+description: Navigate basetime faster with Cmd/Ctrl+K Quick Search, natural-language time logging, Calendar hotkeys, and Edit layout mode.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+basetime is built for fast keyboard navigation alongside clean visual controls on desktop and mobile.
+
+## Quick Search (`⌘K` / `Ctrl+K`)
+
+Press <kbd>⌘K</kbd> on macOS or <kbd>Ctrl</kbd>+<kbd>K</kbd> on Windows/Linux from anywhere in the workspace (or click **Search workspace** in the navigation rail) to open the Quick Search command bar:
+
+- **Jump to any destination or record:** Search clients, projects, tasks, estimates, invoices, and hidden navigation sections by name.
+- **Run workspace actions:** Start or stop your Focus timer, create a client/project/task/meeting, or jump into Settings.
+- **Log time with natural language:** Type quick time entries directly from the command bar without opening the Calendar page.
+- **Search Help & FAQ:** Query any of the built-in 15 help categories inline without losing your current screen.
+
+Press <kbd>Esc</kbd> to close Quick Search, any open popover, or Settings dialogs.
+
+## Calendar Keyboard Shortcuts
+
+While on **Schedule**, single-key shortcuts move across views and dates immediately (press <kbd>?</kbd> anytime to view the live shortcut legend):
+
+| Shortcut | Action |
+| :--- | :--- |
+| <kbd>T</kbd> | Jump to Today |
+| <kbd>D</kbd> | Switch to Day view |
+| <kbd>W</kbd> | Switch to 5-day / Week view |
+| <kbd>M</kbd> | Switch to Month view |
+| <kbd>[</kbd> or <kbd>P</kbd> | Move to Previous period |
+| <kbd>]</kbd> or <kbd>N</kbd> | Move to Next period |
+| <kbd>C</kbd> | Create a new Event, Work block, or Time entry |
+| <kbd>⌘Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Undo the last calendar edit (move, resize, delete, or duplicate) |
+| <kbd>⌘⇧Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> | Redo the last undone calendar edit |
+| <kbd>?</kbd> | Open Calendar shortcut reference |
+
+## Sidebar vs. Horizontal Top Navigation
+
+Every user can personalize their workspace shell under **Settings → Navigation** (or by clicking **Edit layout** right in the navigation rail):
+
+- **Sidebar or Top Nav:** Keep a vertical left rail (collapsible to compact icon width) or switch to a horizontal top navigation bar.
+- **Reorder or hide pages:** Drag links (or press <kbd>Space</kbd>/<kbd>Enter</kbd> and arrow keys) to reorder `Today`, `Schedule`, `Work`, `Billing`, `Reports`, and `Team`. Hidden pages remain accessible anytime via <kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd>.
+- **Pinned Sidebar Modules (up to 3):** Choose from **9 modules** to display beneath your primary nav links (`Clients`, `Invoiced & owed`, `Projects`, `Tasks`, `Up next`, `Focus timer`, `Recent alerts`, `Weekly time`, `Quick actions`).
+- **Mobile Bottom Navigation:** On narrow viewports, your primary destinations automatically adapt into a bottom navigation bar with a **More** drawer for Quick Search, Settings, Help & FAQ, and account controls.
+
+## Replaying the Guided Interactive Tutorial
+
+If you skipped onboarding or want a refresher without touching real client records:
+
+1. Open your bottom-left user popup and select **Settings → Account**.
+2. Scroll to **Guided tour** and click **Restart or resume tutorial**.
+3. Explore **Today**, **Schedule**, **Work**, **Billing**, and **Reports** using isolated tutorial sample data.
+
+<Aside type="note">
+  While tutorial mode is active, production mutations such as real client communication, live portal links, client merges, and published report snapshots are blocked to keep real workspace data safe.
+</Aside>

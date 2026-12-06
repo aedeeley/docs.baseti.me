@@ -1,0 +1,22 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+  sampleNote?: boolean;
+}
+
+const { src, alt, caption, sampleNote = true } = Astro.props;
+const fullCaption = caption
+  ? sampleNote
+    ? `${caption} (Fictional sample workspace data.)`
+    : caption
+  : sampleNote
+    ? 'Fictional sample workspace data.'
+    : undefined;
+---
+
+<figure class="bt-screen-frame not-content">
+  <img src={src} alt={alt} loading="lazy" decoding="async" />
+  {fullCaption && <figcaption>{fullCaption}</figcaption>}
+</figure>

@@ -1,0 +1,37 @@
+---
+title: Invoicing, Retainers & Expenses
+description: Create invoices across 165 ISO currencies, import unbilled hours and expenses in one click, automate recurring invoices and retainers, and export PDFs.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import ScreenFrame from '../../../components/ScreenFrame.astro';
+
+**Billing → Invoices** brings together manual and time-backed invoicing, billable expenses, retainers, recurring schedules, and **165 ISO currencies** in one workspace.
+
+<ScreenFrame
+  src="/screens/billing.webp"
+  alt="Invoices overview showing Draft, Awaiting payment, and Paid balances across multiple currencies"
+  caption="Invoices dashboard summarizing Draft, Awaiting payment, and Paid balances without cross-currency conversion."
+/>
+
+## Creating Invoices & 1-Click Time Import
+
+- **Draft autosaving:** Unissued invoice drafts autosave continuously so navigating away never loses work.
+- **Import unbilled time & expenses:** Click **Import unbilled time** inside any draft invoice to pull recorded billable `Time` entries and billable expenses for that client (or project) in one click—automatically marking imported time billed so hours are never double-billed.
+- **Team approval requirement:** When weekly team timesheet approvals are active, new invoice time allocations require every covered Monday–Sunday week to be approved first.
+- **Customer preview & PDFs:** Use **Recipient preview** to inspect the exact public payment page, copy the private customer link, resend invoice emails, or download built-in PDFs.
+
+## 165 Currencies & Default Billing Settings
+
+- **165 ISO currencies:** Pre-configure your **Default currency** under **Settings → Account**, assign per-client currencies in **Work → Clients**, or override currency on any estimate or invoice. Zero-decimal, two-decimal, and three-decimal minor units render consistently across browser tables and PDFs.
+- **Business defaults:** Set default invoice numbering prefixes, tax rates, payment due days, and standard terms under **Settings → Business**.
+- **Voiding:** Issued invoices that should no longer be collected can be **Voided** while preserving audit trails (and keeping replacement invoice schedules linked when derived from a signed estimate).
+
+## Expenses, Retainers & Recurring Invoices
+
+- **Expenses:** Log receipt-backed workspace expenses as **billable** (ready to pull onto client invoices) or **non-billable** (tracked for project margin reporting).
+- **Recurring Invoices & Retainers:** Schedule automated monthly/periodic invoices and track fixed client retainers cleanly without rebuilding identical drafts each billing cycle.
+
+<Aside type="tip">
+  During your 30-day free trial, you can send up to **2 live client documents** (estimates or invoices). Unlimited billing sends, customer links, and PDF downloads unlock as soon as you start a paid subscription.
+</Aside>

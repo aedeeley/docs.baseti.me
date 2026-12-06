@@ -1,0 +1,61 @@
+---
+title: 360° Client Hub & Contacts
+description: Manage multi-stakeholder client contacts, unified timeline notes and call logs, reusable message snippets, custom fields, follow-up reminders, and client colors.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import ScreenFrame from '../../../components/ScreenFrame.astro';
+
+Every client opens into a **360&deg; Client Hub** combining relationship history, multi-stakeholder contacts, projects, billing totals, requests, deliverables, and portal access in one place.
+
+<ScreenFrame
+  src="/screens/clients.webp"
+  alt="Client Hub showing Client Billing Strip, Requests, Conversation, Work, Contacts, and 90-day portal access"
+  caption="360° Client Hub uniting the Client Billing Strip, Conversation timeline, Work, Requests, Contacts, and Portal access."
+/>
+
+## Client Hub Tabs & Billing Strip
+
+- **Client Billing Strip:** Displays live total invoiced, paid, outstanding balance, and unbilled time at the top of the Client Hub (respecting `manage_invoices` team permissions).
+- **Conversation, Work, Requests & Client access:** Switch cleanly between communication history, active projects/tasks, portal requests, deliverables, and 90-day portal link management.
+- **23 Mineral Client Colors:** Assign a signature highlight color from the 23-color mineral palette. Under basetime's *Color Has a Job* rule, that client color carries consistently across projects, tasks, and scheduled calendar blocks.
+
+## Multi-Stakeholder Contacts
+
+Store multiple contacts per client (`client_contacts`) with name, role title, email, phone, notes, and two boolean flags:
+
+- `is_primary` — Enforced by a partial unique index to at most one primary contact per client, synced back to the client's primary display fields.
+- `is_billing` — Marks billing stakeholders for estimates and invoices.
+
+*(In team workspaces, only the team leader can change contact email addresses or reassign client `owner_user_id`.)*
+
+## Unified Timeline: Message vs. Private Note vs. Touchpoints
+
+A single composer in **Conversation** switches clearly between three modes:
+
+| Composer Mode | Visibility | Purpose |
+| :--- | :--- | :--- |
+| **Message client** | Visible in the 90-day Client Portal (with optional email notification) | Client questions, scope updates, and portal replies |
+| **Private note** | **Internal only** — never shown in portals | Team context, meeting prep, account notes |
+| **Log touchpoint** | **Internal only** — never shown in portals | Log a manual `call`, `meeting`, or `email_log` (with optional subject) |
+
+The Client Hub timeline also merges intake submissions, bookings, estimates, invoices, deliverables, and system lifecycle events—filterable by `All`, `Messages`, `Notes & calls`, and `Milestones`. Posting any activity updates `clients.last_activity_at`.
+
+## Reusable Message Snippets with Merge Tokens
+
+Insert built-in or workspace-saved message templates (`workspace_templates`) directly from the snippet picker with automatic variable expansion:
+
+- `{{contact_first_name}}`
+- `{{client_name}}`
+- `{{business_name}}`
+- `{{portal_link}}`
+- `{{booking_link}}`
+
+## Custom Fields (Up to 12) & Follow-Up Snoozing
+
+- **Workspace-defined custom fields:** Team leaders/owners can define up to **12 custom client fields** (`MAX_CUSTOM_FIELDS = 12`) in **Settings**, choosing from `text`, `number`, `select` (up to 25 options), `date`, or `url`.
+- **Inline follow-ups:** Set `next_follow_up_on` with one-click presets (`Tomorrow`, `+3d`, `+1w`, `+1m`) and a follow-up note (up to 240 characters), or click **Done & log** to save a private completion note and clear the reminder. Follow-ups also appear on Today's **Needs attention** queue with `+3d` snooze.
+
+<Aside type="tip">
+  If you ever end up with duplicate client records, the workspace leader can merge them non-destructively—moving all projects, tasks, time, contacts, billing, and opportunities onto the target client. See [Importing & Exporting Clients](/getting-started/importing-clients/).
+</Aside>
