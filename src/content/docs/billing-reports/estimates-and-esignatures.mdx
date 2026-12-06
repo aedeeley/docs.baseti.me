@@ -54,7 +54,7 @@ When building an estimate under **Billing → Estimates**:
    In the same transaction as acceptance, basetime:
    - Archives a separate signed PDF containing the signature record and agreed schedule, and queues a signed-copy email to the client.
    - Creates the scheduled child invoices and **automatically issues the first invoice** (with PDF email queued; later installment invoices stay as drafts for your review).
-   - Promotes a `lead` client to `active`, marks linked pipeline opportunities `Won`, and emits the `estimate.accepted` and `opportunity.won` webhooks.
+   - Promotes a `lead` client to `active` (emitting `client.status_changed`), marks linked pipeline opportunities `Won` (emitting `opportunity.won`), and emits the `estimate.accepted` webhook.
 
 </Steps>
 

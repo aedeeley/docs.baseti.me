@@ -20,11 +20,11 @@ Every teammate holds one of three base roles, customizable with granular permiss
 
 | Role | Default Scope | Typical Responsibilities |
 | :--- | :--- | :--- |
-| **Leader** | Full workspace, billing & ownership control | Controls subscription & seats, White-Label add-on, client portal links, custom fields, ownership transfers, and role overrides |
+| **Leader** | Full workspace, billing & ownership control | Controls subscription & seats, White-Label add-on, client portal links, custom fields, workspace webhooks, ownership transfers, and role overrides |
 | **Manager** | Assigned projects & scoped operational control | Manages assigned projects and tasks; optionally granted timesheet approval, budget visibility, or invoicing permissions |
 | **Member** | Assigned work & personal time recording | Views assigned clients/projects/tasks and logs their own time; never sees private billing/rates unless explicitly granted |
 
-Granular permissions (such as **Manage invoices**, **Client communication**, viewing team reports, publishing shared reports, approving full-week timesheets, and viewing project hour budgets) are enforced both in the UI and at the API/PostgreSQL Row-Level Security layer.
+Granular permissions (such as **Manage invoices**, **Client communication**, **Manage integrations**—allowing non-leaders to manage their own API/MCP tokens while keeping workspace webhooks leader-only—viewing team reports, publishing shared reports, approving full-week timesheets, and viewing project hour budgets) are enforced both in the UI and at the API/PostgreSQL Row-Level Security layer.
 
 ## Inviting Teammates & Managing Seat Capacity
 

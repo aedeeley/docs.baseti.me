@@ -1,21 +1,27 @@
 ---
 title: Outbound Webhooks & HMAC
-description: Subscribe to 15 workspace and CRM events over HTTPS, verify X-Basetime-Signature HMAC-SHA256 payloads safely, and inspect delivery logs.
+description: Subscribe to 15 workspace and CRM events over SSRF-safe HTTPS on paid plans, handle async retries, verify X-Basetime-Signature HMAC-SHA256 payloads, and inspect redacted delivery logs.
 ---
 
 import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
-Subscribe to real-time **HMAC-SHA256 signed webhooks** under **Settings → Integrations** to connect basetime events to Zapier, Make, Cloudflare Workers, or your own backend.
+Subscribe to real-time **HMAC-SHA256 signed webhooks** under **Settings → Integrations → Webhooks & API** to connect basetime events to Zapier, Make, Cloudflare Workers, or your own backend.
+
+## Access, Roles & Limits
+
+- **Active paid subscription required:** Outbound webhooks require an active paid subscription and are not available during the cardless 30-day free trial. If a subscription lapses, pending deliveries stop cleanly instead of retrying, while leaders can still delete existing webhooks.
+- **Team Leader only:** In team workspaces, only the **Team Leader** can view, create, toggle, test, or delete workspace webhooks and inspect **Recent deliveries**.
+- **Workspace limit:** Up to **20 webhooks** per workspace.
 
 ## Endpoint Requirements (SSRF-Safe HTTPS)
 
 To keep webhook delivery safe and reliable, every destination URL is validated before saving and again before dispatch:
 
 - **HTTPS required on port 443:** URLs must start with `https://` using the default port (`443`), with no embedded username/password credentials and no control characters (`8`–`2,048` characters).
-- **Public domains only:** Localhost, `.local`, `.internal`, single-label hosts, raw IPv6 literals, and private/loopback/link-local IPv4 ranges (`10.0.0.0/8`, `127.0.0.0/8`, `169.254.0.0/16`, `172.16.0.0/12`, `192.168.0.0/16`, `100.64.0.0/10`) are rejected, as are `baseti.me` platform hostnames.
-- **No redirects & 8-second timeout:** Deliveries disallow HTTP redirects (`redirect: 'error'`) and time out after **8,000 ms**. Return any `2xx` HTTP status promptly to mark the delivery `delivered`.
+- **Public domain names only:** Endpoints must resolve via a public domain name. **All raw IPv4 and IPv6 literals** (both private and public) are rejected, along with `localhost`, `ip6-localhost`, `*.localhost`, `.local`, `.internal`, single-label hostnames, `baseti.me` / `*.baseti.me`, and platform hostnames. Cloudflare Workers also enforces `global_fetch_strictly_public` at runtime to block DNS rebinding to private IP ranges.
+- **No redirects, 8-second timeout & body discarding:** Deliveries disallow HTTP redirects (`redirect: 'error'`) and time out after **8,000 ms**. Response bodies are discarded immediately, and network or timeout errors are sanitized. Return any `2xx` HTTP status promptly to mark the delivery `delivered`.
 
-Each webhook receives a dedicated signing secret prefixed with `whsec_`, encrypted at rest using **AES-256-GCM** on basetime servers.
+Each webhook receives a dedicated signing secret prefixed with `whsec_`, shown **only once** at creation and encrypted at rest using **AES-256-GCM** on basetime servers.
 
 ## All 15 Subscribable Event Types (Plus Test Event)
 
@@ -23,30 +29,30 @@ Each webhook receives a dedicated signing secret prefixed with `whsec_`, encrypt
 
 | Event Type | Trigger |
 | :--- | :--- |
-| `time_entry.created` | A new recorded time entry (`kind = time`) is created |
-| `time_entry.stopped` | A running Focus timer stops and saves duration |
-| `task.created` | A new task is created |
-| `task.completed` | A task moves to `complete` |
-| `invoice.sent` | An invoice is issued / sent to a client |
-| `invoice.paid` | An invoice transitions to paid |
-| `booking.confirmed` | A guest confirms a booking via `/book/<id>` |
-| `booking.cancelled` | A confirmed booking is cancelled |
+| `time_entry.created` | Manual `time` entry created (`app`), Focus timer started when no timer is running (`app`), or MCP `log_time` (`mcp`) |
+| `time_entry.stopped` | Running Focus timer stops and records duration (idempotent, `app`) |
+| `task.created` | Task created in-app (`app`), generated from a client form response (`app`), or created via MCP `create_task` (`mcp`) |
+| `task.completed` | Incomplete task transitions to `complete` via toggle or edit (idempotent, `app`) |
+| `invoice.sent` | Invoice issued in-app (`app`) or auto-issued by a recurring invoice schedule (`worker`, includes `schedule_id`) |
+| `invoice.paid` | Issued invoice becomes paid in full with no disputes or refunds, via manual payment (`app`, includes `payment_method`) or online Stripe/PayPal reconciliation (`public`, includes `provider`); fires once (idempotent) |
+| `booking.confirmed` | Guest confirms a booking via `/book/<id>` (`public`). Also emits `client.created` (`lead_source: "booking"`) if automatic lead creation creates a new lead |
+| `booking.cancelled` | Confirmed booking is cancelled by the host in-app (`app`, `cancelled_by: "host"`) or by the guest via their manage link (`public`, `cancelled_by: "guest"`); fires once (idempotent) |
 
 ### CRM, Intake, Pipeline & Estimates (7 Events)
 
 | Event Type | Trigger |
 | :--- | :--- |
-| `client.created` | A new client or lead is created |
-| `client.status_changed` | A client moves between `lead`, `active`, and `past` |
-| `intake.submitted` | A public intake form (`/intake/...`) is submitted |
-| `opportunity.created` | A new CRM opportunity is created |
-| `opportunity.stage_changed` | An opportunity moves between pipeline stages |
-| `opportunity.won` | An opportunity reaches `Won` |
-| `estimate.accepted` | A client verifies email OTP and signs an estimate |
+| `client.created` | Client or lead created in-app (`app`), via MCP `create_client` (`mcp`), or automatically as a new lead from a public intake form or booking (`public`) |
+| `client.status_changed` | Client moves between `lead`, `active`, and `past` via in-app update (`app`), MCP `update_client` (`mcp`), winning a linked opportunity (`app` / `mcp`), or accepting an estimate (`public`) |
+| `intake.submitted` | Public intake form (`/intake/...`) is submitted (`public`). Also emits `client.created` (`lead_source: "intake"`) when a new lead is created |
+| `opportunity.created` | CRM opportunity is created in-app (`app`) or via MCP `create_opportunity` (`mcp`) |
+| `opportunity.stage_changed` | Opportunity moves to a different pipeline stage in-app (`app`) or via MCP `update_opportunity_stage` (`mcp`) |
+| `opportunity.won` | Opportunity reaches `won` in-app (`app`), via MCP (`mcp`), or when a client accepts a linked estimate (`public`) |
+| `estimate.accepted` | Client verifies email OTP and signs an estimate (`public`). Also emits `opportunity.won` and `client.status_changed` when a linked deal is won and a `lead` client promotes to `active` |
 
-*(You can also trigger `webhook.test` anytime from **Settings → Integrations** to test signature verification end-to-end without waiting for a live record mutation.)*
+*(You can also trigger `webhook.test` synchronously anytime by clicking **Test** under **Settings → Integrations → Webhooks & API**—even if the webhook is paused—to verify signature handling end-to-end with `data: { message, webhook_id }`. `webhook.test` cannot be selected as an event subscription filter.)*
 
-## Request Headers & JSON Envelope
+## Request Headers, JSON Envelope & Allowlisted Payloads
 
 Every `POST` request uses `Content-Type: application/json` and `User-Agent: basetime-webhooks/1.0`, along with four custom headers:
 
@@ -57,7 +63,7 @@ Every `POST` request uses `Content-Type: application/json` and `User-Agent: base
 | `X-Basetime-Timestamp` | Unix epoch timestamp in seconds (used in HMAC signature) |
 | `X-Basetime-Signature` | `t=<unix_timestamp>,v1=<hex_hmac_sha256>` |
 
-Payload JSON structure:
+Payload JSON structure (for example, `invoice.paid`):
 
 ```json
 {
@@ -66,11 +72,31 @@ Payload JSON structure:
   "created_at": "2026-12-06T16:45:00.000Z",
   "workspace_id": "a1b2c3d4-...",
   "data": {
-    "invoiceId": "inv_123",
-    "clientId": "cli_456"
+    "document_id": "doc_123",
+    "number": "INV-1042",
+    "client_id": "cli_456",
+    "currency": "USD",
+    "total": 15000,
+    "paid_amount": 15000,
+    "issued_at": "2026-12-01T15:00:00.000Z",
+    "due_date": "2026-12-15",
+    "status": "issued",
+    "source": "public",
+    "provider": "stripe"
   }
 }
 ```
+
+- **`source` attribution:** Every event's `data` object includes `"source"` (`app`, `mcp`, `public`, or `worker`), making it easy to distinguish in-app actions, MCP API calls, public portal/form activity, and scheduled background jobs.
+- **Minor currency units:** Monetary amounts such as `total`, `paid_amount`, and `value_cents` are integers in minor currency units (for example, `15000` equals `$150.00` USD).
+- **Allowlisted payloads:** Outbound webhook payloads only include allowlisted fields—omitting private notes, guest phone numbers, booking manage tokens, and internal opportunity lost reasons or next-step notes.
+
+## Async Delivery, Retries & Queue Fairness
+
+- **Best-effort async outbox:** Live workspace and public events enqueue asynchronously (`pending`) without blocking or failing the underlying action, and are drained every minute by the background delivery worker (`webhook.test` dispatches synchronously).
+- **Retries with exponential backoff:** Failed deliveries retry up to **5 total attempts** with backoff delays of **1 min**, **2 min**, **4 min**, and **8 min**. After the 5th attempt fails, the delivery is marked permanently `failed`.
+- **Queue cap & multi-tenant fairness:** Each workspace is capped at **250 pending deliveries** (additional events are skipped until pending items drain). Each worker cycle claims up to **5 deliveries per workspace** (**25 total per cycle**, processed with concurrency 5) so high-volume workspaces cannot starve others.
+- **Disabled or unentitled webhooks:** Pending deliveries for disabled webhooks or workspaces without an active paid subscription are marked permanently `failed` instead of retrying.
 
 ## Verifying `X-Basetime-Signature`
 
@@ -156,5 +182,5 @@ def verify_basetime_webhook(
 </Tabs>
 
 <Aside type="tip">
-  Check delivery status (`pending`, `delivered`, `failed`), HTTP response codes, and retry attempts anytime in **Settings → Integrations** under each webhook's delivery log.
+  Team leaders can inspect **Recent deliveries** (up to the 5 most recent workspace deliveries in the UI) under **Settings → Integrations → Webhooks & API** to check event type, status (`pending`, `delivered`, `failed`), and HTTP status codes. Payload bodies are omitted from API delivery-log responses for privacy.
 </Aside>

@@ -1,6 +1,6 @@
 ---
 title: API Tokens & MCP AI Tools
-description: Authenticate with scoped bt_* API tokens at POST https://app.baseti.me/api/mcp using JSON-RPC 2.0 and connect AI assistants across 15 workspace and CRM tools.
+description: Authenticate with scoped bt_* API tokens on paid plans at POST https://app.baseti.me/api/mcp over JSON-RPC 2.0 across 15 team-permissioned workspace and CRM tools.
 ---
 
 import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
@@ -9,35 +9,45 @@ basetime provides a native **Model Context Protocol (MCP)** endpoint over HTTP J
 
 ## Endpoint & Authentication
 
-- **Endpoint:** `POST https://app.baseti.me/api/mcp`
-- **Protocol version:** `2024-11-05` (JSON-RPC 2.0)
+- **Endpoint:** `POST https://app.baseti.me/api/mcp` (`GET` returns `405`)
+- **Protocol version:** `2024-11-05` (JSON-RPC 2.0 — supports `initialize`, `notifications/initialized` returning `204`, `ping`, `tools/list`, and `tools/call`)
 - **Authentication:** `Authorization: Bearer bt_<token>`
+- **Plan requirement:** **Active paid subscription required** — workspaces on the cardless 30-day free trial or with lapsed/canceled subscriptions receive `403` (JSON-RPC `-32003`)
 - **Content-Type:** `application/json` (requests without `application/json` return `415`)
-- **Limits:** `65,536` bytes (`64 KB`) max request body (`413` if exceeded); **`60` calls per minute per API token** (`429` with `Retry-After: 60` when exceeded)
+- **Limits:** `65,536` bytes (`64 KB`) max request body (`413` if exceeded); **`60` calls per minute per API token** (`429` with `Retry-After: 60` when exceeded); up to **50 active API tokens** per workspace
 
 ## Creating & Revoking Scoped API Tokens
 
 <Steps>
 
-1. **Open API tokens in Settings**
+1. **Open API & MCP Tokens in Settings**
 
-   Go to **Settings → Integrations** (requires an active paid subscription).
+   Go to **Settings → Integrations → Webhooks & API** and scroll to **API & MCP Tokens** (requires an **active paid subscription** — unavailable during the cardless 30-day free trial).
 
 2. **Choose a descriptive name and scopes**
 
-   Give the token a clear name (1–120 characters) and pick its access scopes:
-   - `read` — Allows calling read-only tools (`list_*`, `get_client`, `budget_status`, `unbilled_summary`).
+   Give the token a clear name (up to 80 characters in Settings; up to 120 characters via API) and pick its access scopes:
+   - `read` — Allows calling read-only tools (`list_clients`, `list_projects`, `list_tasks`, `budget_status`, `unbilled_summary`, `get_client`, `list_opportunities`, `list_follow_ups`).
    - `write` — Required for mutating tools (`create_task`, `log_time`, `create_client`, `update_client`, `log_client_activity`, `create_opportunity`, `update_opportunity_stage`).
 
 3. **Save the `bt_*` token immediately**
 
-   basetime stores only a SHA-256 hash of the token and a short prefix (`token_prefix`). The full `bt_...` secret is displayed only once at creation. You can revoke any token immediately under **Settings → Integrations**.
+   basetime stores only a SHA-256 hash of the token and a 12-character prefix (`token_prefix`), updating `last_used_at` at most once every 5 minutes. The full `bt_...` secret is displayed only once at creation. You can revoke any token anytime under **Settings → Integrations → Webhooks & API**—revocation remains available even if a subscription lapses.
 
 </Steps>
 
-<Aside type="note">
-  In team workspaces, API tokens respect the owning user's team role, project assignments, and permissions—a token never grants access beyond what that teammate is authorized to read or modify.
-</Aside>
+## Team Roles & Permission Enforcement
+
+In team workspaces, non-leaders need the **Manage integrations** permission to create or use API tokens and can only view and revoke their **own** tokens (Team Leaders manage all workspace tokens). Removing a teammate or revoking **Manage integrations** invalidates their tokens immediately.
+
+Every `/api/mcp` request re-checks the token owner's active account status, team membership, role, assigned projects, and granular permissions—a token never grants access beyond what that teammate is authorized to read or modify:
+
+- **Team Leader only:** `create_client` and modifying `contactEmail` via `update_client`.
+- **`manage_projects`:** Required for `create_task` (scoped to assigned projects and clients).
+- **`view_budgets`:** Required for `budget_status`; without it, `list_projects` returns `budgetMinutes: null`.
+- **`view_rates`:** Without it, `hourlyRateCents` and `amountCents` fields are redacted to `null`.
+- **`client_communication`:** Required for `get_client`, `update_client`, `log_client_activity`, `list_opportunities`, `create_opportunity`, `update_opportunity_stage`, and `list_follow_ups` (scoped to assigned projects/clients; task-linked activities are scoped to assigned projects or assigned tasks).
+- **`view_team_time`:** Without it, non-leaders only see their own time entries in `budget_status` and `unbilled_summary`.
 
 ## All 15 MCP Tools
 
@@ -49,7 +59,7 @@ basetime provides a native **Model Context Protocol (MCP)** endpoint over HTTP J
 | `list_projects` | `read` | — | `clientId`, `status` (`active` \| `paused` \| `complete`), `includeArchived`, `limit` (`1`–`100`) |
 | `list_tasks` | `read` | — | `projectId`, `clientId`, `status` (`ready` \| `in_progress` \| `waiting` \| `complete`), `limit` (`1`–`100`) |
 | `create_task` | `write` | `title` (1–240 chars) | `projectId`, `clientId`, `notes` (max 5000), `dueAt`, `estimateMinutes` (&ge;0), `status` |
-| `log_time` | `write` | `title` (1–240 chars) | `minutes` (`1`–`1440`), `startAt`, `endAt`, `clientId`, `projectId`, `taskId`, `billable`, `notes` (max 5000) |
+| `log_time` | `write` | `title` (1–240 chars) + `minutes` or `startAt` &amp; `endAt` | `minutes` (`1`–`1440`), `startAt`, `endAt`, `clientId`, `projectId`, `taskId`, `billable` (defaults to `true`), `notes` (max 5000) |
 | `budget_status` | `read` | — | `projectId` — summarizes project hour budgets against recorded time |
 | `unbilled_summary` | `read` | — | `clientId` — summarizes unbilled billable time grouped by client and currency |
 
@@ -58,13 +68,21 @@ basetime provides a native **Model Context Protocol (MCP)** endpoint over HTTP J
 | Tool Name | Scope | Required Parameters | Optional Parameters & Behavior |
 | :--- | :--- | :--- | :--- |
 | `get_client` | `read` | `clientId` | Returns CRM details, contacts, open/recent opportunities, recent activity, and project count |
-| `create_client` | `write` | `name` (1–120 chars) | `contactName`, `contactEmail`, `contactPhone`, `website`, `relationshipStatus` (`lead` \| `active` \| `past`), `leadSource`, `tags` (max 20), `nextFollowUpOn` (`YYYY-MM-DD`), `nextFollowUpNote` |
+| `create_client` | `write` | `name` (1–120 chars) | `contactName`, `contactEmail`, `contactPhone`, `website`, `relationshipStatus` (`lead` \| `active` \| `past`; defaults to `active`), `leadSource`, `tags` (max 20), `nextFollowUpOn` (`YYYY-MM-DD`), `nextFollowUpNote` |
 | `update_client` | `write` | `clientId` | Updates `relationshipStatus`, `nextFollowUpOn`, `nextFollowUpNote`, `leadSource`, `tags`, or primary contact fields (nullable fields supported) |
 | `log_client_activity` | `write` | `clientId`, `kind`, `body` | `kind`: `note` \| `call` \| `meeting` \| `email_log`; optional `projectId`, `subject`. Updates `last_activity_at` |
-| `list_opportunities` | `read` | — | `clientId`, `stage` (`Inquiry` \| `Discovery` \| `Proposal` \| `Won` \| `Lost`), `limit` (`1`–`100`) |
-| `create_opportunity` | `write` | `clientId`, `title` | `stage`, `valueCents`, `currency` (3-letter ISO), `expectedCloseOn`, `source`, `nextStepNote` |
-| `update_opportunity_stage` | `write` | `opportunityId`, `stage` | `lostReason`, `nextStepNote`. Moving a `lead` client's opportunity to `Won` promotes the client to `active` |
-| `list_follow_ups` | `read` | — | `dueBefore` (`YYYY-MM-DD`), `includeFuture` — lists unarchived clients with scheduled follow-ups sorted ascending |
+| `list_opportunities` | `read` | — | `clientId`, `stage` (`inquiry` \| `discovery` \| `proposal` \| `won` \| `lost`), `limit` (`1`–`100`) |
+| `create_opportunity` | `write` | `clientId`, `title` | `stage` (`inquiry` \| `discovery` \| `proposal` \| `won` \| `lost`; defaults to `inquiry`), `valueCents`, `currency` (3-letter ISO), `expectedCloseOn`, `source`, `nextStepNote`. Enforces the **500-opportunity** workspace cap (`-32602` when full); creating directly in `won` promotes a `lead` client to `active` |
+| `update_opportunity_stage` | `write` | `opportunityId`, `stage` | `stage` (`inquiry` \| `discovery` \| `proposal` \| `won` \| `lost`), `lostReason`, `nextStepNote`. Moving a `lead` client's opportunity to `won` promotes the client to `active` |
+| `list_follow_ups` | `read` | — | `dueBefore` (`YYYY-MM-DD`), `includeFuture` — lists unarchived clients with follow-ups due on or before today by default (unless `dueBefore` or `includeFuture: true` is passed), sorted ascending |
+
+## Outbound Webhooks from MCP Mutations
+
+Mutating MCP tools (`create_task`, `log_time`, `create_client`, `update_client`, `create_opportunity`, and `update_opportunity_stage`) emit corresponding workspace [outbound webhooks](/developers/webhooks/) on a best-effort basis with `"source": "mcp"` inside `data`.
+
+<Aside type="tip">
+  If an automation consumes basetime webhooks and also calls `/api/mcp`, inspect `data.source === "mcp"` in incoming payloads to avoid infinite feedback loops.
+</Aside>
 
 ## Quick Test with `curl`
 
