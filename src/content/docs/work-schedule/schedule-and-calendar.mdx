@@ -1,12 +1,12 @@
 ---
-title: Schedule, Find Time & Holidays
-description: Plan work visually across Day, 5-day, and Month Schedule views with Event, Work, and Time layers, Find time slot discovery, drag/resize with undo/redo, and recurring personal holidays.
+title: Calendar, Find Time & Holidays
+description: Plan work visually across Day, 5-day, and Month Calendar views with Event, Work, and Time layers, Find time slot discovery, drag/resize with undo/redo, and recurring personal holidays.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 import ScreenFrame from '../../../components/ScreenFrame.astro';
 
-**Schedule** brings your planned meetings, client work blocks, recorded time entries, external calendar events, and personal time off onto one unified calendar.
+**Calendar** brings your planned meetings, client work blocks, recorded time entries, external calendar events, and personal time off onto one unified schedule.
 
 <ScreenFrame
   src="/screens/calendar.webp"
@@ -16,7 +16,7 @@ import ScreenFrame from '../../../components/ScreenFrame.astro';
 
 ## Views & Calendar Layers (`Event`, `Work`, `Time`)
 
-Switch across **Day**, **5-day**, and **Month** views using the toolbar or keyboard shortcuts (<kbd>D</kbd>, <kbd>W</kbd>, <kbd>M</kbd>, <kbd>T</kbd> for Today, <kbd>[</kbd>/<kbd>]</kbd> to step). Every item on Schedule belongs to one of three distinct layers:
+Switch across **Day**, **5-day**, and **Month** views using the toolbar or keyboard shortcuts (<kbd>D</kbd>, <kbd>W</kbd>, <kbd>M</kbd>, <kbd>T</kbd> for Today, <kbd>[</kbd>/<kbd>]</kbd> to step). Every item on **Calendar** belongs to one of three distinct layers:
 
 | Layer | Purpose | Counts in Reports & Invoices? |
 | :--- | :--- | :--- |
@@ -33,7 +33,7 @@ You can filter layers cleanly, adjust calendar week spacing in Settings, and dup
 
 ## Find Time Slot Discovery
 
-Click **Find time** on Schedule to scan your calendar across your chosen working hours and identify open availability gaps across:
+Click **Find time** on Calendar to scan your schedule across your chosen working hours and identify open availability gaps across:
 
 - Existing basetime events, work blocks, and bookings
 - Connected Google and Outlook Calendar events
@@ -41,11 +41,11 @@ Click **Find time** on Schedule to scan your calendar across your chosen working
 
 ## Personal Recurring Holidays & Time Off
 
-Open **Schedule → Schedule tools → Holidays** to configure personal annual time off (stored per user account even inside team workspaces; nothing is observed by default):
+Open **Calendar → Calendar tools → Holidays** (or **Settings → Integrations**) to configure personal annual time off (stored per user account even inside team workspaces; nothing is observed by default):
 
 - **Opt-in US suggestions** or **Custom holidays** with a live multi-year date preview.
 - Choose a **fixed month/day** (with optional nearest-weekday observance moving Saturday → Friday and Sunday → Monday) or the **first through fifth / last weekday of a month** (leap-year Feb 29 and missing 5th weekdays are skipped gracefully with an explanation).
-- Saved holidays display as all-day **Time off** labels on Schedule and are automatically excluded from **Find time** and all public booking link slots. Removing a holiday can be restored via **Undo**.
+- Saved holidays display as all-day **Time off** labels on Calendar and are automatically excluded from **Find time** and all public booking link slots. Removing a holiday can be restored via **Undo**.
 
 <Aside type="tip">
   Holidays never generate fake recorded or billable time entries—they only block availability for planning and guest bookings.

@@ -17,16 +17,17 @@ import ThemeDiagram from '../../../components/ThemeDiagram.astro';
 
 ## Main Workspace Areas
 
-Every primary workflow lives in a predictable destination inside the left navigation rail (or optional horizontal top navigation):
+Every primary workflow lives in a predictable destination inside the collapsible left sidebar (and the bottom navigation bar on mobile):
 
 | Destination | What Lives There | Key Workflows |
 | :--- | :--- | :--- |
-| **Today** | Command Center & daily hub | Live KPIs, `Needs attention` queue, `Today's agenda`, `Focus timer`, `Cash flow & billing`, `Project health`, `My tasks`, and `Scratchpad` |
-| **Schedule** | Calendar, timers & booking links | Day, 5-day, and Month views, automatic time recording, Google & Outlook Calendar sync, `.ics` imports, recurring holidays, and `/book/<id>` links |
-| **Work (Manage)** | Clients, Projects & Tasks | Client `Directory`, 5-stage `Pipeline`, public `Intake` forms, 360&deg; Client Hub, 90-day client portals, versioned deliverables, and Board/List/Table tasks |
+| **Today** | Command Center & daily hub | Live KPIs, `Plan day` / `Wrap up` briefings, `Needs attention` queue, `Today's agenda`, `Focus timer`, `Cash flow & billing`, `Project health`, `My tasks`, and `Scratchpad` |
+| **Calendar** | Schedule, timers & booking links | Day, 5-day, and Month views, automatic time recording, Google & Outlook Calendar sync, `.ics` imports, recurring holidays, and `/book/<id>` links |
+| **Inbox** | Persistent Messages dock | Real-time **Team** and **Clients** threads with quoted replies, `@mentions`, and clickable work chips |
+| **Work** | Clients, Projects & Tasks | Client `Directory`, 5-stage `Pipeline`, public `Intake` forms, 360&deg; Client Hub, 90-day client portals, versioned deliverables, and List/Board/Table tasks |
 | **Billing** | Estimates, Invoices & Payments | Interactive estimates with email OTP e-signatures, multi-currency invoices (165 currencies), retainers, expenses, Stripe Connect (1% capped at $10), and PayPal ($0) |
-| **Reports** | Live analytics & sharing | `Time`, `Margin & tax`, and `Pipeline` tabs, `Saved views`, CSV/PDF exports, and read-only `/reports/shared/<token>` snapshots |
-| **Team** | Multi-seat collaboration | `Members`, `Assignments`, Monday–Sunday `Timesheets`, `Budgets` (80%/100% alerts), `Settings`, and `Plan & seats` |
+| **Reports** | Live analytics & sharing | `Time overview`, `Margin & tax`, and `Pipeline` tabs, `Saved views`, CSV/PDF exports, and read-only `/reports/shared/<token>` snapshots |
+| **Team** | Multi-seat collaboration | `Members`, `Assignments`, Monday–Sunday `Timesheets`, `Budgets` (80%/100% alerts), plus `Settings & plan` |
 
 <ScreenFrame
   src="/screens/today.webp"
@@ -36,9 +37,10 @@ Every primary workflow lives in a predictable destination inside the left naviga
 
 ## Supporting Surfaces
 
-- **Persistent Messages Dock:** Anchored at the bottom-right with **Inbox**, **Clients**, and **Alerts** tabs backed by real-time Cloudflare Durable Objects WebSockets, quoted replies, `@mentions`, and clickable work chips.
-- **Quick Search (`⌘K` / `Ctrl+K`):** Jump directly to any client, project, task, or setting, run quick actions, or search the built-in 15-category Help Center.
-- **User Popup & Settings:** Click your avatar in the bottom-left corner anytime to open **Settings** (Account, Business & White-Label, Integrations & Webhooks/MCP, Appearance & Accessibility) or replay the guided tutorial.
+- **Persistent Messages Dock:** Open **Inbox** in the sidebar (or the bottom-right launcher) for real-time **Team** and **Clients** threads backed by Cloudflare Durable Objects WebSockets, quoted replies, `@mentions`, and clickable work chips (solo workspaces open directly to the **Client Inbox**).
+- **Alerts Hub:** Open the **Alerts bell** in page headers to filter, snooze, dismiss, or mute notifications across `Feedback`, `Messages`, `Invoices`, `Estimates`, `What's new`, and `More`.
+- **Quick Search (`⌘K` / `Ctrl+K`):** Jump directly to any client, project, task, or setting, run quick actions, log time with natural language, or search the built-in 15-category Help Center.
+- **User Popup & Settings:** Click your profile card in the bottom-left corner anytime to open **Settings** (**Account**, **Appearance & accessibility**, **Business**, **Clients**, **Integrations**, **Team**), **Help & FAQ**, or replay the guided tour.
 - **Public & Client Surfaces:** Client portals (`/client-portal/...`), estimate signing links, invoice payment pages, intake forms (`/intake/...`), booking pages (`/book/<id>`), and shared reports (`/reports/shared/<token>`) never require your clients to create a basetime password or account.
 
 ## Next Steps

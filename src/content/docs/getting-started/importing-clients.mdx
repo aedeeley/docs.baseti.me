@@ -1,6 +1,6 @@
 ---
 title: Importing & Exporting Clients
-description: Import clients from CSV or vCard (with Harvest, Toggl, Bonsai, HoneyBook, and Dubsado presets), avoid duplicates, and run formula-safe CSV exports.
+description: Import clients from CSV (with Harvest, Toggl Track, Bonsai, HoneyBook, and Dubsado presets), avoid duplicates, and run formula-safe CSV exports.
 ---
 
 import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
@@ -34,15 +34,11 @@ Open **Work → Clients** and click **Import CSV** to upload a `.csv` file or pa
 
 </Steps>
 
-## vCard, Duplicate Warnings & Client Merge
+## Duplicate Warnings & Clean Imports
 
-- **vCard import:** Import individual or batched `.vcf` contact cards alongside CSV imports.
-- **Live duplicate warnings:** When creating a new client manually in the client editor, basetime checks existing active records and warns you if a client already shares the same name or email.
-- **Non-destructive client merge:** If two records for the same client already exist, a team leader (or solo workspace owner) can merge them via the client actions menu. Merging moves all projects, tasks, calendar entries, contacts (preserving a single primary contact), activities, bookings, intake submissions, deliverables, expenses, recurring invoice schedules, and CRM opportunities onto the target client, revokes the old portal links, archives the duplicate source client, and logs a merge event on the timeline.
-
-<Aside type="caution">
-  Client merging is restricted to the workspace leader and is disabled while the interactive tutorial is active.
-</Aside>
+- **Live duplicate warnings:** When creating a new client manually in the client editor, basetime checks existing active records and warns you if an active client already shares the same name or contact email.
+- **Automatic deduplication on CSV import:** Duplicate client names or email addresses inside a CSV upload (or matching existing records) are flagged and skipped automatically in the validation preview before saving.
+- **Archiving past clients:** Instead of deleting historical client records, switch a client's status or archive them so past time entries, projects, and invoices remain accurate in Reports.
 
 ## Formula-Safe CSV Export
 

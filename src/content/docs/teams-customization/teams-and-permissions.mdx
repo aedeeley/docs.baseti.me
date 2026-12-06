@@ -6,12 +6,12 @@ description: Set up a multi-seat team workspace, invite teammates, assign Leader
 import { Aside, Steps } from '@astrojs/starlight/components';
 import ScreenFrame from '../../../components/ScreenFrame.astro';
 
-Upgrade any workspace into a collaborative **Team** under **Team** in the main navigation—managing **Members**, **Assignments**, **Timesheets**, **Budgets**, **Settings**, and **Plan & seats** in one place.
+Upgrade any workspace into a collaborative **Team** under **Team** in the main navigation—managing **Members**, **Assignments**, **Timesheets**, and **Budgets** alongside **Settings & plan** (**Settings** and **Plan & seats**) in one place.
 
 <ScreenFrame
   src="/screens/team.webp"
-  alt="Team workspace showing Members, Assignments, Timesheets, Budgets, Settings, and Plan and seats tabs"
-  caption="Team workspace managing Members, Assignments, Timesheets, Budgets, Settings, and Plan & seats."
+  alt="Team workspace showing Members, Assignments, Timesheets, and Budgets tabs alongside Settings & plan"
+  caption="Team workspace managing Members, Assignments, Timesheets, Budgets, and Settings & plan."
 />
 
 ## Roles & Granular Permissions
@@ -20,7 +20,7 @@ Every teammate holds one of three base roles, customizable with granular permiss
 
 | Role | Default Scope | Typical Responsibilities |
 | :--- | :--- | :--- |
-| **Leader** | Full workspace, billing & ownership control | Controls subscription & seats, White-Label add-on, client portal links, client merges, custom fields, ownership transfers, and role overrides |
+| **Leader** | Full workspace, billing & ownership control | Controls subscription & seats, White-Label add-on, client portal links, custom fields, ownership transfers, and role overrides |
 | **Manager** | Assigned projects & scoped operational control | Manages assigned projects and tasks; optionally granted timesheet approval, budget visibility, or invoicing permissions |
 | **Member** | Assigned work & personal time recording | Views assigned clients/projects/tasks and logs their own time; never sees private billing/rates unless explicitly granted |
 
@@ -44,7 +44,7 @@ Granular permissions (such as **Manage invoices**, **Client communication**, vie
 3. **Removing members or transferring ownership**
 
    - Removing a member stops active recording, revokes workspace access, and unassigns incomplete tasks while preserving historical time and work attribution.
-   - Leaders can transfer workspace ownership to another member under **Team → Settings** while preserving the active subscription, payment method, and client portal links (leaders must transfer ownership before deleting their own user identity).
+   - Leaders can transfer workspace ownership to another member under **Team → Settings & plan** (or **Settings → Team**) while preserving the active subscription, payment method, and client portal links (leaders must transfer ownership before deleting their own user identity).
 
 </Steps>
 

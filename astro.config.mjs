@@ -154,7 +154,7 @@ export default defineConfig({
               slug: 'work-schedule/projects-and-tasks',
             },
             {
-              label: 'Schedule, Find Time & Holidays',
+              label: 'Calendar, Find Time & Holidays',
               slug: 'work-schedule/schedule-and-calendar',
             },
             {
@@ -204,7 +204,7 @@ export default defineConfig({
               slug: 'teams-customization/white-label-branding',
             },
             {
-              label: 'Themes, Nav & Accessibility',
+              label: 'Themes, Sidebar & Accessibility',
               slug: 'teams-customization/themes-and-accessibility',
             },
           ],

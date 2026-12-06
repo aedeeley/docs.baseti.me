@@ -7,12 +7,12 @@ import { Aside } from '@astrojs/starlight/components';
 
 Quick solutions to the most common workspace questions.
 
-### Why don't I see Billing, Team, or another section in my navigation?
+### Why don't I see Billing, Budgets, or Team sub-links in my navigation?
 
-Check three places:
-1. **Navigation layout:** Click **Edit layout** in the navigation rail (or open **Settings → Navigation**) to confirm the destination wasn't hidden or reordered.
-2. **Team role permissions:** On a team workspace, **Billing** (`Estimates`, `Invoices`, `Payments`) only appears if your role includes **Manage invoices** permission, and **Reports** has its own permission toggle. Ask your Team Leader under **Team → Members**.
-3. **Quick Search fallback:** Even if a link is hidden from your rail, pressing <kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd> lets you jump straight to any permitted section.
+Navigation visibility reflects your active workspace state and role permissions:
+1. **Billing (`Estimates`, `Invoices`, `Payments`):** On a team workspace, **Billing** only appears if your role includes the **Manage invoices** permission. Ask your Team Leader under **Team → Members**.
+2. **Team sub-links (`Members`, `Timesheets`, `Budgets`):** Team navigation expands automatically once a multi-seat team is active, and **Budgets** only displays for members with the **View budgets** permission.
+3. **Quick Search (<kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd>):** Press <kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd> anytime to jump directly to any permitted workspace page, client, project, or task.
 
 ---
 
@@ -20,7 +20,7 @@ Check three places:
 
 basetime separates **planned schedule items** (`Event` and `Work`) from **worked time** (**Time**) so future meetings or canceled blocks never inflate client bills.
 
-- Open the block on **Schedule**: either switch its type to **Time** to log actual hours, or keep it as an **Event**/**Work** block and enable **Auto track** so elapsed hours record automatically.
+- Open the block on **Calendar**: either switch its type to **Time** to log actual hours, or keep it as an **Event**/**Work** block and enable **Auto track** so elapsed hours record automatically.
 - Adding **Auto track** to a block that is already in the past? Confirm the prompt in the editor to record those past elapsed hours.
 
 ---
@@ -69,10 +69,10 @@ The public Interactive Demo ([baseti.me/demo](https://baseti.me/demo)) mounts an
 
 basetime supports modern desktop and mobile browsers (Chrome, Safari, Firefox, Edge). On narrow mobile screens:
 
-- The left sidebar automatically shifts to a **bottom navigation bar** (matching your custom destination order).
-- Tap **More** at the bottom-right to reach **Quick Search**, **Settings**, **Help & FAQ**, and your **Account menu**.
-- Installable PWA caching queues timer start/stop actions offline and syncs automatically when connectivity returns.
+- The left sidebar automatically shifts to a **bottom navigation bar** (`Today`, `Calendar`, `Work`, `Billing`, `Team`, and `More`).
+- Tap **More** at the bottom-right to reach **Inbox**, **Search workspace**, **Settings**, **Help & FAQ**, and your **Account menu**.
+- Install basetime as a Progressive Web App (PWA) for an app-like mobile window with cached static assets and optional Web Push reminders.
 
 <Aside type="tip">
-  Still stuck? Reach out via [baseti.me/contact](https://baseti.me/contact) or email **info@baseti.me** (or **info@pri5m.com** for account billing, refunds, and privacy requests).
+  Still stuck? Reach out via [baseti.me/contact](https://baseti.me/contact) or email **info@baseti.me** for account, billing, refund, and privacy requests.
 </Aside>

@@ -1,21 +1,21 @@
 ---
 title: Time Tracking & Auto-Recording
-description: Track billable and non-billable hours with the live Focus timer, automatic recording of scheduled calendar blocks, manual logging, offline-ready PWA queuing, and forgotten-timer trimming.
+description: Track billable and non-billable hours with the live Focus timer, automatic recording of scheduled calendar blocks, manual logging, and forgotten-timer safeguards.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-basetime captures real worked hours without forcing you to remember every start and stop click—supporting live timers, automatic scheduled block recording, manual entries, and offline queuing.
+basetime captures real worked hours without forcing you to remember every start and stop click—supporting live timers, automatic scheduled block recording, and manual or natural-language entries.
 
 ## Three Ways to Record Time
 
 ### 1. Live Focus Timer
 
 Start a live timer directly from:
-- **Today** (`Focus timer` card)
-- **Schedule**
+- **Today** (`Focus timer` bar)
+- **Calendar**
 - Any **Project** or **Task** row (auto-linking client, project, and task context)
-- **Quick Search (<kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd>)**
+- **Quick Search (<kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd>)** or global **<kbd>Shift</kbd>+<kbd>T</kbd>**
 
 While running, a compact **Running timer bar** remains visible (including above the bottom nav bar on mobile) so you can jump back to the active task or stop the timer from any page.
 
@@ -29,16 +29,17 @@ Enable **Auto track** on any scheduled `Event` or `Work` calendar block so elaps
 
 ### 3. Manual Entries & Natural Language
 
-- Log completed hours manually from **Schedule**, **Project**, or **Task** time logs, or type natural-language time entries inside <kbd>⌘K</kbd>.
+- Log completed hours manually from **Calendar**, **Project**, or **Task** time logs, or type natural-language time entries (such as `1.5h Acme homepage`) inside <kbd>⌘K</kbd>.
 - Toggle **Billable** vs. **Non-billable** per entry so non-billable internal prep never leaks onto client invoices while still tracking real team effort.
 
-## Offline-Ready PWA Timer Queue
+## Installable PWA & Long-Running Timer Safeguards
 
-Working on a flight or in spotty reception? basetime's Progressive Web App (PWA) service worker caches core static assets and queues offline timer start/stop actions locally, flushing them reliably to the server as soon as connectivity returns.
+- **Installable Progressive Web App (PWA):** Install basetime on desktop or mobile for a focused app window with cached static assets and optional Web Push reminders.
+- **4-hour timer safeguard:** If a Focus timer runs continuously for more than 4 hours, Today's Focus timer bar displays a **4h+** warning with three quick actions: **Cap at 4h**, **Stop now**, or **Keep running**.
 
-## Forgotten Timer Safeguards & Editing
+## Forgotten Timer Trimming & Team Locks
 
-- **Trimming & editing:** Forgot to stop your timer after finishing for the day? Open the recorded entry on **Schedule** or the task's time log to adjust start/end times or trim duration cleanly.
+- **Trimming & editing:** Forgot to stop your timer after finishing for the day? Open the recorded entry on **Calendar** or the task's time log to adjust start/end times or trim duration cleanly.
 - **Team approval lock:** When a team workspace enables weekly Monday–Sunday timesheet approvals, entries inside a submitted or approved week lock in the database (including imports and automatic recording) until an authorized approver returns or reopens the week.
 
 <Aside type="tip">

@@ -5,28 +5,27 @@ description: Stay on top of smart CRM/budget alerts and real-time team and clien
 
 import ScreenFrame from '../../../components/ScreenFrame.astro';
 
-basetime pairs proactive workspace nudges in the **Alerts Hub** with real-time conversation threads in the **Persistent Messages Dock**—powered by Cloudflare Durable Objects WebSockets so updates arrive instantly across signed-in tabs and teammates.
+basetime pairs proactive workspace nudges in the **Alerts Hub** (opened from the bell trigger in page headers) with real-time conversation threads in **Inbox** and the **Persistent Messages Dock**—powered by Cloudflare Durable Objects WebSockets so updates arrive instantly across signed-in tabs and teammates.
 
 <ScreenFrame
   src="/screens/messages.webp"
-  alt="Persistent Messages dock open over Today with Inbox, Clients, and Alerts tabs"
-  caption="Persistent Messages dock anchored at the bottom-right with Inbox, Clients, and Alerts tabs."
+  alt="Persistent Messages dock open over Today with Team and Clients tabs, quoted replies, and clickable work chips"
+  caption="Persistent Messages dock anchored at the bottom-right with Team and Clients threads, quoted replies, and clickable work reference chips."
 />
 
-## Persistent Messages Dock
+## Persistent Messages Dock (`Inbox`)
 
-Click the **Messages** launcher in the bottom-right corner from any workspace route to open the compact dock without leaving your current task:
+Click **Inbox** in the left navigation (or the **Messages** launcher in the bottom-right corner on any workspace route) to open the conversation dock without leaving your current screen:
 
-- **Three organized tabs:**
-  - **Inbox:** Direct messages and internal team channels (participant-only DMs stay private).
-  - **Clients:** Threads tied directly to Client Hubs, keeping client-facing messages and team context separated from private internal channels.
-  - **Alerts:** Chronological feed of actionable workspace alerts.
+- **Team & Clients tabs:**
+  - **Team** *(team workspaces)*: Direct messages and internal team channels (participant-only DMs stay private).
+  - **Clients:** Threads tied directly to Client Hubs, keeping client-facing messages and team context separated from private internal channels *(solo workspaces open directly into the **Client Inbox** view)*.
 - **Rich workspace context:** Quote earlier messages, `@mention` teammates, and insert clickable **work reference chips** that jump straight to a client, project, or task.
-- **Keyboard & draft ergonomics:** Minimizing the dock preserves unsent drafts for your current session. Press <kbd>Esc</kbd> to dismiss an open mention/reference picker first, then minimize the dock and restore focus where you left off. On mobile, Messages sits cleanly above the bottom navigation bar.
+- **Keyboard & draft ergonomics:** Minimizing the dock preserves unsent drafts for your current session. Press <kbd>Esc</kbd> to dismiss an open mention/reference picker first, then minimize the dock and restore focus where you left off. On mobile, Messages opens cleanly from **More → Inbox** above the bottom navigation bar.
 
 ## Alerts Hub & Smart Triggers
 
-Both the **Alerts** tab in the Messages dock and Today's **Needs attention** module surface proactive reminders across your CRM, billing, and projects:
+Click the **Alerts bell** in the top-right corner of workspace headers—alongside Today's **Needs attention** module—to review, search, snooze, dismiss, or mute notifications across **6 categories** (`Feedback`, `Messages`, `Invoices`, `Estimates`, `What's new`, and `More`):
 
 | Alert Type | When It Triggers | Quick Actions |
 | :--- | :--- | :--- |

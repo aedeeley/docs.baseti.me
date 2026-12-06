@@ -1,6 +1,6 @@
 ---
 title: Navigation & Shortcuts
-description: Navigate basetime faster with Cmd/Ctrl+K Quick Search, natural-language time logging, Calendar hotkeys, and Edit layout mode.
+description: Navigate basetime faster with Cmd/Ctrl+K Quick Search, natural-language time logging, G navigation chords, Calendar hotkeys, and sidebar controls.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -11,16 +11,35 @@ basetime is built for fast keyboard navigation alongside clean visual controls o
 
 Press <kbd>⌘K</kbd> on macOS or <kbd>Ctrl</kbd>+<kbd>K</kbd> on Windows/Linux from anywhere in the workspace (or click **Search workspace** in the navigation rail) to open the Quick Search command bar:
 
-- **Jump to any destination or record:** Search clients, projects, tasks, estimates, invoices, and hidden navigation sections by name.
+- **Jump to any destination or record:** Search clients, projects, tasks, estimates, invoices, and workspace sections by name.
 - **Run workspace actions:** Start or stop your Focus timer, create a client/project/task/meeting, or jump into Settings.
 - **Log time with natural language:** Type quick time entries directly from the command bar without opening the Calendar page.
 - **Search Help & FAQ:** Query any of the built-in 15 help categories inline without losing your current screen.
 
 Press <kbd>Esc</kbd> to close Quick Search, any open popover, or Settings dialogs.
 
+## Navigation Chords & Global Shortcuts
+
+Outside text inputs, single-key shortcuts and two-key <kbd>G</kbd> chords move directly across basetime (press <kbd>?</kbd> anywhere to open the keyboard shortcut dialog):
+
+| Shortcut | Action |
+| :--- | :--- |
+| <kbd>⌘K</kbd> / <kbd>Ctrl</kbd>+<kbd>K</kbd> | Open **Search & quick log** (`1.5h Acme homepage`) |
+| <kbd>?</kbd> | Open Keyboard shortcuts reference |
+| <kbd>Shift</kbd>+<kbd>T</kbd> | Start / stop active timer |
+| <kbd>C</kbd> | Create a new task *(on Calendar, creates an event)* |
+| <kbd>G</kbd> then <kbd>T</kbd> | Go to **Today** |
+| <kbd>G</kbd> then <kbd>C</kbd> | Go to **Calendar** |
+| <kbd>G</kbd> then <kbd>P</kbd> | Go to **Projects** |
+| <kbd>G</kbd> then <kbd>K</kbd> | Go to **Tasks** |
+| <kbd>G</kbd> then <kbd>M</kbd> | Go to **Clients** |
+| <kbd>G</kbd> then <kbd>B</kbd> or <kbd>I</kbd> | Go to **Billing** |
+| <kbd>G</kbd> then <kbd>R</kbd> | Go to **Reports** |
+| <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> / <kbd>L</kbd> / <kbd>C</kbd> / <kbd>M</kbd> / <kbd>D</kbd> / <kbd>R</kbd> / <kbd>S</kbd> | Open Accessibility settings, Landmarks navigator, or toggle High Contrast, Reduced Motion, Dyslexia Font, Reading Guide, and Read Aloud |
+
 ## Calendar Keyboard Shortcuts
 
-While on **Schedule**, single-key shortcuts move across views and dates immediately (press <kbd>?</kbd> anytime to view the live shortcut legend):
+While on **Calendar**, single keys control the schedule directly (while <kbd>Shift</kbd>+<kbd>T</kbd> still toggles your timer and <kbd>G</kbd> chords still navigate):
 
 | Shortcut | Action |
 | :--- | :--- |
@@ -35,14 +54,15 @@ While on **Schedule**, single-key shortcuts move across views and dates immediat
 | <kbd>⌘⇧Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> | Redo the last undone calendar edit |
 | <kbd>?</kbd> | Open Calendar shortcut reference |
 
-## Sidebar vs. Horizontal Top Navigation
+## Collapsible Sidebar & Mobile Navigation
 
-Every user can personalize their workspace shell under **Settings → Navigation** (or by clicking **Edit layout** right in the navigation rail):
+basetime uses a clean, predictable left sidebar on desktop and a bottom navigation bar on mobile viewports:
 
-- **Sidebar or Top Nav:** Keep a vertical left rail (collapsible to compact icon width) or switch to a horizontal top navigation bar.
-- **Reorder or hide pages:** Drag links (or press <kbd>Space</kbd>/<kbd>Enter</kbd> and arrow keys) to reorder `Today`, `Schedule`, `Work`, `Billing`, `Reports`, and `Team`. Hidden pages remain accessible anytime via <kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd>.
-- **Pinned Sidebar Modules (up to 3):** Choose from **9 modules** to display beneath your primary nav links (`Clients`, `Invoiced & owed`, `Projects`, `Tasks`, `Up next`, `Focus timer`, `Recent alerts`, `Weekly time`, `Quick actions`).
-- **Mobile Bottom Navigation:** On narrow viewports, your primary destinations automatically adapt into a bottom navigation bar with a **More** drawer for Quick Search, Settings, Help & FAQ, and account controls.
+- **Collapse or expand the sidebar:** Click the chevron toggle in the top header of the left sidebar to shrink it to a compact icon rail with hover tooltips, or expand it again anytime.
+- **Utilities & Quick Create (`+`):** Search your workspace (<kbd>⌘K</kbd>) or click **`+`** to start/stop your timer or create a task, event, project, client, invoice, or estimate.
+- **Up next & Running timer:** When expanded, the sidebar shows your **Up next** upcoming calendar preview below the main sections, plus an active running timer pill (with a `4h+` indicator when overdue for a stop) above your bottom-left Account menu.
+- **Role-scoped visibility:** **Billing** (`Estimates`, `Invoices`, `Payments`) displays for users with billing access (`Manage invoices` on teams); **Team** expands into `Members`, `Timesheets`, and `Budgets` (when `View budgets` is enabled) once a multi-seat team is active.
+- **Mobile bottom bar:** On screens under 980px, navigation moves to a bottom bar (`Today`, `Calendar`, `Work`, `Billing`, `Team`, and `More`) with `Inbox`, `Search workspace`, `Settings`, `Help & FAQ`, and `Account` inside **More**, plus a mobile running-timer bar above it when active.
 
 ## Replaying the Guided Interactive Tutorial
 
@@ -50,8 +70,8 @@ If you skipped onboarding or want a refresher without touching real client recor
 
 1. Open your bottom-left user popup and select **Settings → Account**.
 2. Scroll to **Guided tour** and click **Restart or resume tutorial**.
-3. Explore **Today**, **Schedule**, **Work**, **Billing**, and **Reports** using isolated tutorial sample data.
+3. Explore **Today**, **Calendar**, **Work**, **Billing**, and **Reports** using isolated tutorial sample data.
 
 <Aside type="note">
-  While tutorial mode is active, production mutations such as real client communication, live portal links, client merges, and published report snapshots are blocked to keep real workspace data safe.
+  While tutorial mode is active, production mutations such as real client communication, live portal links, and published report snapshots are blocked to keep real workspace data safe.
 </Aside>
