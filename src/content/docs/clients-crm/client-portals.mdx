@@ -1,61 +1,72 @@
 ---
 title: 90-Day Client Portals & Requests
-description: Share passwordless 90-day client portals with selective project visibility, structured information requests, one-click response-to-task conversion, and strict internal privacy boundaries.
+description: Share passwordless 90-day client portals on standard or custom domains with Action Needed pills, structured Client Requests, one-click Response-to-Task conversion, retainer meters, and strict privacy boundaries.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 
-**Client Portals** give your clients one clean, passwordless place to review shared work, answer questions, sign estimates, pay invoices, and approve deliverables—without creating a basetime account or exposing your internal notes and time logs.
+**Client Portals** give your clients—whether a homeowner reviewing architectural plans, a business owner checking monthly accounting close deliverables, or an operations director approving a consulting roadmap—one passwordless place to view shared progress, answer requests, sign documents, approve deliverables, and pay invoices without creating a basetime account.
 
-## How 90-Day Portal Links Work
+## How 90-Day Portal Links & Self-Service Renewal Work
 
-Every generated portal link stays active for **90 days**. Inside **Client Hub → Client access** (restricted to the workspace owner/team leader on team accounts), you can:
+Every generated portal link (`/client-portal/[token]`) uses a cryptographic opaque bearer token stored hashed in the database and stays active for **90 days**. Inside **Client Hub → Client access** (restricted to the team leader or solo owner on team workspaces), you can:
 
-- **Create & Copy link:** Generate a cryptographic bearer link (`/client-portal/...`) stored hashed in the database.
-- **Send portal invite:** Email the link directly to your client (when outbound email is configured).
-- **Preview client view:** Inspect the exact client-facing portal experience before sharing.
-- **Renew, Replace, or Disable:** Extend a link for another 90 days, rotate the link (immediately invalidating older links and previously sent email URLs), or disable portal access altogether.
-- **Self-service expiry renewal:** If a 90-day link expires while a client tries to open it, the expired portal page lets the client request a fresh 90-day link, which emails a new link to the client's email on file.
+- **Create & Copy link:** Generate a private portal URL (automatically served on your custom domain if configured; see [Custom Domains & Reply-by-Email](/clients-crm/custom-domains-and-reply-by-email/)).
+- **Send portal invite:** Email the link directly to your client with optional [White-Label Client Branding](/teams-customization/white-label-branding/).
+- **Preview client view:** Inspect the exact client-facing portal before sharing.
+- **Renew, Replace, or Disable:** Extend access for another 90 days, rotate the link (immediately invalidating older links and previously emailed URLs), or disable portal access altogether.
+- **Self-service `Send me a fresh link`:** When a portal link has already expired or is within **24 hours or less** of expiring, opening the portal page lets the client click **`Send me a fresh link`**. Enforcing a **60-second per-IP cooldown**, basetime rotates the portal token and emails a fresh 90-day link to the client's address on file.
 
-## Selective Project & Task Sharing
+<Aside type="note">
+  Portal routes (`/client-portal/[token]`) and public document routes (`/d/[token]`) send strict `Cache-Control: private, no-store`, `Referrer-Policy: no-referrer`, and `X-Robots-Tag: noindex, nofollow, noarchive` headers so search engines never index client links and third-party sites never receive bearer tokens in `Referer` headers.
+</Aside>
 
-Portals never expose your entire backlog by default. Under **Client access**, choose exactly which projects and tasks are shared on that client's portal:
+## What Clients See Inside the Portal
 
-- Share specific active projects, milestones, and client-facing next steps.
-- Keep internal preparation tasks, drafts, and private projects invisible until you are ready.
+Portals are selective by default—only projects, tasks, deliverables, documents, and messages you explicitly share appear inside the client view:
+
+- **Optional Neutral Wait Clock Strip:** When **Show wait clock in Client Portal** is enabled on an active shared project, a calm, neutral banner summarizes client-owned items awaiting review (`Request`, `Deliverable`, or `Invoice` and wait days) without exposing internal IDs, timestamps, or dollar amounts. See [Client Pulse & Wait Clock](/clients-crm/client-pulse-and-wait-clock/).
+- **Action Needed Jump Pills:** Top-of-page pills surface immediate client next steps—such as `invoices due`, `proposals to approve`, `contracts to sign`, and `deliverables to review`—jumping straight to the right section.
+- **Client Requests (`Requests`):** Open and answered structured forms (detailed below).
+- **Deliverables:** Versioned files, sandboxed Figma/Loom/Google Docs/Google Drive embeds, staging links, `Approve` / `Request changes` review buttons, and payment-locked downloads. See [Deliverables & Approvals](/clients-crm/deliverables/).
+- **Shared Conversation:** Two-way messaging synced with Client Hub and Client Inbox (plus email replies via [Reply-by-Email](/clients-crm/custom-domains-and-reply-by-email/)). Clients and workspace members can attach up to **5 files per message** at up to **25 MB each** (**28 executable and script extensions** are blocked for safety).
+- **Shared Docs (`/d/[token]`):** Issued contracts, estimates/proposals, and invoices (never drafts or voided records), opening directly onto their `/d/[token]` signing or payment view. See [Contracts & Onboarding Rail](/billing-reports/contracts-and-onboarding-rail/).
+- **Shared Projects:** Displays each shared project's client-facing **`Next step`** badge and, on retainer projects, a live **Retainer burn meter** showing used vs. available hours (highlighting in warning style at **≥85%** utilization or overage). See [Retainers, Scope-Drift & Offboarding](/work-schedule/retainers-scope-drift-and-offboarding/).
+- **Shared Tasks:** Shows only explicitly shared tasks with live status and due dates—never internal task notes or recorded hours.
 
 ## Information Requests & Response-to-Task Conversion
 
-Structured **Information Requests** keep client decisions and asset collection out of scattered email threads:
+Structured **Client Requests** keep kickoff questionnaires, material selections, and stakeholder decisions out of scattered email chains:
 
 <Steps>
 
-1. **Choose a template or build a custom form**
+1. **Start from a preset or build 1–10 custom questions**
 
-   Start from **Check-in**, **Feedback**, or **Decision**, or create a custom request form with up to **10 questions**.
+   Choose a built-in preset—**`Check-in`**, **`Feedback`**, or **`Decision`**—or build a custom request with **1–10 questions** (`short_text`, `long_text`, or `single_choice`). Existing requests are **cloneable** so you can reuse checklists across recurring engagements.
 
-2. **Notify & remind**
+2. **Notify & trigger a 1-shot reminder**
 
-   Optionally send an email notification when issuing the request and trigger one follow-up reminder later if needed.
+   Optionally email the client when sending the request, and trigger a **1-shot reminder** later if the request stays open.
 
-3. **Convert client replies into tasks in 1 click**
+3. **Convert replies into tasks in 1 click**
 
-   When your client submits answers or leaves a portal message, click **Turn into task** to create a deduplicated private task inside the project backlog carrying up to a **5,000-character** feedback snapshot.
+   When your client submits answers (or leaves a portal message), click **Turn into task** to create a deduplicated **private task** in the project backlog carrying up to a **5,000-character** Q&A snapshot and a clickable backlink to the originating response.
 
 </Steps>
 
+<Aside type="caution" title="Workflow approvals vs. verified e-signatures">
+  Client Request answers and Deliverable `Approve` / `Request changes` outcomes are **project workflow records**—they are distinct from legally verifiable e-signatures on Proposals/Estimates and Contracts, which require typed legal name, electronic consent, **6-digit email OTP verification**, and **SHA-256** scope locking. See [Estimates & Verified E-Signatures](/billing-reports/estimates-and-esignatures/).
+</Aside>
+
 ## Strict Portal Privacy Boundary
 
-basetime enforces strict column-level and server-side filtering so internal CRM and operational records can never leak into a client portal:
+basetime enforces strict column-level and server-side filtering so internal CRM and operational data never leaks into a client portal:
 
 | Visible in Client Portal | Always Hidden / Private |
 | :--- | :--- |
-| Shared client messages | Private internal notes |
-| Shared projects, tasks & client next steps | Manual call, meeting, and email touchpoints & internal system events |
-| Issued estimates, invoices & payment links (excluding drafts/voids) | Internal stakeholder contacts, CRM opportunities, tags, custom fields & lead source |
-| Shared project deliverables, embeds & versions | Follow-up dates/notes, internal billing addresses, tax IDs, and other clients |
-| Information requests & client submissions | Unshared projects/tasks, internal task notes, hourly rates, recorded time entries, and project budgets |
-
-<Aside type="note">
-  Portal and public document routes send `Cache-Control: private, no-store`, `Referrer-Policy: no-referrer`, and `X-Robots-Tag: noindex, nofollow, noarchive` so search engines never index client links and third-party sites never receive bearer tokens in `Referer` headers.
-</Aside>
+| Shared messages & attachments (up to 5 × 25 MB) | Private internal notes |
+| Shared projects, `Next step` badges, retainer meters & shared tasks | Unshared projects, unshared tasks & internal task notes |
+| Issued contracts, estimates & invoices (excluding drafts/voids) | Draft or voided documents & internal billing/cost rates |
+| Shared deliverables, embeds & version changelogs | Recorded time entries, internal project hour budgets & Scope-Drift Radar |
+| Client Requests & client answers | Internal call, meeting & external email touchpoint logs |
+| Optional neutral Wait Clock summary (when enabled per project) | CRM pipeline deals, tags, custom fields, lead sources, follow-up dates/notes, internal contacts, billing addresses, tax IDs & other clients |

@@ -1,40 +1,48 @@
 ---
 title: Live Reports, Exports & Sharing
-description: Analyze Time, Margin & tax, and CRM Pipeline performance, save reusable filter presets, export CSV or PDF snapshots, and publish read-only shared report links.
+description: Analyze Time overview, Margin & tax, Receivables & cash, and Pipeline across 4 live report tabs, save team presets, export CSV or A4 PDF snapshots, and publish sanitized shared links.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 import ScreenFrame from '../../../components/ScreenFrame.astro';
 
-**Reports** turns your recorded time, expenses, invoices, and pipeline deals into instant breakdowns across three specialized tabs—**Time**, **Margin & tax**, and **Pipeline**.
+**Billing → Reports** (`/invoices/reports` or `/reports`) turns recorded time, expenses, invoices, collected payments, and CRM deals into instant analysis across four specialized tabs—**Time overview**, **Margin & tax**, **Receivables & cash**, and **Pipeline**.
 
 <ScreenFrame
   src="/screens/reports.webp"
-  alt="Live Reports workspace with Time, Margin & tax, and Pipeline tabs, Hours and Value chart, billable donut, Saved views, Export, and Share"
+  alt="Live Reports workspace showing Hours and Value chart, billable share donut, Saved views, Export, and Share controls"
   caption="Live Reports workspace showing Hours and Value charts, billable share donut, Saved views, CSV/PDF exports, and Share controls."
 />
 
-## Three Report Dimensions
+## All 4 Live Report Tabs
 
-1. **Time:** Inspect **Overview** (KPI totals, billable share donut, Hours/Value charts, grouped summaries) and **Time entries** (canonical recordings with search and expandable notes).
-   - Group by **Client**, **Project**, **Task**, **Day**, **Week** (starting Monday), or **All time**.
-   - Filter by up to **200 Clients**, **200 Projects** (including archived records), **Team members**, **Billable vs. Non-billable**, **Billed vs. Unbilled**, date presets in your **profile timezone**, and whether to include entry details, monetary values, or open running timers.
-2. **Margin & tax:** Compare billable time value, billable/non-billable expenses, project profitability/margins, and collected tax summaries.
-3. **Pipeline (CRM Insights):** Track open pipeline value grouped by currency, win rate, median days to win, client health (`active`, `lead`, and `quiet >30d`), lead-source attribution, and top 15 active clients by collected revenue and open balance.
+1. **Time overview:**
+   - **10 date presets + custom range:** Switch between `Today`, `Yesterday`, `This week`, `Last week`, `Last 7 days`, `Last 30 days`, `This month`, `Last month`, `This quarter`, and `This year` in your **profile timezone**, or pick any custom start and end dates.
+   - **Granular multi-entity filters:** Filter by up to **200 Clients**, **200 Projects** (including archived records), **Team members**, **Timesheet approval status**, **Billable vs. Non-billable**, and **Billed vs. Unbilled**; toggle individual entry details, monetary values, and open running timers; group results by **Client**, **Project**, **Task**, **Day**, **Week** (Monday start), or **All time**.
+   - **Charts, Explorer & Exports:** Inspect stacked Hours and Value bar charts, billable share donut, KPI totals, and the searchable **Time entries** explorer with expandable notes. Export **UTF-8 BOM formula-safe CSVs** (with exact seconds and decimal hours) or branded **A4 PDFs** (up to **1,500 entries** per PDF).
+2. **Margin & tax:**
+   - **Project & aggregate profitability:** Compare revenue against **internal labor cost** (calculated from member internal cost rates, gated by `view_rates`) plus project and overhead **expenses** to see **Gross Profit**, **Gross Margin %**, and **Effective Hourly Rate (EHR)** per project and overall.
+   - **Annual Tax-Ready Summary & CSV:** Select any tax year to review collected revenue, payment platform fees, refunds, expenses grouped by all 7 categories, and **collected tax vs. input tax/VAT**, then click **Export tax CSV** for year-end tax prep.
+3. **Receivables & cash:**
+   - **5-bucket AR Aging per currency:** Monitor open balances across **`Current`**, **`1–30 days`**, **`31–60 days`**, **`61–90 days`**, and **`90+ days`** buckets with each currency kept strictly separate.
+   - **Open receivables & cash trend:** Click any aging bucket to filter the itemized open receivables table, review the **12-month Cash Collected vs. Invoiced** comparison chart, and click **Export CSV** for your accounting review.
+4. **Pipeline:**
+   - Track **open unweighted pipeline totals** grouped by currency, **win rate**, **median days to win**, client health (`active`, `lead`, and **quiet >30d** clients overdue for a check-in), **lead-source attribution**, and your **top 15 clients** by collected revenue and open balance. *(Pipeline totals are unweighted by design—basetime does not apply probability-weighted deal forecasting.)*
 
-## Frozen Snapshots, Saved Views & Exports
+## Frozen Snapshots, Team Saved Presets & Exports
 
-- **Frozen generation model:** Changing filters shows an update notice without mutating the displayed report until you click **Generate report** (`Apply filters`). PDFs, CSVs, and published links always reflect that exact frozen snapshot—even if source time entries or hourly rates change afterwards.
-- **Saved views:** Save filter combinations as reusable presets (filter presets save your filters, not access permissions—when teammates open a shared preset, basetime reapplies their own role permissions).
-- **CSV & PDF Exports:** Export UTF-8 BOM formula-safe CSVs (with exact seconds and decimal hours) or download crisp rendered PDFs. *(Trial accounts include up to 2 report exports; unlimited exports require a paid plan.)*
+- **Frozen snapshot model:** Adjusting filters highlights pending changes without mutating the displayed snapshot until you apply them—ensuring CSVs, PDFs, and shared links always reflect that exact frozen snapshot, even if time entries or hourly rates change afterward.
+- **Team Saved Report Presets (`Saved views` / `Saved reports`):** Save filter combinations as personal or team presets. Saved presets store filters only and **reapply each viewer's live role permissions** when opened so rates and restricted clients stay protected.
+- **Trial vs. paid exports:** Trial workspaces include up to **2 report exports**; unlimited CSV and A4 PDF exports unlock on any paid subscription.
 
-## Read-Only Shared Report Links
+## Shared Read-Only Report Links (`/reports/shared/[token]`)
 
-Open **Share report → Publish report** to generate a fixed, unauthenticated URL at `/reports/shared/<token>` (or email formatted report snapshots):
+On paid plans (with `publish_reports` permission on team workspaces), click **Share** to publish a fixed, unauthenticated read-only link at `/reports/shared/<token>`:
 
-- **Privacy-sanitized snapshots:** Hidden individual entry details, hidden monetary values, internal database IDs, and automatic-recording source metadata are stripped before storage.
-- **Permanent until unpublished:** Shared report links do not expire automatically, stay frozen against later edits, and send `no-store`, `no-referrer`, and `noindex` headers. Click **Unpublish** anytime to withdraw the URL permanently (re-publishing generates a fresh URL).
+- **Immutable privacy-sanitized snapshot (up to 8 MB):** Hidden individual entry details, hidden monetary values, internal database IDs, and automatic-recording metadata are stripped before storage.
+- **Custom domain & White-Label support:** Published links automatically use your **Custom Portal Domain** (e.g., `portal.yourcompany.com`) when configured and display your **White-Label Branding** if enabled—see [Custom Domains & Reply-by-Email](/clients-crm/custom-domains-and-reply-by-email/).
+- **Email delivery & control:** Send formatted report emails or follow-up reminders straight from the Share modal. Links do not expire automatically, send `no-store`, `no-referrer`, and `noindex` headers, and can be withdrawn anytime via **Unpublish** (re-publishing generates a fresh token).
 
 <Aside type="tip">
-  Remember two calculation rules: (1) Reports only count **recorded Time entries**, not unrecorded planned meetings; (2) billable values use each client's **current hourly rate and currency** and keep each currency separate without converting exchange rates.
+  Remember two calculation rules: (1) time reports count only **recorded `Time` entries**, never unrecorded planned calendar blocks; (2) billable values apply project hourly rate overrides first, then each client's current hourly rate, and keep every currency separate without cross-currency conversion.
 </Aside>

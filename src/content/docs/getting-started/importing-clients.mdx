@@ -1,11 +1,12 @@
 ---
 title: Importing & Exporting Clients
-description: Import clients from CSV (with Harvest, Toggl Track, Bonsai, HoneyBook, and Dubsado presets), avoid duplicates, and run formula-safe CSV exports.
+description: Import up to 250 client rows per CSV file using Harvest, Toggl Track, Bonsai, HoneyBook, or Dubsado presets, catch duplicates automatically, and run formula-safe UTF-8 BOM 15-column CSV exports.
 ---
 
-import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
+import { Steps } from '@astrojs/starlight/components';
 
-Move existing client lists into basetime quickly without re-entering contacts one by one, and export clean spreadsheets whenever you need them.
+Move existing client lists—whether from a consulting firm, accounting practice, design studio, coaching roster, or home-service customer sheet—into basetime without re-entering contacts one by one, and export clean spreadsheets whenever you need them.
 
 ## CSV Client Import (Up to 250 Rows per File)
 
@@ -24,9 +25,9 @@ Open **Work → Clients** and click **Import CSV** to upload a `.csv` file or pa
 3. **Review validation & duplicate skipping**
 
    Before anything is saved, the importer previews valid rows alongside clear per-row diagnostics:
-   - Existing clients and in-batch duplicates are skipped automatically without overwriting existing history.
+   - Existing active clients and in-batch duplicates are flagged and skipped automatically without overwriting existing history.
    - Lead source and tags (up to **20 tags** per client) are preserved.
-   - Imported clients automatically receive distinct colors from the 23-color mineral palette.
+   - Imported clients automatically receive distinct colors from the **23-color mineral palette**.
 
 4. **Confirm import**
 
@@ -34,15 +35,20 @@ Open **Work → Clients** and click **Import CSV** to upload a `.csv` file or pa
 
 </Steps>
 
+<Aside type="note" title="What CSV import brings in">
+  CSV import creates **client records only**—it does **not** import historical time entries, tasks, or projects from third-party tools. Once clients are imported, create active projects or retainers directly in **Work → Projects** (or use 1-time `.ics` import in **Calendar** for existing calendar events).
+</Aside>
+
 ## Duplicate Warnings & Clean Imports
 
 - **Live duplicate warnings:** When creating a new client manually in the client editor, basetime checks existing active records and warns you if an active client already shares the same name or contact email.
 - **Automatic deduplication on CSV import:** Duplicate client names or email addresses inside a CSV upload (or matching existing records) are flagged and skipped automatically in the validation preview before saving.
-- **Archiving past clients:** Instead of deleting historical client records, switch a client's status or archive them so past time entries, projects, and invoices remain accurate in Reports.
+- **Archiving past clients:** Instead of deleting historical client records, switch a client's status to `past` or archive them so historical time entries, projects, and invoices remain accurate in Reports.
 
-## Formula-Safe CSV Export
+## Formula-Safe UTF-8 BOM CSV Export (15 Columns)
 
-From **Work → Clients**, export your currently filtered active client list to CSV.
+From **Work → Clients**, export your currently filtered client list to a **15-column UTF-8 BOM CSV** file:
 
-- Every exported cell is automatically sanitized to neutralize leading spreadsheet formula prefixes (`=`, `+`, `-`, `@`, and control characters) before RFC-4180 quoting, protecting anyone opening the file in Excel or Google Sheets from CSV formula injection.
-- Need a full workspace backup instead of just clients? Download a complete **JSON export** anytime under [Account, Sign-In & Data Export](/reference/account-and-settings/).
+- **UTF-8 BOM & spreadsheet safety:** Files include a UTF-8 Byte Order Mark (BOM) so Excel and Google Sheets open international characters cleanly, and every exported cell neutralizes leading spreadsheet formula prefixes (`=`, `+`, `-`, `@`, and control characters) before RFC-4180 quoting to prevent CSV formula injection.
+- **Rate permission enforcement (`view_rates`):** On team workspaces, client CSV exports respect the `view_rates` permission—hourly rate fields are omitted/redacted for team members who do not have `view_rates` enabled.
+- Need a full workspace backup instead of just clients? Download a complete **Schema v2 JSON export** anytime under [Account, Sign-In & Data Export](/reference/account-and-settings/).

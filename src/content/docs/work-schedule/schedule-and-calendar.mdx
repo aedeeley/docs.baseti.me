@@ -1,12 +1,12 @@
 ---
 title: Calendar, Find Time & Holidays
-description: Plan work visually across Day, 5-day, and Month Calendar views with Event, Work, and Time layers, Find time slot discovery, drag/resize with undo/redo, and recurring personal holidays.
+description: Plan work across Day, 1–7 Day Week, and Month views with Event, Work, and Time layers, Auto-Slot, Revenue Overlay, 1-click Google Meet links, 50-step Undo/Redo, and personal holidays.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 import ScreenFrame from '../../../components/ScreenFrame.astro';
 
-**Calendar** brings your planned meetings, client work blocks, recorded time entries, external calendar events, and personal time off onto one unified schedule.
+**Calendar** brings your client appointments, field visits, focus blocks, recorded time entries, external calendar events, and personal time off onto one unified schedule.
 
 <ScreenFrame
   src="/screens/calendar.webp"
@@ -14,39 +14,65 @@ import ScreenFrame from '../../../components/ScreenFrame.astro';
   caption="5-day Schedule displaying client-colored work blocks, Find time tools, and automatic time recording."
 />
 
-## Views & Calendar Layers (`Event`, `Work`, `Time`)
+## Unified 3-Layer Model (`Event`, `Work`, `Time`)
 
-Switch across **Day**, **5-day**, and **Month** views using the toolbar or keyboard shortcuts (<kbd>D</kbd>, <kbd>W</kbd>, <kbd>M</kbd>, <kbd>T</kbd> for Today, <kbd>[</kbd>/<kbd>]</kbd> to step). Every item on **Calendar** belongs to one of three distinct layers:
+Switch across **Day**, responsive **1–7 Day Week**, and **Month** views (plus a dedicated mobile month grid) using the toolbar or keyboard shortcuts (<kbd>D</kbd>, <kbd>W</kbd>, <kbd>M</kbd>, <kbd>T</kbd> for Today, <kbd>[</kbd>/<kbd>]</kbd> to step). Every calendar item belongs to one of three distinct layers:
 
 | Layer | Purpose | Counts in Reports & Invoices? |
 | :--- | :--- | :--- |
-| **Event** | Meetings, calls, and imported external events | Only if **Auto track** is enabled or a separate Time entry is recorded |
-| **Work** | Planned client focus blocks on your schedule | Only once elapsed time is recorded via **Auto track** or a timer |
-| **Time** | Recorded actual worked hours | **Yes** — feeds Reports, Team Budgets, and Invoice time import |
+| **`Event`** | Personal/blocked items, external synced events, or Auto-Slot focus blocks | Only when **Auto track** records elapsed time into a `Time` entry |
+| **`Work`** | Scheduled client meetings, site visits, consultations, and work sessions | Only when **Auto track** records elapsed time or a separate `Time` entry is logged |
+| **`Time`** | Recorded actual worked hours (billable or non-billable) | **Yes** — only `Time` entries feed Reports, Team Budgets, and Invoice time import |
 
-You can filter layers cleanly, adjust calendar week spacing in Settings, and duplicate any time entry or calendar block right from the item editor.
+- **Temporal split-cards:** Auto-tracked scheduled blocks stay unified on Calendar with live visual progress fills (`recorded`, `passed`, or `mixed`) while in progress, then hand off cleanly to a standalone `Time` entry after completion. Blocks created entirely in the past save automatically as `Time` entries (with retroactive confirmation).
+- **Filtering & duplication:** Filter by client, project, calendar source (`basetime`, `Google Calendar`, `Outlook Calendar`), or entry type (`All`, `Planned work`, `Recorded time`), adjust week spacing, and duplicate entries directly from the block editor.
 
-## Drag, Resize & Undo / Redo
+## Direct Manipulation & 50-Step Undo / Redo
 
-- **Direct manipulation:** Drag blocks to reschedule, drag edges to resize durations, or move items between days.
-- **Full Undo / Redo:** Made a mistake? Press <kbd>⌘Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Z</kbd> (or click **Undo**) to revert moves, resizes, deletions, or edits—and <kbd>⌘⇧Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> to redo.
+- **15-minute snapping:** Drag blocks across days or times and resize edges vertically (or horizontally across multi-day spans) on a crisp 15-minute snap grid.
+- **50-step session Undo / Redo:** Revert or reapply moves, resizes, deletions, and edits up to **50 steps** using <kbd>⌘Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Z</kbd> and <kbd>⇧⌘Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd>.
 
-## Find Time Slot Discovery
+## Find Time & Auto-Slot
 
-Click **Find time** on Calendar to scan your schedule across your chosen working hours and identify open availability gaps across:
+### Find Time Slot Discovery
 
-- Existing basetime events, work blocks, and bookings
-- Connected Google and Outlook Calendar events
+Open **Find time** in the Calendar toolbar to scan open availability across your chosen duration (`15–120` minutes), date range, working hours, and optional weekends. **Find time** automatically accounts for:
+
+- Existing basetime events, work blocks, and client bookings
+- Live busy times from connected Google and Microsoft Outlook calendars
 - Your saved personal **Holidays & time off**
+
+Click any open slot to prefill a new scheduled block on your calendar.
+
+### Auto-Slot Open Time (`Plan day`)
+
+Inside **Today → Plan day** (`<15:00` local time), expand **Auto-slot open time** and click **Slot into open time** to fill open workday gaps on your Calendar automatically:
+
+1. **Deterministic priority ranking:** Ranks incomplete unscheduled tasks in order: **overdue or due today** → **In progress** → **Ready** → **Waiting**.
+2. **Estimate quantization:** Rounds task estimates into **15-minute increments** between **15 and 240 minutes** (defaulting to **30 minutes** when no estimate is set).
+3. **Conflict-aware placement:** Respects your workday start/end window, optional **Skip Saturdays and Sundays** toggle, personal holidays, existing Calendar blocks, and live Google/Outlook busy events.
+4. **Preview & place:** Review the proposed blocks, uncheck any task you want to skip, and click **Confirm & Place Blocks** to place auto-tracked `Event` blocks directly onto your Calendar.
+
+## Calendar Revenue Overlay
+
+Workspace members with rate visibility (`view_rates`) can toggle **Revenue** in the Calendar toolbar to see estimated daily billable earnings overlaid directly on calendar day headers:
+
+- **Accurate attribution:** Project hourly rate overrides automatically take precedence over client hourly rates, and multi-day or overnight entries split accurately across **DST-safe day boundaries**.
+- **Clean exclusions:** Internal projects, all-day items, and non-billable blocks are excluded so projected revenue reflects true billable schedule value.
+- **Weekly revenue target pill:** Click the toolbar revenue summary pill to set a weekly revenue target and track progress across your visible week.
+
+## 1-Click Google Meet, 25 Guest Invites & Video Join / Copy
+
+Turn any scheduled consultation, advisory call, or walkthrough into an online meeting without leaving basetime:
+
+- **1-click Google Meet:** Toggle **Google Meet** inside the block editor—or choose **New Google Meet** in Calendar tools—to generate a live Google Meet link via your connected [Google Calendar](/work-schedule/calendar-sync-and-bookings/) when saving.
+- **Up to 25 email guests:** Add up to **25** guest email addresses directly in the editor, or click the **`+ Invite <email>`** chip to pull in the linked client's contact email in one tap.
+- **Smart video link detection (`Join` & `Copy`):** Paste any `https://` video link into a block's location field—basetime automatically recognizes `meet.google.com` (**Google Meet**), `zoom.us` / `*.zoom.us` (**Zoom**), `teams.microsoft.com` / `teams.live.com` (**Microsoft Teams**), or generic `https://` meeting URLs (**Video call**) and adds one-click **`Join <provider>`** and **`Copy`** actions on hover popovers and inside the editor.
 
 ## Personal Recurring Holidays & Time Off
 
 Open **Calendar → Calendar tools → Holidays** (or **Settings → Integrations**) to configure personal annual time off (stored per user account even inside team workspaces; nothing is observed by default):
 
-- **Opt-in US suggestions** or **Custom holidays** with a live multi-year date preview.
-- Choose a **fixed month/day** (with optional nearest-weekday observance moving Saturday → Friday and Sunday → Monday) or the **first through fifth / last weekday of a month** (leap-year Feb 29 and missing 5th weekdays are skipped gracefully with an explanation).
-- Saved holidays display as all-day **Time off** labels on Calendar and are automatically excluded from **Find time** and all public booking link slots. Removing a holiday can be restored via **Undo**.
-
-<Aside type="tip">
-  Holidays never generate fake recorded or billable time entries—they only block availability for planning and guest bookings.
-</Aside>
+- **13 opt-in US presets & custom rules:** Add from **13 US holiday presets** (covering federal holidays plus Christmas Eve and New Year's Eve) or create **Custom holidays** with a multi-year date preview.
+- **Flexible recurrence rules:** Choose a **fixed month/day** (with `actual` or `nearest-weekday` observance shifting Saturday → Friday and Sunday → Monday) or the **1st through 5th / last weekday** of a month (leap-year Feb 29 and missing 5th weekdays are skipped cleanly).
+- **Zero fake hours:** Saved holidays appear as all-day **Time off** labels on Calendar and block **Find time**, **Auto-Slot**, and all public [Booking links](/work-schedule/calendar-sync-and-bookings/) without ever generating recorded or billable `Time` entries.

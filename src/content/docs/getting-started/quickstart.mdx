@@ -1,48 +1,58 @@
 ---
 title: 5-Minute Quickstart
-description: Set up your basetime workspace, add your first client, schedule work, track hours, and issue an estimate or invoice in five minutes.
+description: Start your 30-day cardless trial, pick an onboarding preset, add your first client and project, track time, and launch Contracts, the Sign-Pay-Book rail, Portals, Invoices, and Reports.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 
-You can test every core workflow in basetime with a **30-day free trial**—no credit card required, up to **5 team seats**, **2 live client sends** (estimates or invoices), and **2 report exports**.
+Whether you run a consulting practice, accounting firm, creative studio, engineering consultancy, coaching business, or home/field service team, you can test every core workflow in basetime with an automatically started **30-day free trial**—no credit card required and no automatic charge when the trial ends. The trial includes up to **5 team seats**, **2 live client sends** (estimates, contracts, or invoices), **2 report exports**, and **250 MB** of Cloudflare R2 file storage (**50 MB** max deliverable file).
 
 <Steps>
 
-1. **Create your workspace and set defaults**
+1. **Sign in and choose an onboarding preset**
 
-   Sign up at [app.baseti.me](https://app.baseti.me/signup) using Google, Microsoft, GitHub, email & password, or a one-time email link/code.
+   Create your account at [app.baseti.me](https://app.baseti.me/signup) using any sign-in method:
+   - **Google One Tap** (available directly from [baseti.me](https://baseti.me))
+   - **OAuth:** **Google**, **Microsoft**, or **GitHub**
+   - **Email & Password:** Minimum **8 characters** (requires email verification via `/verify-email`)
+   - **Passwordless Email Link or OTP Code:** One-time sign-in link or a **6–8 digit** email verification code
 
-   Open **Settings → Account** from the bottom-left user popup to verify:
-   - **Timezone:** Controls calendar day boundaries, report presets, weekly Monday digests, and public booking slot conversion.
-   - **Default currency:** Choose from **165 supported ISO currencies** (`USD`, `EUR`, `GBP`, `CAD`, `AUD`, etc.).
+   Guided onboarding automatically starts your 30-day cardless trial and walks you through setting your display name, auto-detected IANA timezone, default currency (across **165 supported ISO currencies**), an optional starter client/rate/project/task, and one of four **onboarding presets**:
+   - **Project-Based Work** — Ideal for multi-step client deliverables, builds, and agency engagements
+   - **Focused Billable Time** — Tailored for hourly consulting, engineering, legal/advisory, or IT workflows
+   - **Retainers & Appointments** — Built for ongoing monthly/quarterly advisory retainers, coaching, and scheduled client sessions
+   - **Blank Workspace** — A clean slate to configure modules yourself
 
-2. **Add your first client (or import a CSV)**
+2. **Add your first client and project (or import a CSV)**
 
-   Go to **Work → Clients** and click **New client** (or **Import CSV** for up to **250 rows** per file).
-   - Set a **Client name**, primary contact details, default **Hourly rate**, and preferred **Currency**.
-   - Pick a color from the **23-color mineral palette**—basetime carries that color consistently across projects, tasks, and calendar blocks.
+   Go to **Work → Clients** and click **New client**—or click **Import CSV** to bring in up to **250 rows per file** with built-in mapping presets for Harvest, Toggl Track, Bonsai, HoneyBook, and Dubsado:
+   - Set the **Client name**, primary and billing contacts, lead source, default **Hourly rate**, and preferred **Currency**.
+   - basetime assigns a distinct color from its **23-color mineral palette** so projects, tasks, and calendar blocks stay visually coordinated.
+   - Inside the Client Hub (or **Work → Projects**), create a **Client Project** with an optional **Target hour budget** or **Retainer hour-bank** (or create a non-billable **Internal Project** for admin and operations), then organize tasks across **List**, **Kanban Board** (`Ready`, `In progress`, `Waiting`, `Complete`), or **Table** views with checklists and recurring rules.
 
-3. **Create a project and task checklist**
+3. **Schedule work and capture every billable minute**
 
-   Inside the Client Hub (or **Work → Projects**), add a project and optionally set a **Target hour budget** (to receive 80% and 100% warnings).
-   - Add tasks in **List**, **Kanban Board** (`Ready`, `In progress`, `Waiting`, `Complete`), or **Table** view.
-   - Break work down further with task checklists and time estimates.
+   Open **Calendar** to drag work blocks onto your day—or let **Auto-Slot** place priority open tasks into free calendar gaps around your Google/Outlook busy times and personal holidays:
+   - Turn on **Auto track** on a scheduled block so elapsed time records automatically in the background (pausing cleanly if you start a manual timer so clients are never double-billed).
+   - Start a live **Focus timer** from **Today**, **Calendar**, any task/project, or <kbd>Shift</kbd>+<kbd>T</kbd>—backed by an offline PWA queue and a **4-hour forgotten-timer safeguard**.
+   - Log hours instantly from <kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd> using natural language (such as `1.5h Oakridge tax review` or `45m design`) and click **Quick log** or **Start timer**.
+   - Need clients to schedule calls or site visits? Publish free or paid booking links under **Calendar → Booking links**.
 
-4. **Schedule work and track time**
+4. **Send a Contract, Estimate, or Sign-Pay-Book Onboarding Rail**
 
-   Open **Calendar** to drag a work block onto your schedule, or start a live **Focus timer** directly from **Today**, **Calendar**, or any task/project.
-   - Enable **Auto track** on scheduled blocks if you want elapsed calendar time to record automatically without manually clicking Start/Stop.
-   - Want clients to book meetings with you? Configure a link under **Calendar → Booking links**.
+   Open **Billing → Contracts** or **Billing → Estimates** to formalize your engagement:
+   - **Standalone Contracts:** Draft agreements with up to **50,000 characters** of terms, reusable **Clause templates**, optional line items, and optional dual **Provider Countersignature** alongside client **6-digit email OTP** verification and a SHA-256 PDF audit certificate.
+   - **Interactive Estimates & Change Orders:** Add line items, up to **20 client-toggleable optional add-ons**, and a payment schedule (**Full**, **Deposit + Balance**, **2–5 Installments**, or **2–10 Custom Milestones**).
+   - **Sign-Pay-Book Onboarding Rail:** Toggle **Post-signature client rail** on an Estimate draft to link a kickoff Booking Link and Project Template—giving new clients one continuous `/d/<token>` flow to **Review & Sign → Pay Deposit / First Invoice → Book Kickoff Call → Enter 90-Day Client Portal**.
 
-5. **Send an interactive estimate or invoice**
+5. **Collaborate in the 90-Day Client Portal, Invoice & Review Reports**
 
-   Open **Billing → Estimates** or **Billing → Invoices**:
-   - **Estimates:** Add line items, optional client-toggleable add-ons, and a payment schedule (full payment, deposit + balance, or 2–5 installments). Clients verify their email with a 6-digit OTP code and e-sign, locking a SHA-256 scope snapshot and auto-issuing the first invoice.
-   - **Invoices:** Click **Import unbilled time** to pull recorded hours and billable expenses in one click, then collect payment online via **Stripe Connect** (**1% capped at $10**, waived under $10), **PayPal invoice links** (**$0** basetime fee), or log manual payments (**$0** fee).
+   - **90-Day Client Portal:** Share selected projects, tasks, versioned deliverables (`250 MB` trial / `10 GB` paid R2 storage), Client Requests, and conversation threads on a passwordless `/client-portal/<token>` link (or a custom `portal.yourcompany.com` domain on paid plans) while private notes, internal rates, and raw time logs stay hidden.
+   - **Invoices & Proof-of-Work:** Under **Billing → Invoices**, import unbilled hours and billable expenses in one click, attach an optional **Proof-of-Work** summary card, enable automated reminders (`-3d`, `0d`, `+7d`), and collect payment via **Stripe Connect** (**1% capped at $10**, waived under `$10`), pasted **PayPal** invoice links (**$0** basetime fee), or manual records (**$0**).
+   - **4-Tab Live Reports:** Open **Reports** anytime to track **Time Overview**, **Margin & Tax** (including Gross Margin % and Annual Tax-Ready CSVs), **Receivables & Cash** (5-bucket AR aging and 12-month cash collected vs. invoiced), and **Pipeline**.
 
 </Steps>
 
-<Aside type="tip" title="Want to practice safely first?">
-  Open **Settings → Account → Guided tour** anytime to replay the interactive walkthrough using isolated tutorial data—your live clients, tasks, and invoices stay untouched.
+<Aside type="tip" title="Starter Graduation on Today">
+  New workspaces open Today in calm **Focus Day** view while you get set up. Once you create your first client and complete your first time entry, Today offers a one-click graduation switch into the full **Command Center** layout.
 </Aside>

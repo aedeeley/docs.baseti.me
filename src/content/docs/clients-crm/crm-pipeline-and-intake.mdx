@@ -1,12 +1,12 @@
 ---
 title: CRM Pipeline & Intake Forms
-description: Track leads across basetime's 5-stage opportunity pipeline, capture website leads via public intake forms, and convert won deals directly into active client projects.
+description: Track prospects across basetime's 5-stage opportunity pipeline, capture leads with rate-limited public intake forms and duplicate-safe quarantine, and convert won deals into active clients.
 ---
 
-import { Aside } from '@astrojs/starlight/components';
+import { Aside, Steps } from '@astrojs/starlight/components';
 import ScreenFrame from '../../../components/ScreenFrame.astro';
 
-basetime integrates lead capture and opportunity tracking directly into **Work → Clients**, switching cleanly between three sub-views—**Directory**, **Pipeline**, and **Intake**—so leads flow straight into projects, schedules, estimates, and invoices without copying data across apps.
+basetime integrates lead capture and opportunity tracking directly into **Work → Clients**, switching cleanly between three views—**Directory**, **Pipeline**, and **Intake**—so inbound inquiries flow straight into projects, schedules, estimates, contracts, and invoices without copying data between apps.
 
 <ScreenFrame
   src="/screens/pipeline.webp"
@@ -16,23 +16,55 @@ basetime integrates lead capture and opportunity tracking directly into **Work �
 
 ## Directory, Pipeline & Intake Views
 
-- **Directory:** Filter clients by relationship status (`All`, `Active`, `Leads`, `Past`), `Follow-ups due`, `Quiet` (active clients with no recorded activity within 30 days), assigned team owner, or tags (up to 20 tags per client). Search across client names, contact names/emails, lead source, follow-up note, and tags, and sort by follow-up due date, recent activity, name, or last updated.
-- **Pipeline:** Visualizes up to **500 opportunities** across five stages:
+- **Directory:** Filter clients by relationship status (`All`, `Active`, `Leads`, `Past`), `Follow-ups due`, `Quiet` (active clients with no recorded activity within 30 days), assigned team owner, or tags (up to **20 tags** per client). Search across client names, contact names and emails, lead source, follow-up notes, and tags, and sort by follow-up due date, recent activity, name, or last updated.
+- **Pipeline:** Track up to **500 opportunities** across five stages:
   1. `Inquiry`
   2. `Discovery`
   3. `Proposal`
   4. `Won`
   5. `Lost`
-- **Intake:** Build shareable public lead-intake forms (`/intake/...`) to qualify inbound inquiries directly into your CRM.
+- **Intake:** Build shareable public lead-intake forms (`/intake/[id]`) to qualify inquiries directly into your CRM—whether a homeowner is requesting a kitchen remodel quote, a small business is inquiring about monthly bookkeeping, or a consulting prospect is scoping an operations audit.
 
-## Automated Deal Lifecycle
+## 5-Stage Pipeline & Automated Deal Lifecycle
 
-Every pipeline card supports drag-and-drop and accessible `<select>` stage controls, per-stage counts, currency-grouped totals, open-pipeline totals (`Inquiry` + `Discovery` + `Proposal`), `No next step` warnings, linked projects/estimates/owners, and one-click **Create estimate** shortcuts:
+Every pipeline card supports drag-and-drop and accessible `<select>` stage controls, per-stage deal counts, **unweighted currency-grouped totals** (across open stages `Inquiry` + `Discovery` + `Proposal`), **`No next step`** alerts when an open deal lacks a follow-up action, linked projects/estimates/owners, and one-click **Create estimate** shortcuts:
 
-- **Inbound leads from Intake & Bookings:** Public intake submissions and booking pages (when automatic lead creation is enabled) automatically match existing clients by email (including secondary stakeholder contact emails) or create a new lead client with lead source set to Intake or Booking, log a timeline activity, and open an `Inquiry` or `Discovery` opportunity.
-- **Sending an estimate:** Automatically advances an open `Inquiry` or `Discovery` opportunity for that client to `Proposal`.
-- **Winning a deal:** Moving an opportunity to `Won`—or having a client sign an estimate—automatically marks the opportunity won, logs a system timeline activity, and promotes a `lead` client to `active`.
+- **Inbound leads from Intake & Bookings:** Public intake submissions and booking pages (when automatic lead creation is enabled) match existing unconverted leads or create a new `lead` client with lead source set to `Intake form` or `Booking link`, log an activity entry, and open an `Inquiry` (intake) or `Discovery` (booking) opportunity.
+- **Sending an estimate:** Issuing an estimate automatically advances any open `Inquiry` or `Discovery` opportunity for that client to **`Proposal`**.
+- **Winning a deal:** Dragging an opportunity to **`Won`**—or having a client sign an estimate—automatically marks the deal `Won`, logs a milestone in the client timeline, promotes a `lead` client to **`active`**, and emits the `opportunity.won` and `client.status_changed` webhooks (plus `estimate.accepted` when signed through an estimate).
+
+Want a signed estimate to collect a deposit, schedule a kickoff call, and open a 90-day client portal in one step? See [Contracts & Sign-Pay-Book Onboarding Rail](/billing-reports/contracts-and-onboarding-rail/).
+
+## Public Intake Forms (`/intake/[id]`)
+
+Create up to **50 public intake forms** per workspace under **Work → Clients → Intake** to gather structured prospect details before a discovery call or site visit:
+
+<Steps>
+
+1. **Build 1–15 tailored questions**
+
+   Add a title, optional description, and **1–15 questions** using `short_text`, `long_text`, or `single_choice` (1–10 options), marking individual questions required or optional. For example, an engineering consultancy can ask for project timeline and site jurisdiction, while an events planner can capture event date, headcount range, and venue city.
+
+2. **Optionally connect a Booking Page CTA**
+
+   Link any enabled Booking Page to display a post-submission scheduling button (`/book/[id]?name=&email=`) that carries the prospect's name and email straight into your live calendar availability.
+
+3. **Protect forms automatically against bots and spam**
+
+   Every public `/intake/[id]` form enforces Cloudflare **Turnstile** verification (when configured), a hidden honeypot field, origin checks, and rate limits of **`60` submissions per hour per form** and **`10` submissions per day per email address**.
+
+</Steps>
+
+## Duplicate-Safe Quarantine (`Needs review`)
+
+When someone submits an intake form using an email address that already belongs to an existing **`active`**, **`past`**, or previously converted client (checking both primary and secondary stakeholder contact emails), basetime prevents accidental duplicate lead creation or silent overwrites:
+
+- The submission enters a quarantined **`Needs review`** queue inside **Clients → Intake**, flagging the suggested matching client.
+- Team members with **Communicate with clients** permission (or the team leader) open the review drawer to inspect the answers and choose one of three resolution actions:
+  1. **Link to existing client (`link_client`)** — Attaches the intake answers as an **internal-only note** on the chosen client's timeline (hidden from Client Portal chat).
+  2. **Create new lead (`create_lead`)** — Creates a separate `lead` record and logs the answers internally when the inquiry represents a distinct engagement or subsidiary.
+  3. **Dismiss (`dismiss`)** — Closes out spam, test, or duplicate inquiries without cluttering your client directory.
 
 <Aside type="note" title="Lightweight CRM by design">
-  basetime's CRM is intentionally focused on client-work pipelines. It does **not** include a visual multi-step workflow/automation builder, two-way Gmail/IMAP inbox synchronization, mass email marketing drip campaigns, or probability-weighted revenue forecasting. For automated integrations when leads or deals change, see [Outbound Webhooks & HMAC](/developers/webhooks/) and [MCP OAuth 2.1 & API Tokens](/developers/api-tokens-and-mcp/).
+  basetime's CRM is intentionally focused on client-work pipelines. It does **not** include a visual multi-step workflow or automation builder, two-way Gmail/IMAP inbox synchronization, mass email marketing drip campaigns, or probability-weighted revenue forecasting. For automated integrations when leads or deals change, see [Outbound Webhooks & HMAC](/developers/webhooks/) and [MCP OAuth 2.1 & API Tokens](/developers/api-tokens-and-mcp/), and for email thread replies directly into client timelines, see [Custom Domains & Reply-by-Email](/clients-crm/custom-domains-and-reply-by-email/).
 </Aside>

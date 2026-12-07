@@ -1,47 +1,50 @@
 ---
 title: Pricing, Trial & Refunds
-description: Transparent basetime pricing — 30-day cardless free trial, $19/mo Solo, $9/seat team pricing, optional White-Label add-on, 1% capped Stripe fees, and 14-day instant self-serve refunds.
+description: Transparent basetime pricing — 30-day cardless free trial, $19/mo ($180/yr) base plan, +$9/seat (+$84/seat/yr), optional White-Label add-on, 10 GB paid R2 storage, 1% capped Stripe fees on invoices and paid bookings, and 14-day refunds.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-basetime is **one complete product** with simple, honest pricing—no locked feature tiers or surprise upgrades to unlock portals, e-signatures, or reporting.
+basetime is **one complete product** with transparent pricing for solo operators and small-to-growing client-service teams—no locked feature tiers or surprise upgrades to unlock client portals, contracts, e-signatures, or live reports.
 
 ## Complete Pricing Breakdown
 
 | Item | Monthly | Yearly (Save 21%–22%) | Details |
 | :--- | :--- | :--- | :--- |
-| **Solo / 1st Seat** | **$19 / mo** | **$180 / yr** *($15/mo equiv., save 21%)* | Full access to CRM, portals, schedule, timers, estimates, invoicing, reports, webhooks & MCP |
-| **Additional Team Seats** | **+$9 / seat / mo** | **+$84 / seat / yr** *($7/mo equiv., save 22%)* | Up to **100 self-serve seats** (**1,000 max**). Example: **5 seats = $55/mo** or **$516/yr** |
-| **White-Label Add-On** *(Optional)* | **+$19 / mo** | **+$180 / yr** | Custom logo, brand name, tagline, accent color & remove basetime branding across portals/docs/emails |
-| **Online Stripe Invoice Fee** | **1% capped at $10 USD** | **1% capped at $10 USD** | **$0** basetime fee on Stripe charges under $10 USD |
-| **PayPal Links & Manual Payments** | **$0 basetime fee** | **$0 basetime fee** | Seller-managed PayPal links and offline ACH/check/cash/wire ledger entries carry zero platform fee |
+| **Base Workspace Plan (1st Seat)** | **$19 / mo** | **$180 / yr** *($15/mo equiv., save $48/yr — 21% off)* | Full access to CRM, 90-day portals, scheduling, timers, contracts, estimates, invoicing, expenses, 4-tab reports, webhooks & MCP |
+| **Additional Team Seats** | **+$9 / seat / mo** | **+$84 / seat / yr** *($7/seat/mo equiv., 22% off)* | Self-serve up to **100 seats** (**1,000** hard limit). Example **5-person team:** **$55/mo** or **$516/yr** (`$43/mo` equiv.) |
+| **White-Label Add-On** *(Optional)* | **+$19 / mo** | **+$180 / yr** *($15/mo equiv.)* | Custom logo, brand name, tagline, WCAG-AA-clamped accent color & `Hide Basetime branding` across portals, docs, booking, intake & emails |
+| **Stripe Connect Online Payments** *(Invoices & Paid Bookings)* | **1% capped at $10 USD** | **1% capped at $10 USD** | Applies identically to online invoice payments and paid bookings; **waived ($0)** on charges under **$10 USD** (plus standard Stripe processing rates) |
+| **PayPal Links & Manual Payments** | **$0 basetime fee** | **$0 basetime fee** | Seller-pasted PayPal invoice links (`https://www.paypal.com/invoice/...`) and manual ACH, wire, check, or cash records |
 
-*(New subscriptions are currently available to customers in the United States. Founding Member `$5/mo` early access is closed for new signups; existing Founding subscribers retain their protected rate while active. Seasonal promotional codes such as `HOLIDAY20` may apply at checkout when enabled.)*
+*(New subscriptions are currently available to customers in the **United States**, billed in **USD** plus applicable sales tax. Invoices, estimates, and expenses themselves support **165 ISO currencies**.)*
 
-## 30-Day Free Trial (No Card Required)
+## 30-Day Cardless Free Trial & Storage Quotas
 
-Every new workspace starts with a **30-day free trial** with **zero credit card required** and **zero automatic charges** when the trial ends:
+Every new workspace starts with a **30-day free trial** with **no credit card required** and **zero automatic charges** when the trial ends:
 
-- **Included in trial:** Up to **5 team seats**, **2 live client sends** (estimates or invoices), and **2 report exports**.
-- **When the trial ends:** Your account never auto-converts into a paid charge, and basetime does **not** automatically delete inactive workspaces. Whether a 30-day free trial ends or a paid subscription is canceled or lapses, your workspace data stays safely stored until you return, download a full JSON export directly from `/subscribe` (for workspace owners and team leaders), or email **info@baseti.me** from your account email to request permanent deletion *(subject to legal-retention requirements for billing, tax, signed-agreement audit, and withdrawal records)*. Background automatic calendar recording pauses whenever a trial or paid subscription is no longer active. Unlimited live client sends, 90-day client portal links, PDFs, report exports/sharing, outbound webhooks, **OAuth 2.1 MCP AI app connections**, and **scoped `bt_*` API tokens** unlock immediately upon subscribing. *(If a paid subscription later lapses, MCP requests return HTTP `403`, while disconnecting existing OAuth 2.1 AI apps and revoking `bt_*` tokens remains available anytime under **Settings → Integrations → Webhooks & API**.)*
+- **Included in the 30-day free trial:** Up to **5 team seats**, **2 live client sends** (estimates, contracts, or invoices), **2 report exports**, and **250 MB** of Cloudflare R2 storage (**50 MB** max deliverable file size).
+- **Paid-only capabilities (unlock immediately on subscribing):** **Shared Read-Only Report Links**, **Recurring invoice auto-issue and auto-email** (trial creates drafts only), **Custom Portal Domains**, **Outbound Webhooks**, and **MCP Server v1.2.0 / `bt_*` API tokens**.
+- **Paid workspace R2 storage quotas:** **10 GB** shared workspace storage quota across deliverable versions and expense receipts, with a **250 MB** max deliverable file size (**25 MB** max expense receipt or portal message attachment; 28 executable extensions blocked).
+- **When the trial ends:** Your account never auto-converts into a paid charge, and inactive workspaces are **never auto-deleted**. Solo owners and team leaders can download a full **Schema v2 JSON export** directly from `/subscribe` anytime, or email **info@baseti.me** from the registered email to request permanent deletion. Background automatic calendar recording pauses whenever a trial or paid subscription is no longer active.
 
-## Seat Changes, Billing Cycles & Failed Payments
+## Seat Changes, Removal & Billing Recovery
 
-- **Adding seats or upgrading:** Shows a live Stripe proration quote inside **Team → Settings & plan** (or **Settings → Team**) and takes effect upon payment.
-- **Removing teammates vs. reducing seats:** Removing a teammate revokes their access immediately and preserves their historical work without changing purchased seat capacity—freeing the seat for a replacement. To lower your next renewal bill, reduce seats in **Team → Settings & plan**, which schedules the reduction for your next billing cycle with no prorated refund (seat capacity cannot drop below active teammates plus unexpired 7-day invitations). Switching annual ↔ monthly is likewise scheduled for your next renewal without partial mid-cycle refunds.
-- **Failed renewal payments:** If a renewal payment fails, workspace access and background automatic calendar recording pause until the payment is settled. Signing in routes the workspace leader directly to `/subscribe`, where clicking **Update payment method** opens the Stripe billing portal—and workspace owners/leaders can also download a full JSON export directly from `/subscribe`.
-- **Updating cards & receipts (active plans):** While your subscription is active, update your payment method, download subscription invoices, or manage billing anytime in **Settings → Account → Manage billing**.
+- **Adding seats or upgrading:** Adding seats on the same interval inside **Team → Settings & plan** shows a live Stripe proration quote and invoices immediately upon confirmation.
+- **Enabling or disabling White-Label mid-cycle:** Enabling White-Label mid-cycle invoices the **prorated difference immediately** and activates right away. Disabling White-Label **removes the add-on immediately without a prorated refund**.
+- **Reducing seats or switching billing intervals:** Scheduled for your **next renewal** via Stripe Subscription Schedule with no prorated mid-cycle refund. Purchased seat capacity cannot drop below active members plus unexpired 7-day reserved invitations.
+- **Removing a teammate:** Immediately stops active timers, revokes workspace access and MCP/API tokens, and preserves historical attribution **without changing your purchased seat capacity**—keeping the freed seat available for a replacement until you reduce seats in **Team → Settings & plan**.
+- **Failed renewal payments & `/subscribe` recovery:** If a base renewal payment fails, workspace access and background automatic calendar recording pause immediately *(a failed mid-cycle optional add-on payment does not revoke base workspace access)*. Leaders land on **`/subscribe`** with **Update payment method** (Stripe Billing Portal) and **Download JSON export** (**Schema v2**). Active plans can update cards and download subscription receipts anytime in **Settings → Account → Manage billing**.
 
-## 14-Day Instant Self-Serve Refunds & Guarantees
+## 14-Day Self-Serve Refund Guarantee
 
 | Scenario | Refund Policy | How to Request |
 | :--- | :--- | :--- |
-| **Initial paid subscription** *(within 14 calendar days)* | **100% automatic money-back guarantee** (covers first monthly or yearly checkout including initial seats/White-Label; one self-serve refund per account) | Click **Issue instant refund** inside **Settings → Account** — refunds immediately to your original payment method and cancels the subscription |
-| **Annual renewals** *(within 7 calendar days)* | Eligible for a full refund of the annual renewal charge | Email **info@baseti.me** within **7 calendar days** of the renewal charge date |
-| **Monthly renewals & mid-cycle additions** | Non-refundable once billed | Cancel anytime to stop the next billing cycle while keeping access through period end |
+| **Initial paid subscription** *(within 14 calendar days)* | **100% money-back guarantee** on your first monthly or yearly subscription checkout (automated up to **$500**; checkouts over **$500** handled manually via support; one-time per account/workspace; cancels immediately) | Click **Issue instant refund** inside **Settings → Account** (or email **info@baseti.me** if over **$500**) |
+| **Annual renewals** *(within 7 calendar days)* | Full refund of the annual renewal charge | Email **info@baseti.me** within **7 calendar days** of the renewal charge date |
+| **Monthly renewals & mid-cycle additions** | Non-refundable once billed (including White-Label removal) | Cancel anytime to stop the next billing cycle while keeping access through period end |
 | **EU / EEA statutory consumer withdrawal** | 14-day withdrawal right from contract conclusion where applicable | Submit at [baseti.me/withdrawal](https://baseti.me/withdrawal) or email **info@baseti.me** |
 
-<Aside type="note">
-  Notice an unexpected duplicate charge or billing error? Email **info@baseti.me** right away and our team will investigate and resolve it promptly.
+<Aside type="tip">
+  For full details on Stripe Connect setup, `$0`-fee PayPal invoice links, and manual payment reversals, see [Payments, Stripe & PayPal](/billing-reports/payments/). If you ever spot a duplicate charge or billing error, email **info@baseti.me** right away.
 </Aside>

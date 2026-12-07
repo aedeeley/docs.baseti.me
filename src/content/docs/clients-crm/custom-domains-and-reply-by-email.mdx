@@ -1,0 +1,74 @@
+---
+title: Custom Domains & Reply-by-Email
+description: Serve 90-day Client Portals, document links, and shared reports on your own custom subdomain via Cloudflare for SaaS, and turn client email replies into threaded Client Hub and Client Inbox conversations.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Present a cohesive client experience on your own domain and keep client email replies inside your workspace timeline—without exposing internal workspace routes or syncing an entire Gmail or IMAP mailbox.
+
+## Custom Portal Domains (`Cloudflare for SaaS`)
+
+On any **active paid plan** (custom domains are unavailable on the 30-day cardless free trial), a workspace **Leader** or billing manager can connect **one custom subdomain per workspace**—such as `portal.yourcompany.com`, `clients.northstaradvisory.com`, or `hub.oakwoodbuilders.com`—under **Settings → Business → Client portal & branding → Custom Portal Domain**.
+
+### DNS & SSL Verification Setup
+
+<Steps>
+
+1. **Enter your custom subdomain**
+
+   Open **Settings → Business → Client portal & branding → Custom Portal Domain**, type a valid lowercase subdomain (without `https://`, paths, or ports), and click **Connect domain**. IP addresses and reserved domains (such as `*.baseti.me`) are rejected.
+
+2. **Add the `CNAME` and `TXT` DCV records at your DNS provider**
+
+   - **`CNAME` record:** Point your chosen subdomain (for example, `portal.yourcompany.com`) to **`portal.baseti.me`**.
+   - **`TXT` DCV record:** Add the Domain Control Validation `TXT` name and value shown in Settings so Cloudflare for SaaS can verify ownership and provision your edge TLS certificate.
+
+3. **Wait for `active` SSL status**
+
+   Status progresses from **`pending_dns`** → **`pending_ssl`** → **`active`**. Click the verification check button in Settings anytime to refresh live DNS and certificate status.
+
+</Steps>
+
+### Automatic URL Rewriting
+
+As soon as your custom domain reaches **`active`**, basetime automatically rewrites newly generated public links across three client-facing surfaces:
+
+- **90-Day Client Portals:** `/client-portal/[token]`
+- **Public Documents (estimates, contracts & invoices):** `/d/[token]`
+- **Published Shared Read-Only Reports:** `/reports/shared/[token]`
+
+Pair your custom subdomain with the **White-Label Client Portal** add-on (**+$19/mo** or **+$180/yr**) to display your own logo, brand name, tagline, and WCAG-AA-clamped accent color and hide basetime footers across portals, PDFs, booking links, and emails. See [White-Label Client Branding](/teams-customization/white-label-branding/).
+
+### Strict Edge Isolation & Security
+
+basetime isolates custom portal domains at the request proxy layer so client-facing subdomains never expose internal business tools or session cookies:
+
+- **Allowlisted public paths only:** Non-portal and internal routes—including `/login`, `/signup`, `/today`, `/invoices`, `/team`, and internal APIs—return **`404`** on custom domains with `Cache-Control: private, no-store`, `Referrer-Policy: no-referrer`, and `X-Robots-Tag: noindex, nofollow`.
+- **Zero auth cookies on custom domains:** The edge proxy never reads, sets, or refreshes workspace authentication cookies on custom domain requests.
+- **Cross-tenant host checks:** Public portal, document, and shared report routes verify that the requested token belongs to the active custom domain's workspace owner (`404` otherwise).
+
+---
+
+## Client Inbox & Reply-by-Email
+
+Keep client conversations in one organized stream whether a client responds inside their portal or simply hits **Reply** in their inbox.
+
+### Client Inbox (`/messages`)
+
+Open **Messages** (`/messages`) and select the **Clients** tab (solo workspaces open directly to **Client Inbox**). Client Inbox aggregates shared conversation threads across every client and project, providing:
+
+- **`Needs reply` filter:** Isolate threads where the latest message came from a client so unanswered questions never get buried.
+- **Live Client Hub context:** Inspect the client's relationship status, active projects, portal link, booking link, and follow-up details right alongside the message composer.
+- **Message Snippets & Attachments:** Reply with merge-tag snippets or attach up to **5 files** (**25 MB** each; 28 executable extensions blocked).
+
+### How HMAC-Signed Reply-by-Email Works
+
+1. **Outbound `Reply-To` embedding:** Every outbound client message email sent from Client Hub, Client Inbox, or Friday Client Pulse sets an HMAC-SHA256 signed address (`reply+<token>@<inbound-domain>`) alongside standard **RFC 5322 threading headers** (`Message-ID`, `In-Reply-To`, `References`) so replies stay grouped in the client's email thread.
+2. **Inbound verification & loop protection:** When a client replies from Gmail, Outlook, Apple Mail, or any email client, basetime validates the webhook signature and replay window, verifies the HMAC `+token` against an active portal link, and confirms the `From` address matches the client's **primary or secondary stakeholder contact emails**.
+3. **Auto-responder rejection & quote cleanup:** Out-of-office auto-replies (`Auto-Submitted`, `Precedence`, `X-Autoreply`, `X-Autorespond`), bounce senders (`noreply`, `mailer-daemon`, `postmaster`), and self-loops are ignored automatically. Quoted thread history (`On ... wrote:`, `-----Original Message-----`, Outlook `From:/Sent:` headers, `>` quoted lines) and `-- ` email signatures are stripped cleanly, keeping plain text up to **`8,000` characters**.
+4. **Timeline & Inbox delivery:** The cleaned reply posts straight to the **360&deg; Client Hub** conversation timeline and **Client Inbox**, flagging the thread under **`Needs reply`** and notifying the workspace in real time.
+
+<Aside type="caution" title="Reply-by-Email scope and attachments">
+  Inbound email replies are **text-only** (up to `8,000` characters)—**email attachments are not imported** from email replies. When clients need to send spreadsheets, photos, PDFs, or source files, direct them to their **Client Portal Conversation**, where they can attach up to **5 files × 25 MB** directly. Additionally, Reply-by-Email only captures replies sent to basetime's signed thread addresses; it is **not** a full two-way Gmail or IMAP mailbox sync.
+</Aside>

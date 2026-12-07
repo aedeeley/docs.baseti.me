@@ -1,10 +1,10 @@
 ---
 title: basetime Documentation
-description: Complete user, team, and developer documentation for basetime — clients, CRM pipeline, 90-day portals, scheduling, time tracking, signed estimates, invoicing, live reports, webhooks, MCP OAuth 2.1, and API tokens.
+description: Complete user, team, and developer documentation for basetime — the client-work operating system for creative, consulting, accounting, engineering, coaching, and trade businesses.
 template: splash
 hero:
   title: All your client work, documented.
-  tagline: Everything you need to run clients, portals, projects, schedules, time tracking, signed estimates, invoices, teams, webhooks, and MCP OAuth 2.1 AI tools in one focused workspace.
+  tagline: Everything solo operators and service teams need to run clients, 90-day and custom-domain portals, scheduling, retainers, scope-drift radar, contracts, the Sign-Pay-Book onboarding rail, invoicing, 4-tab reports, teams, 15 webhooks, and 25 MCP AI tools in one focused workspace.
   image:
     html: '<div class="bt-hero-stage"><img src="/screens/today.webp" alt="basetime Today command center showing KPI strip, Schedule, Focus timer, Up next, and command bar (fictional sample workspace data)" width="1280" height="800" loading="eager" decoding="async" /></div>'
   actions:
@@ -20,36 +20,38 @@ hero:
 
 import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
 
+Built for every client-based business—from consulting practices, accounting firms, and creative studios to architecture, IT services, coaching, events, and home or field service teams.
+
 ## Browse by Area
 
 <CardGrid>
   <Card title="Getting Started & Today" icon="rocket">
-    Get oriented with the workspace map, keyboard shortcuts (<kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd>), CSV imports, and the Today Command Center.
+    Get oriented with the workspace map, 9 configurable sidebar widgets (up to 3 pinned), <kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd> natural-language time logging, CSV client imports, and the Today Command Center (with Starter Graduation, Auto-Slot, and Friday Client Pulse).
 
     [Workspace Overview](/getting-started/overview/) &middot; [5-Minute Quickstart](/getting-started/quickstart/)
   </Card>
-  <Card title="Clients, CRM & 90-Day Portals" icon="open-book">
-    Track deals across a 5-stage pipeline, capture intake leads, collaborate in the 360&deg; Client Hub, and share passwordless 90-day client portals.
+  <Card title="Clients, CRM & Portals" icon="open-book">
+    Track leads across a 5-stage pipeline, capture intake forms, collaborate in the 360&deg; Client Hub, share passwordless 90-day portals (or custom portal domains with reply-by-email, Wait Clock, and Friday Pulse), and deliver files with 250 MB trial / 10 GB paid R2 storage.
 
-    [CRM Pipeline & Intake](/clients-crm/crm-pipeline-and-intake/) &middot; [90-Day Client Portals](/clients-crm/client-portals/)
+    [CRM Pipeline & Intake](/clients-crm/crm-pipeline-and-intake/) &middot; [90-Day Portals](/clients-crm/client-portals/) &middot; [Custom Domains & Reply-by-Email](/clients-crm/custom-domains-and-reply-by-email/)
   </Card>
   <Card title="Projects, Schedule & Time" icon="clock">
-    Organize deliverables with List, Board, and Table views, sync Google and Outlook calendars, publish booking links, and auto-record scheduled blocks.
+    Organize client and internal projects across List, Board, and Table views, protect margins with Retainers, Scope-Drift Radar, and 4-step offboarding, sync Google &amp; Outlook calendars, publish paid or free booking links, and auto-record scheduled blocks.
 
-    [Projects & Tasks](/work-schedule/projects-and-tasks/) &middot; [Time Tracking](/work-schedule/time-tracking/)
+    [Projects & Tasks](/work-schedule/projects-and-tasks/) &middot; [Retainers, Scope-Drift & Offboarding](/work-schedule/retainers-scope-drift-and-offboarding/) &middot; [Time Tracking](/work-schedule/time-tracking/)
   </Card>
-  <Card title="Estimates, Billing & Reports" icon="document">
-    Send interactive estimates with OTP e-signatures, import unbilled hours into multi-currency invoices, collect via Stripe or PayPal, and export live reports.
+  <Card title="Contracts, Billing & Reports" icon="document">
+    Send standalone Contracts, interactive Estimates, and the Sign-Pay-Book Onboarding Rail, issue 165-currency invoices with Proof-of-Work, collect via Stripe Connect (1% capped at $10 on invoices and paid bookings) or PayPal links ($0), track expenses, and analyze 4-tab live reports.
 
-    [Estimates & E-Signatures](/billing-reports/estimates-and-esignatures/) &middot; [Payments](/billing-reports/payments/)
+    [Contracts & Onboarding Rail](/billing-reports/contracts-and-onboarding-rail/) &middot; [Estimates & E-Signatures](/billing-reports/estimates-and-esignatures/) &middot; [4-Tab Live Reports](/billing-reports/reports-and-exports/)
   </Card>
   <Card title="Teams & Customization" icon="setting">
-    Configure Leader, Manager, and Member permissions, approve Monday–Sunday timesheets, enable White-Label branding, and pick from 9 themes and 7 quick-start accessibility profiles.
+    Configure Leader, Manager, and Member roles across 15 permissions, monitor the Weekly Capacity Strip and internal cost rates, approve Monday–Sunday timesheets, enable White-Label branding, and pick from 9 themes and 7 accessibility profiles.
 
     [Teams & Permissions](/teams-customization/teams-and-permissions/) &middot; [Themes & Accessibility](/teams-customization/themes-and-accessibility/)
   </Card>
   <Card title="Developers, Pricing & Security" icon="padlock">
-    Connect Claude, ChatGPT, and developer tools via one-click OAuth 2.1 or scoped `bt_*` API tokens across 15 MCP tools, verify HMAC-SHA256 webhooks across 15 events, and inspect security, RLS, and commercial terms.
+    Connect Claude and ChatGPT via OAuth 2.1 or tools via `bt_*` API tokens across **25 safety-annotated MCP tools + 4 AI prompt playbooks**, verify **15 HMAC-SHA256 outbound webhooks**, and review transparent pricing (**$19/mo** or **$180/yr**, **+$9/seat/mo** or **+$84/seat/yr**, **10 GB** paid / **250 MB** trial R2 storage, **1% capped at $10** Stripe Connect fee).
 
     [MCP OAuth 2.1 & API Tokens](/developers/api-tokens-and-mcp/) &middot; [Pricing & Trial](/reference/pricing-plans-and-refunds/)
   </Card>
@@ -60,32 +62,42 @@ import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
 <CardGrid>
   <LinkCard
     title="5-Minute Quickstart"
-    description="Set up your workspace, add your first client, track time, and send an estimate or invoice."
+    description="Start your 30-day cardless trial, pick an onboarding preset, add your first client and project, track time, and launch your first estimate, contract, portal, or invoice."
     href="/getting-started/quickstart/"
   />
   <LinkCard
-    title="90-Day Client Portals & Requests"
-    description="Share projects, requests, and deliverables without client logins while keeping internal notes private."
-    href="/clients-crm/client-portals/"
+    title="Contracts & Sign-Pay-Book Onboarding Rail"
+    description="Send standalone contracts with Clause templates and dual countersignatures, or turn signed estimates into a single Sign → Pay → Book Kickoff → Client Portal onboarding rail."
+    href="/billing-reports/contracts-and-onboarding-rail/"
   />
   <LinkCard
-    title="Time Tracking & Auto-Recording"
-    description="Use the focus timer, automatic scheduled block recording, and natural-language quick logging."
-    href="/work-schedule/time-tracking/"
+    title="Custom Portal Domains & Reply-by-Email"
+    description="Serve client portals, documents, and shared reports on portal.yourcompany.com via CNAME and capture signed client email replies straight into the Client Hub."
+    href="/clients-crm/custom-domains-and-reply-by-email/"
   />
   <LinkCard
-    title="Estimates & Verified E-Signatures"
-    description="Let clients toggle optional services, verify with an email OTP code, lock a SHA-256 scope snapshot, and auto-issue the first invoice."
-    href="/billing-reports/estimates-and-esignatures/"
+    title="Retainers, Scope-Drift & Offboarding"
+    description="Track monthly or quarterly hour-banks with rollover, spot scope drift early with Effective Hourly Rate monitoring and 1-click Draft Change Orders, and run 4-step wrap-up offboarding."
+    href="/work-schedule/retainers-scope-drift-and-offboarding/"
   />
   <LinkCard
-    title="MCP OAuth 2.1, API Tokens & 15 AI Tools"
-    description="Connect Claude and ChatGPT with one-click OAuth 2.1 + DCR or authenticate Cursor, Claude Code, and scripts with bt_* tokens at /api/mcp over Streamable HTTP JSON-RPC 2.0."
+    title="4-Tab Live Reports, Margin & Tax"
+    description="Break down Time Overview, Margin & Tax (including Annual Tax-Ready CSVs), Receivables & Cash (5-bucket AR aging), and CRM Pipeline with read-only shared report snapshots."
+    href="/billing-reports/reports-and-exports/"
+  />
+  <LinkCard
+    title="Client Pulse & Wait Clock"
+    description="Send Friday 1-Click Client Pulse weekly summaries across active engagements and surface neutral Wait Clock notices for open client approvals, requests, or unpaid invoices."
+    href="/clients-crm/client-pulse-and-wait-clock/"
+  />
+  <LinkCard
+    title="MCP OAuth 2.1, 25 AI Tools & 4 Playbooks"
+    description="Connect Claude and ChatGPT with one-click OAuth 2.1 + DCR or authenticate dev and automation workflows with bt_* tokens across 25 safety-annotated tools and 4 playbooks."
     href="/developers/api-tokens-and-mcp/"
   />
   <LinkCard
     title="Pricing, Trial & Instant Refunds"
-    description="Understand the 30-day cardless trial, $19/mo Solo & $9/seat team pricing, 14-day instant refunds, and 1% capped at $10 Stripe invoice fee."
+    description="Understand the 30-day cardless trial (250 MB R2 storage), $19/mo ($180/yr) base plan, +$9/seat ($84/yr) team pricing, 10 GB paid storage, 14-day instant refunds, and 1% capped at $10 Stripe Connect fee."
     href="/reference/pricing-plans-and-refunds/"
   />
 </CardGrid>

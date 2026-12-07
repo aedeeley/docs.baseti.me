@@ -1,12 +1,12 @@
 ---
 title: Deliverables & Approvals
-description: Share versioned files, Figma/Loom/Docs/staging embeds, and payment-locked downloads in Client Portals with Approve and Request changes tracking.
+description: Upload versioned deliverables to Cloudflare R2 (250 MB trial / 10 GB paid), embed Figma/Loom/Google Docs/Drive previews, convert Change Requests into private Revision tasks, and lock downloads until invoices are paid.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 import ScreenFrame from '../../../components/ScreenFrame.astro';
 
-Inside any project or Client Hub, **Deliverables** let you share files, interactive embeds, and external links with explicit version history, clear client sign-off, and optional payment gates.
+Inside any client project or **360&deg; Client Hub**, **Deliverables** let you share files, interactive previews, and external links with explicit version history, structured client sign-off, and optional payment-gated downloads.
 
 <ScreenFrame
   src="/screens/project.webp"
@@ -14,28 +14,41 @@ Inside any project or Client Hub, **Deliverables** let you share files, interact
   caption="Project view uniting the hour budget progress bar, Client Billing Strip, versioned deliverables, and tasks."
 />
 
-## Supported Deliverable Types
+## Upload Transport & Workspace R2 Storage Quotas
 
-Create deliverables with numbered versions and changelogs:
+File deliverables upload directly to **Cloudflare R2** via single-stream transfer (**`≤25 MB`**) or automatic **R2 multipart upload (`10 MB` chunks)** for larger assets—whether you are delivering CAD floor plans, tax packets, field inspection photos, video edits, or software builds.
 
-- **Files:** Upload assets directly for client download inside the portal.
-- **Interactive Embeds:** Embed **Figma** prototypes, **Loom** walkthrough videos, **Google Docs**, **staging** previews, or **other** supported links directly inside the portal frame.
-- **External Links:** Share repositories, drives, or hosted builds with structured version notes.
+Workspace storage quotas are shared across **deliverable versions** and **expense receipts**:
 
-## Version Changelogs & Client Review
+| Plan | Total Workspace R2 Quota | Max Single Deliverable File | Max Receipt / Message Attachment |
+| :--- | :--- | :--- | :--- |
+| **30-Day Free Trial** | **`250 MB`** | **`50 MB`** | **`25 MB`** |
+| **Paid Standard** | **`10 GB`** | **`250 MB`** | **`25 MB`** |
 
-Each new upload or update creates a numbered version with changelog notes so clients always know what changed between rounds. Inside the 90-day Client Portal, clients can review the deliverable and record a clear outcome:
+- **Upload safety & MIME neutralization:** **28 executable and script file extensions** (`.exe`, `.bat`, `.sh`, `.msi`, `.dmg`, `.js`, etc.) are blocked across deliverable and message uploads. Active web file types such as **HTML, SVG, and JS** are served as `application/octet-stream` with attachment headers on download so scripts cannot execute inline in the browser.
 
-- **Approve** — Marks the deliverable approved with a timestamped workflow record.
-- **Request changes** — Captures client feedback notes directly back on the project and Client Hub timeline.
+## Vetted Sandboxed Embeds & External Links
 
-<Aside type="note">
-  Deliverable approvals and Information Request decisions are **project workflow records**—distinct from legally verified estimate e-signatures, which require a typed legal name, electronic consent, and 6-digit email OTP verification. See [Estimates & Verified E-Signatures](/billing-reports/estimates-and-esignatures/).
+In addition to R2 file uploads, deliverables support:
+
+- **Vetted Sandboxed Embeds:** Display interactive previews directly inside the Client Portal frame for **Figma**, **Loom**, **Google Docs**, **Google Drive**, and **Staging** preview hosts (e.g., `staging.*`, `preview.*`, `*.vercel.app`, `*.netlify.app`, `*.pages.dev`).
+- **External Links:** Share any HTTPS resource URL (private/loopback hosts and embedded credentials are rejected) with version numbers and release notes.
+
+## Numbered Versions & Revision Tasks
+
+Each upload or link update increments a numbered version (`v1`, `v2`, …) with a changelog note so clients always know what changed between rounds. Inside the 90-day Client Portal, clients record one of two clear outcomes:
+
+- **Approve:** Marks the deliverable approved with reviewer name, optional note, and timestamp.
+- **Request changes:** Records feedback notes on the deliverable and Client Hub timeline, and **automatically creates a deduplicated private task** titled `Revision: <title> (vN)` inside the project backlog—so requested revisions move straight into your team's schedule while remaining hidden from the client portal until you choose to share progress.
+
+<Aside type="note" title="Workflow approvals vs. verified OTP e-signatures">
+  Deliverable `Approve` and `Request changes` outcomes—and Client Request answers—are **project workflow records**, distinct from legally verifiable e-signatures on Proposals/Estimates and Contracts, which require typed legal name, electronic consent, **6-digit email OTP verification**, and **SHA-256** snapshot locking. See [Estimates & Verified E-Signatures](/billing-reports/estimates-and-esignatures/).
 </Aside>
 
-## Optional Payment-Locked Downloads
+## Payment-Locked Downloads & Offboarding
 
-When sharing final deliverable files, you can link a deliverable to an issued invoice:
+When delivering final assets, link any file deliverable to an issued invoice:
 
-- While the linked invoice has an unpaid balance, the client can preview status in the portal alongside a direct prompt to pay the invoice, while file downloads stay locked.
-- As soon as the linked invoice clears (via Stripe Checkout or a recorded manual/PayPal payment), download access unlocks automatically.
+- **Locked until paid in full:** While the linked invoice carries an unpaid balance, the client sees the deliverable status and a direct link to pay the invoice online, while file downloads stay locked.
+- **Automatic unlock on settlement:** As soon as the linked invoice is paid in full (via Stripe Checkout or a recorded manual/PayPal payment), download access unlocks immediately in the Client Portal.
+- **Offboarding safeguard:** Running the 4-step **Wrap Up Engagement** offboarding flow automatically unlocks deliverables whose linked invoices are **paid in full**, while **keeping deliverables tied to unpaid invoices locked**. See [Retainers, Scope-Drift & Offboarding](/work-schedule/retainers-scope-drift-and-offboarding/).

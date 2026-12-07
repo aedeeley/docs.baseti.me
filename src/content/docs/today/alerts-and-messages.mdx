@@ -1,11 +1,11 @@
 ---
 title: Alerts Hub & Messages Dock
-description: Stay on top of smart CRM/budget alerts and real-time team and client conversations via the persistent Messages dock.
+description: Stay on top of all 6 Alerts Hub categories and real-time Team and Client threads in the Messages Dock (/messages) powered by Cloudflare Durable Objects WebSockets.
 ---
 
 import ScreenFrame from '../../../components/ScreenFrame.astro';
 
-basetime pairs proactive workspace nudges in the **Alerts Hub** (opened from the bell trigger in page headers) with real-time conversation threads in **Inbox** and the **Persistent Messages Dock**—powered by Cloudflare Durable Objects WebSockets so updates arrive instantly across signed-in tabs and teammates.
+basetime pairs proactive workspace nudges in the **Alerts Hub** (opened from the bell trigger in page headers) with real-time conversation threads in **Inbox** and the **Messages Dock** (`/messages`)—powered by **Cloudflare Durable Objects WebSockets** so messages, typing indicators, presence, and workspace updates sync instantly across open tabs and teammates.
 
 <ScreenFrame
   src="/screens/messages.webp"
@@ -13,26 +13,37 @@ basetime pairs proactive workspace nudges in the **Alerts Hub** (opened from the
   caption="Persistent Messages dock anchored at the bottom-right with Team and Clients threads, quoted replies, and clickable work reference chips."
 />
 
-## Persistent Messages Dock (`Inbox`)
+## Persistent Messages Dock (`/messages` & `Inbox`)
 
-Click **Inbox** in the left navigation (or the **Messages** launcher in the bottom-right corner on any workspace route) to open the conversation dock without leaving your current screen:
+Open `/messages`, click **Inbox** in the left navigation, or click the **Messages** launcher in the bottom-right corner on any workspace route to collaborate without leaving your current screen:
 
-- **Team & Clients tabs:**
-  - **Team** *(team workspaces)*: Direct messages and internal team channels (participant-only DMs stay private).
-  - **Clients:** Threads tied directly to Client Hubs, keeping client-facing messages and team context separated from private internal channels *(solo workspaces open directly into the **Client Inbox** view)*.
-- **Rich workspace context:** Quote earlier messages, `@mention` teammates, and insert clickable **work reference chips** that jump straight to a client, project, or task.
-- **Keyboard & draft ergonomics:** Minimizing the dock preserves unsent drafts for your current session. Press <kbd>Esc</kbd> to dismiss an open mention/reference picker first, then minimize the dock and restore focus where you left off. On mobile, Messages opens cleanly from **More → Inbox** above the bottom navigation bar.
+- **`Team` & `Clients` tabs:**
+  - **`Team` tab** *(team workspaces)*: Real-time **`Direct`**, **`Team`**, **`Project`**, and **`Task`** threads (participant-only direct messages stay private).
+  - **`Clients` tab**: Client-facing threads tied directly to Client Hubs and Client Portals, keeping internal team channels separated from client conversations *(solo workspaces open directly into the **Client Inbox** view)*.
+- **Rich formatting & collaboration limits:**
+  - Write messages up to **8,000 characters** with lightweight markdown (`**bold**`, `*italic*`, `` `code` ``, and auto-links).
+  - Start **threaded replies**, **`@mention`** teammates, attach up to **10 clickable work reference chips** (jumping straight to clients, projects, or tasks), and include up to **10 message quotes** per message.
+  - React with **12 emoji reactions** (`👍`, `❤️`, `😂`, `🎉`, `👀`, `🙏`, `✅`, `🚀`, `🔥`, `💯`, `👏`, `🤔`), see **live typing indicators**, and view **online presence dots**.
+- **Reply-by-Email integration:** Outbound Client Hub emails include HMAC-signed `Reply-To` headers so verified client email replies strip quoted signatures and land straight inside Client Hub and your Client Inbox. See [Custom Domains & Reply-by-Email](/clients-crm/custom-domains-and-reply-by-email/).
+- **Keyboard & draft ergonomics:** Minimizing the dock preserves unsent drafts for your current session. Press <kbd>Esc</kbd> to dismiss an open mention or work-reference picker first, then minimize the dock and restore focus where you left off. On mobile (`<980px`), Messages opens cleanly from **More → Inbox** above the bottom navigation bar.
 
-## Alerts Hub & Smart Triggers
+## Alerts Hub (6 Categories) & Smart Triggers
 
-Click the **Alerts bell** in the top-right corner of workspace headers—alongside Today's **Needs attention** module—to review, search, snooze, dismiss, or mute notifications across **6 categories** (`Feedback`, `Messages`, `Invoices`, `Estimates`, `What's new`, and `More`):
+Click the **Alerts bell** in the top-right corner of workspace headers—paired with Today's **Needs attention** module—to filter, snooze, dismiss, or mute notifications across all **6 Alerts Hub categories**:
+
+- **`Feedback`** — Deliverable approvals, revision requests, and Client Request responses
+- **`Messages`** — Unreplied client messages, team `@mentions`, and thread replies
+- **`Invoices`** — Overdue invoices, payments received, and completion holds ready
+- **`Estimates`** — Signed, expiring, and quiet sent estimates or contracts
+- **`What's new`** — Product release notes and changelog highlights
+- **`More`** — Project budget thresholds, follow-ups, untouched leads, and weekly timesheet nudges
 
 | Alert Type | When It Triggers | Quick Actions |
 | :--- | :--- | :--- |
 | **Follow-ups due / overdue** | A client's scheduled follow-up date is today or in the past | Snooze **+3d**, log completion with **Done**, or open Client Hub |
-| **Untouched new leads** | A lead client has gone **>48 hours** with no logged activity and no scheduled follow-up | Schedule a follow-up, log a call/email, or send an intake/portal message |
-| **Quiet sent estimates** | An issued estimate has waited **>7 days** without a signature or a future follow-up date | Preview link, resend email, or set a follow-up |
-| **Project hour budget alerts** | Team recorded hours cross **80%** or **100%** of a project's budget target | Review project hours or issue a change order |
-| **Timesheet & invoice nudges** | Pending weekly timesheet approvals or overdue invoices | Approve/return week or send invoice reminder |
+| **Untouched leads** | A lead client has gone **≥7 days** without logged activity or a scheduled follow-up | Schedule a follow-up, log a touchpoint, or send a portal/intake message |
+| **Signed, expiring & quiet estimates** | An estimate awaits signature (`>7d`), nears expiration, or needs action | Preview link, resend email, or set a follow-up |
+| **Project hour budget & scope-drift alerts** | Recorded/projected hours hit **80% / 85% / 100%** of budget or target EHR drops | Review project hours or click **Draft change order** |
+| **Timesheet & invoice nudges** | Pending Monday–Sunday timesheet approvals, completion holds ready, or overdue invoices | Approve/return week, release milestone, or send reminder |
 
-You can snooze follow-ups directly from Today or mute specific notification categories in your alerts settings when you want a quieter workspace.
+You can filter by category, snooze follow-ups directly from Today, or mute specific alert categories when you want a quieter workspace.

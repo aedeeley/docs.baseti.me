@@ -9,7 +9,7 @@ export default defineConfig({
     starlight({
       title: 'basetime',
       description:
-        'Official documentation for basetime — client hub, 5-stage CRM pipeline, 90-day client portals, scheduling, auto-time tracking, signed estimates, invoicing, live reports, teams, webhooks, MCP OAuth 2.1, and API tokens.',
+        'Official documentation for basetime — the client-work operating system for client-based businesses: CRM pipeline, 90-day and custom-domain portals, reply-by-email, scheduling, auto-time tracking, retainers & scope-drift radar, contracts, Sign-Pay-Book onboarding rail, invoicing, 4-tab live reports, teams, 15 outbound webhooks, and 25 MCP tools + 4 playbooks.',
       favicon: '/favicon.svg',
       head: [
         {
@@ -81,7 +81,7 @@ export default defineConfig({
         starlightLlmsTxt({
           projectName: 'basetime',
           description:
-            'All your client work, in one focused app. Complete user, team, and developer documentation for basetime (baseti.me / app.baseti.me).',
+            'All your client work, in one focused app. Complete user, team, and developer documentation for solo operators and service teams running client-based businesses on basetime (baseti.me / app.baseti.me) — covering CRM, 90-day & custom-domain portals, reply-by-email, retainers & scope-drift radar, contracts, Sign-Pay-Book onboarding rail, time tracking, invoicing, 4-tab reports, teams, 15 webhooks, and 25 MCP tools + 4 playbooks.',
           optionalLinks: [
             {
               label: 'basetime Marketing Site',
@@ -141,6 +141,14 @@ export default defineConfig({
               slug: 'clients-crm/client-portals',
             },
             {
+              label: 'Custom Domains & Reply-by-Email',
+              slug: 'clients-crm/custom-domains-and-reply-by-email',
+            },
+            {
+              label: 'Client Pulse & Wait Clock',
+              slug: 'clients-crm/client-pulse-and-wait-clock',
+            },
+            {
               label: 'Deliverables & Approvals',
               slug: 'clients-crm/deliverables',
             },
@@ -152,6 +160,10 @@ export default defineConfig({
             {
               label: 'Projects, Tasks & Checklists',
               slug: 'work-schedule/projects-and-tasks',
+            },
+            {
+              label: 'Retainers, Scope-Drift & Offboarding',
+              slug: 'work-schedule/retainers-scope-drift-and-offboarding',
             },
             {
               label: 'Calendar, Find Time & Holidays',
@@ -168,11 +180,15 @@ export default defineConfig({
           ],
         },
         {
-          label: 'Estimates, Billing & Reports',
+          label: 'Contracts, Billing & Reports',
           items: [
             {
               label: 'Estimates & Verified E-Signatures',
               slug: 'billing-reports/estimates-and-esignatures',
+            },
+            {
+              label: 'Contracts & Onboarding Rail',
+              slug: 'billing-reports/contracts-and-onboarding-rail',
             },
             {
               label: 'Invoicing, Retainers & Expenses',

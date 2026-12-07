@@ -1,30 +1,44 @@
 ---
 title: Timesheets & Project Budgets
-description: Review and approve Monday–Sunday weekly team timesheets with database-level editing locks, and monitor project hour budgets with 80% and 100% threshold alerts.
+description: Balance team workloads with the Weekly Capacity Strip, set member internal cost rates for margin tracking, lock Monday–Sunday timesheets in PostgreSQL, and monitor 80% / 100% hour budget alerts.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Team workspaces add optional weekly timesheet sign-off and automated project hour-budget monitoring so leaders and managers catch scope creep early without blocking day-to-day tracking.
+Team workspaces bring capacity planning, internal labor costing, weekly Monday–Sunday timesheet approvals, and automated hour-budget alerts together under **Team**—helping accounting practices, advisory teams, architecture studios, and field-service crews keep delivery profitable and billing error-free.
+
+## Weekly Capacity Strip (`Team → Assignments`)
+
+Open **Team → Assignments** to view the **Weekly Capacity Strip** across your active team:
+
+- **Monday–Sunday planned vs. tracked hours:** Displays each active member's scheduled hours alongside actual tracked hours for the Monday–Sunday week so leads spot overbooked teammates or open capacity before assigning work.
+- **Permission visibility:** Visible to the **Leader**, **Manager**, or any teammate granted **`view_team_reports`**, **`view_budgets`**, or **`manage_assignments`**.
+
+## Member Internal Cost Rates
+
+Under **Team → Members**, teammates with **`manage_rates`** can configure each member's **internal hourly cost rate** (`internal_cost_rate_cents`):
+
+- **Role-gated privacy:** Internal cost rates stay redacted across the workspace UI and APIs unless the viewer holds **`view_rates`**, and they are never exposed inside external 90-day Client Portals.
+- **Margin & Tax accuracy:** Recorded `Time` hours multiply by each teammate's internal cost rate inside **Reports → Margin & Tax** to calculate real internal labor cost, **Gross Profit**, **Gross Margin %**, and **Effective Hourly Rate (EHR)**.
 
 ## Weekly Monday–Sunday Timesheet Approvals
 
-Open **Team → Timesheets** to enable and review weekly team submissions:
+Open **Team → Timesheets** to review and lock weekly submissions:
 
-- **Monday–Sunday weeks:** Weeks align to Monday through Sunday in the workspace timezone.
-- **Database-level locking:** Once a member submits a week—or an authorized approver approves it—all `Time` entries in that period lock at the PostgreSQL layer (including manual edits, CSV/time imports, and automatic scheduled block recording).
-- **Delegation & self-approval guard:** Leaders can grant explicit full-week approval rights to Managers, though delegated approvers cannot approve their own timesheets.
-- **Return & Reopen with reason:** If an entry needs a correction, an authorized approver clicks **Return** or **Reopen** with a required reason note, unlocking only that week while keeping other weeks untouched. Approvers can also submit a former member's completed week with a reason.
-- **Invoicing protection:** New invoice time allocations require every covered Monday–Sunday week to be approved first (historical allocations and already-issued invoices remain intact).
+- **Monday–Sunday alignment:** Every timesheet spans Monday through Sunday in the workspace timezone.
+- **Database-level locking:** Once a member submits a week—or an authorized approver approves it—all `Time` entries in that period lock at the **PostgreSQL database layer**, blocking manual edits, imports, and automatic scheduled block recording changes for that week.
+- **No self-approval:** Leaders can delegate **`approve_time`** to Managers or Members, but **approvers cannot approve their own timesheets**—a separate teammate with approval authority (or the Leader) must review and approve them.
+- **Return vs. Leader-only reopen with reason:** Approvers with `approve_time` can **Return** an unapproved submission for corrections (or submit a former member's completed week with a reason). Once a week is approved, **reopening an approved timesheet is Leader-only and requires a reason note**, unlocking only that week while keeping all other weeks locked.
+- **Required before team invoice import:** On team workspaces, allocating team time onto a new invoice requires every covered Monday–Sunday week to be **approved first** (previously billed allocations and already-issued invoices remain intact).
 
 ## Project Hour Budgets & 80% / 100% Alerts
 
-Open **Team → Budgets** (or edit any project in **Work → Projects**) to set a target hour budget:
+Open **Team → Budgets** (or edit any client project under **Work → Projects**) to set a target hour budget:
 
-- **Based on real worked time:** Budget consumption totals all team-recorded `Time` entries (both approved and unapproved) and excludes planned `Event`/`Work` blocks that haven't been recorded.
-- **Non-blocking alerts:** When recorded team hours reach **80%** and **100%** of a project's budget target, authorized Leaders and Managers receive one notification per threshold for that budget revision. Active timers are **never forcefully stopped** at 100%.
-- **Permission scoping:** Only members with the budget permission see aggregate project hour budgets and target hours—ordinary project responses omit budget figures for members without access.
+- **Tracks real recorded work:** Budget burn totals all team-recorded `Time` entries (both approved and unapproved) and excludes planned `Event` or `Work` blocks that have not been recorded.
+- **Automatic 80% and 100% alerts:** When recorded team hours reach **80%** and **100%** of a project's budget target, authorized Leaders and Managers receive one notification per threshold for that budget revision. Active timers are **never forcefully stopped** at 100%.
+- **Permission scoping:** Project hour budgets and target hours are redacted for teammates who do not hold **`view_budgets`**.
 
 <Aside type="tip">
-  Need to add approved scope after hitting 100% of a project's hours? Create a **Change Order** or new **Estimate** on the project and update the target budget hours—fresh 80%/100% thresholds reset cleanly for the new revision.
+  Need to track rolling monthly/quarterly hour banks, combined scheduled + unscheduled scope projections, or draft a 1-click Change Order before hitting 100%? See [Retainers, Scope-Drift & Offboarding](/work-schedule/retainers-scope-drift-and-offboarding/).
 </Aside>

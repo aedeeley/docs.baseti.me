@@ -1,0 +1,66 @@
+---
+title: Contracts & Onboarding Rail
+description: Issue standalone contracts with 50,000-character terms, reusable clause templates, and dual provider countersignatures, plus automate the 4-step Sign-Pay-Book Client Onboarding Rail on estimates.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+basetime brings standalone legal agreements, dual countersignatures, and post-signature client onboarding together so clients move from signing to kickoff without manual handoffs.
+
+## Standalone Contracts (`/invoices/contracts`)
+
+Open **Billing → Contracts** and click **New contract** to create formal service agreements, Master Service Agreements (MSAs), statements of work, or pure legal terms agreements:
+
+- **Optional line items (`0–200`):** Contracts work with zero line items for pure legal or policy agreements, or with **1–200 priced line items** (plus optional discounts and tax) when pricing belongs directly inside the contract.
+- **Up to `50,000`-character terms:** Draft comprehensive clauses covering scope boundaries, intellectual property, confidentiality, liability, cancellation, and governing law inside **Contract terms**.
+- **Reusable Clause library:** Click **Insert clause** to insert built-in **Standard Payment & Revision Clauses** or custom Clause templates saved under **Work → Templates**.
+
+<Aside type="note">
+  Clause templates insert **static text** into contracts and estimates—merge variables (`{{contact_first_name}}`, `{{client_name}}`, `{{business_name}}`, `{{portal_link}}`, `{{booking_link}}`) apply only to **CRM Message Snippets**, not contract or clause bodies. Review inserted clauses and fill in party or engagement specifics before sending.
+</Aside>
+
+## Dual Provider Countersignatures
+
+Both **Contracts** (via **Require my countersignature**) and **Estimates** support optional **Dual Provider Countersignature**:
+
+1. **Sign at issuance or after the client signs:** Countersign before sending so the client sees your signature on the issued document, or let the client verify and sign first (the agreement displays **Awaiting countersignature**) and click **Countersign now** inside basetime with your legal name, email, and optional title.
+2. **Client OTP verification & SHA-256 lock:** Clients review the contract in their browser, confirm electronic signature consent, and verify their identity with the same **6-digit email OTP** workflow (`10-minute` expiry, `5` incorrect attempts, `60-second` resend cooldown, `5` codes per agreement per hour) documented in [Estimates & Verified E-Signatures](/billing-reports/estimates-and-esignatures/).
+3. **Executed audit certificate:** Once both required signatures are recorded, basetime generates a dual-signature **SHA-256 PDF audit certificate** capturing both parties' timestamps, verified client email OTP evidence, provider countersigner details, consent version, and canonical snapshot hash—and moves the agreement to **`Executed`** (contracts) or **`Signed & approved`** (estimates).
+
+## 4-Step Sign-Pay-Book Client Onboarding Rail (`/d/[token]`)
+
+Instead of making a newly signed client wait days for a deposit invoice, trade emails to schedule a kickoff, and ask where to find their portal link, toggle **Post-signature client rail** on any Estimate draft before sending:
+
+- **Kickoff booking link:** Select any active Booking Link (or choose *None* to skip the kickoff step).
+- **Project template:** Choose a built-in template (*Marketing Website Launch*, *Brand Identity Sprint*, *Monthly Maintenance Retainer*) or any saved custom Project Template so the project, tasks, and checklists spawn automatically upon signature.
+- **Open client portal on completion:** Enable **Open client portal on completion** so your client receives a direct portal button as soon as onboarding steps are ready.
+
+*(Ensure a saved client is selected on the estimate so basetime can spawn the project and provision the client's 90-day portal automatically.)*
+
+When your client opens `/d/[token]`, they walk through one continuous 4-step checklist:
+
+<Steps>
+
+1. **Review & Sign**
+
+   The client chooses any optional add-on services (up to 20), checks consent disclosures, verifies via the **6-digit email OTP code**, and signs—permanently locking the **SHA-256** agreement snapshot (and triggering dual countersignature if enabled).
+
+2. **Pay Deposit / Initial Invoice**
+
+   basetime issues the first scheduled invoice in the same transaction as signature. The client clicks **Pay** right inside the rail to pay via inline **Stripe Checkout** (or clicks your pasted **Open PayPal invoice** link). If an ACH/bank payment is still clearing, the step displays a settlement notice automatically.
+
+3. **Book Kickoff Call**
+
+   An embedded booking widget—pre-filled with the client's name, email, and phone number—displays open times checked live against your connected **Google Calendar** and **Microsoft Outlook** busy slots, **Personal Holidays**, workspace schedule, and **capacity guardrails** (`max_bookings_per_day` and `max_weekly_delivery_hours`). See [Calendar Sync & Booking Links](/work-schedule/calendar-sync-and-bookings/).
+
+4. **Enter Client Portal**
+
+   basetime spawns the project, tasks, and checklists from your selected Project Template and auto-provisions a passwordless **90-day Client Portal** (hosted on your **Custom Portal Domain**, such as `portal.yourcompany.com`, if configured). The client clicks **Enter client portal** to view shared tasks, requests, deliverables, and conversations immediately. See [90-Day Client Portals](/clients-crm/client-portals/) and [Custom Domains & Reply-by-Email](/clients-crm/custom-domains-and-reply-by-email/).
+
+</Steps>
+
+## Cross-Industry Onboarding Examples
+
+- **Accounting & Advisory Firm:** Send a formal annual tax & advisory MSA contract with reusable confidentiality and payment clauses requiring your managing partner's countersignature, or send a quarterly advisory estimate that collects the first retainer payment, books the financial review call, and launches a recurring-task portal.
+- **Home Remodel & Trade Services:** Send an itemized bathroom remodel estimate with optional fixture upgrade add-ons and a `30% / 40% / 30%` milestone schedule; once the homeowner signs, they pay the materials deposit online and book their pre-construction site walkthrough on the spot.
+- **Consulting & Coaching Engagement:** Pair a 90-day leadership engagement estimate with a discovery kickoff Booking Link and a milestone Project Template so every new client enters their private portal with pre-built intake tasks already waiting.

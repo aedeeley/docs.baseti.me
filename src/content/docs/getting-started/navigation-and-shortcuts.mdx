@@ -1,41 +1,55 @@
 ---
 title: Navigation & Shortcuts
-description: Navigate basetime faster with Cmd/Ctrl+K Quick Search, natural-language time logging, G navigation chords, Calendar hotkeys, and sidebar controls.
+description: Navigate basetime faster with the Cmd/Ctrl+K Command Palette, natural-language quick time logging, 9 configurable sidebar widgets, G navigation chords, Calendar hotkeys, and accessibility shortcuts.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
 basetime is built for fast keyboard navigation alongside clean visual controls on desktop and mobile.
 
-## Quick Search (`⌘K` / `Ctrl+K`)
+## Command Palette (`⌘K` / `Ctrl+K`)
 
-Press <kbd>⌘K</kbd> on macOS or <kbd>Ctrl</kbd>+<kbd>K</kbd> on Windows/Linux from anywhere in the workspace (or click **Search workspace** in the navigation rail) to open the Quick Search command bar:
+Press <kbd>⌘K</kbd> on macOS or <kbd>Ctrl</kbd>+<kbd>K</kbd> on Windows/Linux from anywhere in the workspace (or click **Search workspace** in the navigation rail) to open the Command Palette:
 
-- **Jump to any destination or record:** Search clients, projects, tasks, estimates, invoices, and workspace sections by name.
-- **Run workspace actions:** Start or stop your Focus timer, create a client/project/task/meeting, or jump into Settings.
-- **Log time with natural language:** Type quick time entries directly from the command bar without opening the Calendar page.
-- **Search Help & FAQ:** Query any of the built-in 15 help categories inline without losing your current screen.
+- **Search across workspace records:** Jump straight to **Clients**, **Projects**, **Tasks**, **Invoices** (including **Contracts**), **Estimates**, **Events**, **Navigate** destinations, and **Quick actions** (such as starting/stopping the timer, creating records, or opening Settings).
+- **Natural-language quick time logging:** Type a duration and work description directly into the Command Palette—such as `"1.5h Acme homepage"` or `"45m design"`—to get one-click **Quick log** (saving the duration immediately) and **Start timer** actions without switching pages.
+- **16-category Help & FAQ search:** Query the built-in **16-category Help & FAQ** inline without leaving your screen. When a query returns zero entity matches, the palette offers an **"Ask a question"** fallback to search or submit directly to Help & FAQ.
+- **Accessibility sub-mode:** Switch directly inside the palette to toggle accessibility settings, open the Landmarks & Headings Navigator, adjust contrast, enable the reading guide, or launch Read Aloud.
 
-Press <kbd>Esc</kbd> to close Quick Search, any open popover, or Settings dialogs.
+Press <kbd>Esc</kbd> to close the Command Palette, any open popover, or Settings dialogs.
 
 ## Navigation Chords & Global Shortcuts
 
-Outside text inputs, single-key shortcuts and two-key <kbd>G</kbd> chords move directly across basetime (press <kbd>?</kbd> anywhere to open the keyboard shortcut dialog):
+Outside text inputs, single-key shortcuts and two-key <kbd>G</kbd> chords (within a 1-second window) move directly across basetime (press <kbd>?</kbd> anywhere to open the keyboard shortcuts reference):
 
 | Shortcut | Action |
 | :--- | :--- |
-| <kbd>⌘K</kbd> / <kbd>Ctrl</kbd>+<kbd>K</kbd> | Open **Search & quick log** (`1.5h Acme homepage`) |
+| <kbd>⌘K</kbd> / <kbd>Ctrl</kbd>+<kbd>K</kbd> | Open **Command Palette** (`1.5h Acme homepage`, `45m design`, search & Help) |
 | <kbd>?</kbd> | Open Keyboard shortcuts reference |
-| <kbd>Shift</kbd>+<kbd>T</kbd> | Start / stop active timer |
-| <kbd>C</kbd> | Create a new task *(on Calendar, creates an event)* |
+| <kbd>Shift</kbd>+<kbd>T</kbd> | Start / stop active Focus timer |
+| <kbd>C</kbd> | Create a new task *(on Calendar, creates a new event)* |
+| <kbd>Esc</kbd> | Close overlays, menus, and dialogs |
 | <kbd>G</kbd> then <kbd>T</kbd> | Go to **Today** |
 | <kbd>G</kbd> then <kbd>C</kbd> | Go to **Calendar** |
 | <kbd>G</kbd> then <kbd>P</kbd> | Go to **Projects** |
 | <kbd>G</kbd> then <kbd>K</kbd> | Go to **Tasks** |
 | <kbd>G</kbd> then <kbd>M</kbd> | Go to **Clients** |
-| <kbd>G</kbd> then <kbd>B</kbd> or <kbd>I</kbd> | Go to **Billing** |
+| <kbd>G</kbd> then <kbd>B</kbd> or <kbd>I</kbd> | Go to **Billing / Invoices** |
 | <kbd>G</kbd> then <kbd>R</kbd> | Go to **Reports** |
-| <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> / <kbd>L</kbd> / <kbd>C</kbd> / <kbd>M</kbd> / <kbd>D</kbd> / <kbd>R</kbd> / <kbd>S</kbd> | Open Accessibility settings, Landmarks navigator, or toggle High Contrast, Reduced Motion, Dyslexia Font, Reading Guide, and Read Aloud |
+
+### Accessibility Shortcuts (`Alt+Shift+...`)
+
+Jump to accessibility tools from anywhere in the workspace:
+
+| Shortcut | Action |
+| :--- | :--- |
+| <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> | Open Accessibility settings |
+| <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> | Open Landmarks & Headings Navigator |
+| <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> | Toggle High Contrast |
+| <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> | Toggle Reduced Motion |
+| <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> | Toggle Dyslexia Font |
+| <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> | Toggle Reading Guide |
+| <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> | Toggle Read Aloud |
 
 ## Calendar Keyboard Shortcuts
 
@@ -45,33 +59,31 @@ While on **Calendar**, single keys control the schedule directly (while <kbd>Shi
 | :--- | :--- |
 | <kbd>T</kbd> | Jump to Today |
 | <kbd>D</kbd> | Switch to Day view |
-| <kbd>W</kbd> | Switch to 5-day / Week view |
+| <kbd>W</kbd> | Switch to Week view (1–7 Day) |
 | <kbd>M</kbd> | Switch to Month view |
 | <kbd>[</kbd> or <kbd>P</kbd> | Move to Previous period |
 | <kbd>]</kbd> or <kbd>N</kbd> | Move to Next period |
 | <kbd>C</kbd> | Create a new Event, Work block, or Time entry |
-| <kbd>⌘Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Undo the last calendar edit (move, resize, delete, or duplicate) |
-| <kbd>⌘⇧Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> | Redo the last undone calendar edit |
+| <kbd>⌘Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Undo the last calendar edit (50-step session Undo) |
+| <kbd>⇧⌘Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> | Redo the last undone calendar edit |
 | <kbd>?</kbd> | Open Calendar shortcut reference |
 
-## Collapsible Sidebar & Mobile Navigation
+## Collapsible Sidebar, 9 Configurable Widgets & Mobile Navigation
 
-basetime uses a clean, predictable left sidebar on desktop and a bottom navigation bar on mobile viewports:
+basetime uses a collapsible left sidebar on desktop and a bottom navigation bar on screens under `980px`:
 
-- **Collapse or expand the sidebar:** Click the chevron toggle in the top header of the left sidebar to shrink it to a compact icon rail with hover tooltips, or expand it again anytime.
-- **Utilities & Quick Create (`+`):** Search your workspace (<kbd>⌘K</kbd>) or click **`+`** to start/stop your timer or create a task, event, project, client, invoice, or estimate.
-- **Up next & Running timer:** When expanded, the sidebar shows your **Up next** upcoming calendar preview below the main sections, plus an active running timer pill (with a `4h+` indicator when overdue for a stop) above your bottom-left Account menu.
-- **Role-scoped visibility:** **Billing** (`Estimates`, `Invoices`, `Payments`) displays for users with billing access (`Manage invoices` on teams); **Team** expands into `Members`, `Timesheets`, and `Budgets` (when `View budgets` is enabled) once a multi-seat team is active.
-- **Mobile bottom bar:** On screens under 980px, navigation moves to a bottom bar (`Today`, `Calendar`, `Work`, `Billing`, `Team`, and `More`) with `Inbox`, `Search workspace`, `Settings`, `Help & FAQ`, and `Account` inside **More**, plus a mobile running-timer bar above it when active.
-
-## Replaying the Guided Interactive Tutorial
-
-If you skipped onboarding or want a refresher without touching real client records:
-
-1. Open your bottom-left user popup and select **Settings → Account**.
-2. Scroll to **Guided tour** and click **Restart or resume tutorial**.
-3. Explore **Today**, **Calendar**, **Work**, **Billing**, and **Reports** using isolated tutorial sample data.
-
-<Aside type="note">
-  While tutorial mode is active, production mutations such as real client communication, live portal links, and published report snapshots are blocked to keep real workspace data safe.
-</Aside>
+- **Collapse or expand the sidebar:** Click the chevron toggle in the sidebar header to shrink it to a compact icon rail with hover tooltips, or expand it anytime.
+- **Quick Create (`+`):** Click **`+`** to start or stop your timer or create a task, event, project, or client—plus an invoice, estimate, or contract when billing access is enabled.
+- **9 Configurable Sidebar Widgets (up to 3 pinned):** In the expanded sidebar, customize and pin up to **3 widgets** chosen from:
+  - `upcoming` (**Up next**, pinned by default) — Upcoming scheduled calendar blocks
+  - `clients` (**Clients**) — Quick access to recent or priority clients
+  - `billing` (**Billing**) — At-a-glance invoicing and balance snapshot
+  - `projects` (**Projects**) — Active client and internal projects
+  - `tasks` (**Tasks**) — Open tasks needing attention
+  - `timer` (**Timer**) — Quick timer control and today's progress
+  - `alerts` (**Alerts**) — Unread workspace notifications
+  - `week` (**Week**) — Weekly time snapshot
+  - `quick-actions` (**Quick actions**) — Shortcuts to frequent creation flows
+- **Running timer pill:** When a timer is active, a live running timer pill (including a `4h+` indicator when the 4-hour safeguard triggers) remains pinned above your bottom-left Account menu.
+- **Role-scoped visibility:** **Billing** (`Invoices`, `Estimates`, `Contracts`, `Expenses`, `Payments`) displays for users with `Manage invoices` permission; **Team** expands into `Members`, `Assignments`, `Timesheets`, `Budgets`, and `Settings & plan` once a multi-seat team is active.
+- **Mobile bottom bar (`<980px`):** Moves primary navigation to a bottom bar (`Today`, `Calendar`, `Work`, `Billing`/`Reports`, `Team`, and `More` for `Inbox`, `Search workspace`, `Settings`, `Help & FAQ`, and `Account`), paired with a floating `MobileRunningTimerBar` whenever a timer is running.

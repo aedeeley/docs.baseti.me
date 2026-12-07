@@ -1,0 +1,75 @@
+---
+title: Retainers, Scope-Drift & Offboarding
+description: Track monthly or quarterly retainer hour-banks with rollover, catch overruns early with Scope-Drift Radar and 1-click Change Orders, and wrap up client projects in four atomic steps.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import ScreenFrame from '../../../components/ScreenFrame.astro';
+
+Service engagements rarely stay static from kickoff to closeout. basetime gives client-based businesses built-in guardrails for recurring hour banks, forward-looking scope protection, and clean project handoffs.
+
+<ScreenFrame
+  src="/screens/project.webp"
+  alt="Project workspace showing hour budget progress bar, Client Billing Strip, deliverables, and tasks"
+  caption="Project workspace combining hour budgets, Scope-Drift Radar, Client Billing Strip, deliverables, and tasks."
+/>
+
+## Retainer Hour-Banks
+
+Configure a **Retainer period** directly on any client project (whether for an accounting firm's quarterly advisory retainer, an IT/MSP team's monthly support bank, or a design and marketing studio's monthly care plan):
+
+- **Billing period:** Choose **Monthly** or **Quarterly**, aligned cleanly to calendar month or quarter boundaries in your workspace timezone.
+- **Included hours:** Set **0.01–10,000** included hours per period.
+- **1-period rollover cap (`0–100%`):** Optionally carry unused hours from the immediately preceding period forward into the current period, capped at your chosen percentage of the base period allowance.
+- **Live burn & overage tracking:** basetime totals billable `Time` entries clipped to the current period window, shows remaining hours and rollover credits, highlights usage at **≥80%** internally in the project workspace (**≥85%** inside the [Client Portal](/clients-crm/client-portals/)), and surfaces a live **overage** readout once available hours are exceeded.
+
+<Aside type="note">
+  Retainer hour-banks and **Scope-Drift Radar** apply only to **Client Projects**. Internal projects (`slate`) stay non-billable and omit client billing, retainer, and deliverable panels.
+</Aside>
+
+## Scope-Drift Radar
+
+Waiting until a project hits 100% of recorded hours leaves no margin to act. **Scope-Drift Radar** looks ahead across everything already logged, booked on your calendar, and sitting in your task list:
+
+```text
+projectedTotalMinutes = trackedMinutes + scheduledFutureMinutes + unscheduledTaskMinutes
+```
+
+- **Zero double counting:** Future `Event` and `Work` blocks already linked to an open task are subtracted from that task's remaining estimate so the same work is never counted twice.
+- **Multi-signal evaluation:** Compares projected workload against your project hour budget, your signed root estimate plus accepted Change Orders, and your optional minimum target **Effective Hourly Rate (EHR)** (rate and margin figures are visible only to members with rate permissions).
+
+| Radar Status | Trigger Threshold | Recommended Action |
+| :--- | :--- | :--- |
+| **On track** | Projected hours `<85%` of budget and projected EHR meets target | Keep delivering normally |
+| **Approaching limit** | Projected hours at `85–99%` of budget | Review remaining task estimates or prepare a scope conversation |
+| **Scope drift detected** | Projected hours `≥100%` of budget **or** projected EHR drops below target EHR | Click **Draft Change Order** to formalize added scope before over-delivering |
+
+- **1-Click `Draft Change Order`:** Available directly from **Scope-Drift Radar** on the project page and inside **Today → Project health** whenever the project is linked to an accepted root estimate. Clicking **Draft Change Order** prefills the projected overage hours and applicable hourly rate into a linked Change Order (`parent_estimate_id`) ready for review and e-signature—see [Estimates & Verified E-Signatures](/billing-reports/estimates-and-esignatures/).
+
+## 4-Step Project Offboarding & Testimonials
+
+When client work finishes, open the project and click **Wrap Up Engagement** to execute all four closeout steps in one atomic transaction:
+
+<Steps>
+
+1. **Complete project & update portal `Next step`**
+
+   Marks the project `Complete` and updates the client-visible portal `Next step` label (defaulting to `Project complete — wrap-up sent`).
+
+2. **Release completion milestones & paid-in-full deliverables**
+
+   Releases invoices holding items marked **At project completion** and automatically unlocks payment-locked [Deliverables](/clients-crm/deliverables/) whose linked invoice is **paid in full**. Deliverables tied to unpaid invoices stay locked—and basetime displays each remaining unpaid balance clearly.
+
+3. **Send 2-question satisfaction & testimonial wrap-up request**
+
+   Creates a structured 2-question client request (**1–5 star rating** plus an open testimonial prompt) inside the Client Portal and emails the client contact if a valid email address is on file.
+
+4. **Schedule 90-day check-in & capture Client Testimonial Card**
+
+   Sets a **90-day** check-in, referral, or Phase 2 follow-up reminder on the client timeline. Once feedback arrives (or when entered manually), record and copy a formatted quote anytime from the **Client testimonial** card inside the [360° Client Hub](/clients-crm/client-hub-and-contacts/).
+
+</Steps>
+
+<Aside type="tip">
+  Need to re-run wrap-up after a client settles their final invoice? Clicking **Wrap Up Engagement** again is safe and idempotent—it updates only the steps you select, unlocking newly paid deliverables without duplicating past follow-ups.
+</Aside>

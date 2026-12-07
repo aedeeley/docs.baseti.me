@@ -1,15 +1,16 @@
 ---
 title: Today Command Center
-description: Organize your daily workflow with Today Command Center presets, customizable modules, Plan day and Wrap up briefings, daily goals, and scratchpad notes.
+description: Run your day from Today with Starter Graduation, 3 presets + Custom across 9 modules, the 4-KPI Pulse Strip, Focus Timer Bar with 4h safeguard, Scope-Drift Radar in Project health, Auto-Slot in Plan day, and Friday Client Pulse in Wrap up.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-**Today** is your daily command center—surfacing what needs your attention right now alongside your agenda, focus timer, cash flow, project health, tasks, and notes without switching tabs.
+**Today** (`/today`) is your daily command center across any client-based business—surfacing urgent receivables, client follow-ups, scheduled sessions, focus time, project scope health, tasks, and notes without switching tabs.
 
-## Presets: Command Center, Money & Pipeline, Focus Day
+## Starter Graduation & Presets (`Command Center`, `Money & Pipeline`, `Focus Day`, `Custom`)
 
-Open **Customize** at the top of Today to switch between three built-in hub presets—or build your own **Custom** arrangement by checking modules on or off:
+- **Starter Graduation:** Brand-new workspaces open Today in calm **`Focus Day`** until you add your **first client and complete your first time entry**. Once both are logged, Today offers a **1-click graduation switch to `Command Center`**.
+- **3 Presets + `Custom`:** Open **Customize** at the top of Today to switch between built-in presets or toggle and reorder modules into a **`Custom`** two-column layout anytime:
 
 | Preset | Purpose | Default Modules |
 | :--- | :--- | :--- |
@@ -17,33 +18,38 @@ Open **Customize** at the top of Today to switch between three built-in hub pres
 | **Money & Pipeline** | Revenue, invoices & follow-ups first | `Cash flow & billing`, `Needs attention`, `Project health`, `Clients & pipeline`, `Weekly pace` |
 | **Focus Day** | Calm execution view | `Today's agenda`, `My tasks`, `Scratchpad` |
 
-*(Brand-new workspaces start on **Focus Day** until you switch presets or customize modules.)*
+## 4-KPI Pulse Strip & Daily Focus Timer Bar
 
-## All 9 Today Modules
+- **4-KPI Pulse Strip:** Tracks **`Collected this month`** (with month-over-month % trend), **`Outstanding`** (with overdue alert), **`Ready to bill`**, and **`Last 7 days`** across the top of Today *(or non-billing time, task, and project metrics when billing access is disabled)*.
+- **Daily Focus Timer Bar:** Start or review live time right from Today:
+  - **Idle bar:** Enter a title, pick a client and task, toggle billable/non-billable, and see progress against your daily hours goal.
+  - **Active live bar & 4-hour safeguard:** Displays **`Edit`** and **`Stop`** while running. If a timer runs continuously for **4 hours or longer (`≥4h`)**, the **4-hour forgotten-timer safeguard** triggers a warning tone and `4h+` badge with three quick actions: **`Cap at 4h`**, **`Stop now`**, and **`Keep running`**.
 
-Use **Customize** to show or hide any of the 9 Today modules and move them up or down in order using the arrow controls:
+## All 9 Configurable Today Modules
 
-1. **Needs attention** — Unified triage queue for overdue invoices, unreplied client messages, follow-ups due/overdue, untouched new leads (`>48h`), and quiet sent estimates (`>7d`), with one-click `+3d` snooze and **Done** actions.
-2. **Today's agenda** — Your day's timeline, meetings, confirmed bookings, and mini calendar (switchable between `Agenda` and `Calendar` views).
-3. **Cash flow & billing** *(requires billing access)* — Revenue trend, open invoices, ready-to-bill clients, and estimates.
-4. **My tasks** — Quick-add, priority focus, and tasks waiting on clients (previewing 3, 5, or 10 items directly from the card).
-5. **Project health** — Active projects with hour budget bars, deadlines, and unbilled hours ready to invoice.
-6. **Clients & pipeline** — Open leads and recently active clients at a glance.
-7. **Weekly pace** — Seven-day billable vs. non-billable hours compared against your daily hours goal.
+Use **Customize** to show, hide, and reorder any of the 9 modules across two columns:
+
+1. **Needs attention** — Filterable priority triage queue (`All` / `Money` / `Clients` / `Work`) surfacing overdue invoices, signed/expiring/quiet estimates, completion holds ready for release, unreplied client inbox threads, due/overdue follow-ups (with `+3d` snooze and **`Done`**), untouched leads (`≥7d`), `≥85%` project budgets, pending timesheets, and overdue tasks.
+2. **Today's agenda** — Your day's timeline with a live **`Now`** marker, booking guest pills, 1-click timer start, **`Coming up`** preview, or an embedded Unified Calendar (`Agenda` / `Calendar` toggle).
+3. **Cash flow & billing** *(requires billing access)* — 6-month **`Cash flow`** chart, **`Ready to bill`** per-client 1-click invoicing, and **`Estimates`** breakdown.
+4. **My tasks** — Switch between **`Focus`**, **`Waiting`**, and **`All`**, add tasks inline, and preview `3`, `5`, or `10` items directly from the card.
+5. **Project health** — Ranked top 5 active client projects with hour budget bars, **Scope-Drift Radar** health badges (`Approaching limit` / `Scope drift detected`) with **1-click `Draft change order`**, unbilled/due badges, and inline timer play. See [Retainers, Scope-Drift & Offboarding](/work-schedule/retainers-scope-drift-and-offboarding/).
+6. **Clients & pipeline** — **`Pipeline`** leads and estimate totals alongside **`Active`** clients.
+7. **Weekly pace** — 7-day stacked billable vs. non-billable hours chart compared against your daily time goal.
 8. **Scratchpad** — Personal notes up to **10,000 characters** synced to your account across devices.
-9. **Team pulse** *(team workspaces)* — Pending Monday–Sunday timesheet approvals and unread team alerts.
+9. **Team pulse** *(team workspaces)* — Active teammates, pending Monday–Sunday timesheet approvals, and unread team alerts.
 
-## Morning `Plan day` & Evening `Wrap up`
+## Morning `Plan day` (`<15:00`) & Evening `Wrap up` (`≥15:00`) Rituals
 
-- **Live KPI Strip:** Tracks hours logged today, open/overdue tasks, active projects, and ready-to-bill revenue at the top of Today.
-- **`Plan day` & `Wrap up` briefings:** Click **Plan day** (before 2 PM in your profile timezone) or **Wrap up** (from 2 PM onward) in the Today header to review scheduled meetings, carry-over tasks, and unrecorded calendar blocks in one guided flow.
-- **Daily time goal & personal greeting:** Inside **Customize**, set your **Daily time goal** between **0.5 and 24 hours** (in half-hour increments) and toggle **Show personal greeting**.
+- **Daily capacity strip:** Compares planned scheduled blocks plus due task estimates (default `30m`) against your **`Daily time goal`** (`0.5–24h` in `0.5h` steps, default `6h`).
+- **Morning `Plan day` (`<15:00` in your profile timezone):** Reviews your top 5 priority open tasks with 1-click **`Start`** timer actions alongside an embedded **`Auto-Slot`** panel to preview and place auto-tracked focus blocks into open calendar gaps around live Google/Outlook busy slots, personal holidays, and workday hours.
+- **Evening `Wrap up` (`≥15:00` in your profile timezone):** Catches **unlogged past meetings today** and **completed tasks without logged hours** for 1-click retroactive time logging, and embeds the **Friday 1-Click Client Pulse** panel (highlighted on Fridays) so you can review and batch-send 7-day client updates (`Email + Portal` or `Portal only`). See [Client Pulse & Wait Clock](/clients-crm/client-pulse-and-wait-clock/).
 
 ## Customize Popover vs. Settings
 
-- **Customize:** Controls your Today preset, visible modules, module order, daily time goal, greeting visibility, and **Reset to Command Center**. Hiding a module never deletes any underlying clients, tasks, notes, or billing records—re-checking it restores your saved data intact.
+- **Customize:** Controls your Today preset, visible modules, module order across both columns, daily time goal (`0.5–24h`), **`Show personal greeting`** toggle, and **`Reset to Command Center`**. Hiding a module never deletes underlying clients, tasks, notes, or billing records—re-checking it restores your saved data intact.
 - **Settings:** Controls account preferences such as Color theme, Color mode, Layout & spacing, accessibility tools, timezone, currency, integrations, and billing.
 
 <Aside type="tip">
-  All Today preferences—including card order, daily goals, and your 10,000-character Scratchpad—sync securely to your account in PostgreSQL and update across open tabs via `BroadcastChannel`.
+  All Today preferences—including module layout, daily goals, and your 10,000-character Scratchpad—sync securely to your account in PostgreSQL and update across open tabs via `BroadcastChannel`.
 </Aside>

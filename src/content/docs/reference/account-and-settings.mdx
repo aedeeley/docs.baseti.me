@@ -1,44 +1,49 @@
 ---
 title: Account, Sign-In & Data Export
-description: Manage OAuth sign-in providers, email OTP codes, profile avatar, timezone, 165 default currencies, full JSON backups (including when lapsed), weekly digests, data retention, and account deletion.
+description: Configure Google One Tap, OAuth providers, email/password, and passwordless OTP sign-in, manage your avatar, IANA timezone, 165 currencies, internal cost rate, Weekly Monday Summary, 14-day self-serve refunds, and Schema v2 JSON backups.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Open your profile card in the bottom-left corner of the workspace anytime to access **Settings → Account** (including inline settings search to jump straight to any option).
+Open your profile card in the bottom-left corner of the workspace anytime to access **Settings → Account** (including inline settings search to jump directly to any preference).
 
 ## Sign-In Methods & Linked Providers
 
-Under **Settings → Account → Sign-in & security**, you can authenticate with—and link multiple providers to—the same workspace account:
+Under **Settings → Account → Sign-in & security**, you can authenticate with—and link multiple providers to—your basetime account:
 
-- **One-click OAuth:** **Google**, **Microsoft**, or **GitHub**
-- **Email & password:** Traditional credentials with **Change password** inside Settings or **Forgot password** (`/forgot-password`) when signed out
-- **Passwordless Link or code:** Request a one-time sign-in link and 6-digit email code from `/login` or `/signup`
+- **Google One Tap:** Supported directly from the `baseti.me` homepage for instant sign-in or signup.
+- **One-click OAuth:** Sign in with **Google**, **Microsoft**, or **GitHub** (remembered with a **`Last used`** badge in your browser).
+- **Email & password:** Minimum **8 characters**, with email verification via **`/verify-email`** (**60-second** resend cooldown).
+- **Passwordless Email Link or OTP code:** Request a magic sign-in link or **6–8 digit email OTP code** from `/login` or `/signup` (**60-second** resend cooldown).
+- **Password reset:** Recover access via **`/forgot-password`** → email recovery link → **`/reset-password`**, or change your password inline under **Settings → Account**.
+- **Link additional OAuth providers:** Connect Google, Microsoft, or GitHub to an existing account under **Settings → Account** so you can sign in with whichever provider you prefer.
 
 <Aside type="note">
-  Signing in with **Google Sign-in** only verifies your identity (name and email address)—it does **not** grant basetime access to your Google Calendar or Gmail. To sync external events, connect Google Calendar separately under **Settings → Integrations**.
+  Signing in with **Google** or **Microsoft OAuth** only verifies your identity (name and email address)—it does **not** grant basetime access to your external calendar or inbox. Connect Google Calendar or Microsoft Outlook separately under **Settings → Integrations**.
 </Aside>
 
-## Profile Avatar, Timezone & 165 Currencies
+## Profile Avatar, Timezone, 165 Currencies & Cost Rate
 
-- **Profile photo & display name:** Custom uploaded profile avatars are preserved across Google/OAuth sign-ins and are never overwritten.
-- **Timezone:** Setting your exact profile timezone is essential—Calendar day boundaries, **Reports** date presets, **Weekly Monday digests**, estimate signature due dates, and **Booking links** availability all calculate against it.
-- **Default currency:** Choose from **165 supported ISO currencies** (`USD`, `EUR`, `GBP`, `CAD`, `AUD`, and more) to pre-fill new clients and billing documents.
+- **Profile avatar & display name:** Upload, drag-and-drop, crop, or remove a custom avatar (never overwritten by OAuth logins) and set your display name.
+- **IANA timezone:** Setting your exact IANA timezone keeps Calendar day boundaries, **Reports** presets, **Weekly Monday Summaries**, estimate/contract signature due dates, and **Booking links** availability accurate.
+- **165 supported currencies:** Pick any of **165 ISO currencies** (`USD`, `EUR`, `GBP`, `CAD`, `AUD`, and more) as your default workspace currency for new clients, estimates, contracts, invoices, and expenses.
+- **Internal hourly cost rate:** Set your internal hourly cost rate (`internal_cost_rate_cents`) for accurate labor cost, **Gross Profit**, **Gross Margin %**, and **Effective Hourly Rate (EHR)** calculations in **Reports → Margin & Tax** (hidden from teammates without `view_rates`).
 
-## Weekly Monday Summary & Full JSON Export
+## Weekly Monday Summary, 14-Day Refund & Full JSON Export
 
-Under **Settings → Account → Privacy & data**:
+Under **Settings → Account**:
 
-- **Weekly Monday summary email:** Toggle a concise Monday morning digest summarizing open tasks, unbilled hours, and overdue invoices.
-- **Download JSON export:** Export a complete, portable JSON backup of your clients, projects, tasks, calendar entries, messages, and invoices anytime while active. If your 30-day free trial expires, your paid subscription is canceled or refunded, or a renewal payment fails, workspace owners and team leaders can also download a full JSON export directly from `/subscribe`. *(On team workspaces, workspace-wide JSON exports are restricted to the team leader.)*
+- **Weekly Monday summary email:** Toggle a concise Monday morning digest (`weekly_digest_enabled`) summarizing open tasks, unbilled hours, and overdue invoices.
+- **14-day self-serve refund:** Within **14 calendar days** of your initial paid subscription charge, eligible workspace owners/leaders can click **Issue instant refund** inside **Settings → Account**—automated immediately up to **`$500`** (initial checkouts over **`$500`** are refunded via support at **info@baseti.me**), one-time per account/workspace, canceling the subscription immediately.
+- **Full Workspace JSON Export (Schema v2):** Download a complete, portable **Schema v2 JSON** backup of your clients, projects, tasks, calendar entries, messages, expenses, and billing documents anytime while active under **Settings → Account → Privacy & data**. If your 30-day free trial expires, your paid subscription is canceled or refunded, or a renewal payment fails, solo owners and team leaders can also download the full JSON export directly from **`/subscribe`**. *(On team workspaces, full workspace JSON exports are **Leader-only**.)*
 
-## Data Retention & Account Deletion
+## Data Retention & Permanent Deletion
 
-basetime does **not** automatically delete inactive workspaces. Whether a 30-day free trial ends or a paid subscription is canceled or lapses, your workspace data stays safely stored until you return, download a JSON backup, or request permanent deletion.
+basetime **never automatically deletes inactive workspaces**. Whether a 30-day free trial ends or a paid subscription is canceled, refunded, or lapses, your workspace data stays safely stored until you return, download a Schema v2 JSON backup, or request permanent deletion.
 
-To request permanent deletion of your account or stored data:
+There is no self-serve account deletion button inside Settings—permanent deletion is handled manually to protect team governance and legal audit records:
 
-1. Download a backup via **Settings → Account → Privacy & data → Download JSON export** while active—or directly from `/subscribe` if your trial has ended, your plan is canceled/refunded, or a renewal payment has failed.
-2. If you lead a team workspace, transfer ownership first under **Team → Settings & plan** or **Settings → Team** (non-leaders must leave or be removed before deleting an identity).
-3. Cancel any active subscription under **Settings → Account → Manage billing**.
-4. Email **info@baseti.me** from your registered account email specifying what you would like permanently deleted. *(Certain billing, tax, signed-agreement audit, and statutory withdrawal records must be retained where legally required.)*
+1. Download a backup via **Settings → Account → Privacy & data → Download JSON export** while active—or directly from **`/subscribe`** if your trial has ended, your plan is canceled/refunded, or a renewal payment has failed.
+2. On a team workspace, **Leaders must transfer leadership first** under **Team → Settings & plan** (or **Settings → Team**). Note that upon acceptance, `owner_user_id` and the `Leader` role transfer to the new leader, while **`billing_payer_user_id` remains with the prior billing payer until their Stripe subscription ends**—the prior payer sees a **`Manage billing`** link on `/team-access` to manage or cancel their Stripe subscription. Non-leaders must leave or be removed before deleting an identity.
+3. Cancel any active subscription under **Settings → Account → Manage billing** (or `/team-access` if you are a prior billing payer).
+4. Email **info@baseti.me** from your registered account email specifying what you want permanently deleted. *(Certain billing, tax, signed-agreement audit, and statutory withdrawal records must be retained where legally required.)*

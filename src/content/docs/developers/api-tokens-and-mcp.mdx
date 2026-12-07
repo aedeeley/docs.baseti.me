@@ -1,24 +1,24 @@
 ---
 title: MCP OAuth 2.1 & API Tokens
-description: Connect Claude, ChatGPT, Claude Code, Cursor, VS Code, and scripts to https://app.baseti.me/api/mcp over Streamable HTTP JSON-RPC 2.0 using one-click OAuth 2.1 + DCR or scoped bt_* API tokens across 15 team-permissioned tools.
+description: Connect Claude, ChatGPT, Claude Code, Cursor, VS Code, Zapier, Make, n8n, and scripts to basetime MCP Server v1.2.0 (https://app.baseti.me/api/mcp) over Streamable HTTP JSON-RPC 2.0 using OAuth 2.1 + PKCE + DCR or scoped bt_* tokens across 25 safety-annotated tools and 4 prompt playbooks.
 ---
 
 import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
-basetime provides a native, stateless **Model Context Protocol (MCP)** endpoint over Streamable HTTP JSON-RPC 2.0 at `https://app.baseti.me/api/mcp` with two authentication methods:
+basetime provides **MCP Server v1.2.0**, a stateless **Model Context Protocol (MCP)** endpoint over Streamable HTTP JSON-RPC 2.0 at `https://app.baseti.me/api/mcp` with two authentication methods:
 
-- **One-click OAuth 2.1 + PKCE (`S256`) + Dynamic Client Registration (DCR)** — Connect **Claude** (Web & Desktop) and **ChatGPT** using a custom MCP connector URL with automatic discovery and interactive workspace consent.
-- **Scoped `bt_*` API tokens** — Authenticate **Claude Code**, **Cursor**, **VS Code**, **n8n/Make**, and custom automation scripts with explicit `read` and/or `write` bearer tokens.
+- **One-click OAuth 2.1 + PKCE (`S256`) + Dynamic Client Registration (DCR)** — Connect **Claude** (Web & Desktop) and **ChatGPT** using a custom MCP connector URL with automatic RFC 9728 discovery and interactive workspace consent.
+- **Scoped `bt_*` API tokens** — Authenticate **Claude Code**, **Cursor**, **VS Code**, **Zapier**, **Make**, **n8n**, and custom scripts with SHA-256 hashed `read` and/or `write` bearer tokens.
 
 ## Endpoint & Authentication
 
-- **Endpoint & Transport:** `https://app.baseti.me/api/mcp` over stateless Streamable HTTP JSON-RPC 2.0:
+- **Endpoint & Transport (`MCP Server v1.2.0`):** `https://app.baseti.me/api/mcp` over stateless Streamable HTTP JSON-RPC 2.0:
   - `POST` handles JSON-RPC requests (`Content-Type: application/json`; requests without `application/json` return `415`).
   - `GET` returns `401` when unauthenticated or `405` when authenticated (SSE streaming is not offered).
   - `DELETE` returns `405`.
   - `OPTIONS` returns `204` with MCP CORS headers.
 - **Supported MCP protocol versions:** `2025-06-18` (default), `2025-03-26`, and `2024-11-05` (negotiated via `initialize` and the `MCP-Protocol-Version` header).
-- **JSON-RPC methods:** `initialize`, `notifications/initialized` (and any `notifications/*`, returning HTTP `202` with an empty body), `ping`, `tools/list`, and `tools/call`.
+- **JSON-RPC methods:** `initialize`, `notifications/initialized` (and any `notifications/*`, returning HTTP `202` with an empty body), `ping`, `tools/list`, `tools/call`, **`prompts/list`**, and **`prompts/get`**.
 - **Authentication:** OAuth 2.1 Bearer access token (via PKCE `S256`, DCR, and consent at `https://app.baseti.me/oauth/consent`) **or** scoped `bt_*` API token (`Authorization: Bearer bt_<token>`).
 - **RFC 9728 Discovery & `401` Challenge:**
   - Unauthenticated `POST` or `GET` requests to `/api/mcp` return HTTP `401` with `WWW-Authenticate: Bearer resource_metadata="https://app.baseti.me/.well-known/oauth-protected-resource"` (exposed via `Access-Control-Expose-Headers`).
@@ -28,22 +28,22 @@ basetime provides a native, stateless **Model Context Protocol (MCP)** endpoint 
     - `scopes_supported`: `["openid", "email", "profile", "offline_access"]`
     - `bearer_methods_supported`: `["header"]`
     - `resource_documentation`: `"https://docs.baseti.me/developers/api-tokens-and-mcp/"`
-- **Plan requirement:** **Active paid subscription required** — workspaces on the cardless 30-day free trial or with lapsed/canceled plans receive HTTP `403` (JSON-RPC `-32003`) for both OAuth 2.1 connections and `bt_*` API tokens.
+- **Plan requirement:** **Active paid subscription required** — workspaces on the cardless 30-day free trial or with lapsed/canceled plans receive HTTP `403` (JSON-RPC `-32003`) for both OAuth 2.1 connections and `bt_*` API tokens (disconnecting OAuth apps and revoking tokens remains available anytime).
 - **Limits:** `65,536` bytes (`64 KB`) max request body (`413` if exceeded); **`60` calls per minute per bearer token** (`429` with `Retry-After: 60` when exceeded); up to **50 active `bt_*` API tokens** per workspace.
 
 ## Connecting with OAuth 2.1 (Claude & ChatGPT)
 
-basetime supports **one-click OAuth 2.1 custom MCP connector authentication** for **Claude** (Web & Desktop) and **ChatGPT**—you add `https://app.baseti.me/api/mcp` directly as a custom connector URL without manually creating client IDs, secrets, or `bt_*` tokens.
+basetime supports **one-click OAuth 2.1 custom MCP connector authentication** for **Claude** (Web & Desktop) and **ChatGPT**—add `https://app.baseti.me/api/mcp` directly as a custom connector URL without manually creating client IDs, secrets, or `bt_*` tokens.
 
 <Steps>
 
 1. **Add `https://app.baseti.me/api/mcp` as a custom MCP connector**
 
-   In **Claude** (Web or Desktop) or **ChatGPT**, add `https://app.baseti.me/api/mcp` as a custom MCP connector URL. The client automatically discovers basetime's authorization server via RFC 9728 (`/.well-known/oauth-protected-resource`) and registers itself via Dynamic Client Registration (DCR).
+   In **Claude** (Web or Desktop) or **ChatGPT**, add `https://app.baseti.me/api/mcp` as a custom MCP connector URL. Your client discovers basetime's authorization server automatically via RFC 9728 (`/.well-known/oauth-protected-resource`) and registers itself via Dynamic Client Registration (DCR).
 
 2. **Sign in and approve consent**
 
-   Sign in to your basetime workspace when prompted and review and approve the requested access on `https://app.baseti.me/oauth/consent` (requires an **active paid subscription**; unavailable during the cardless 30-day free trial).
+   Sign in to your basetime workspace when prompted and approve requested access on `https://app.baseti.me/oauth/consent` (requires an **active paid subscription**; unavailable during the cardless 30-day free trial).
 
 3. **Manage or revoke connected AI apps anytime**
 
@@ -51,12 +51,12 @@ basetime supports **one-click OAuth 2.1 custom MCP connector authentication** fo
 
 </Steps>
 
-- **OAuth 2.1 security & scope binding:** Connections enforce **PKCE (`S256`)**, Dynamic Client Registration, strict `client_id` and **RFC 8707 `resource`/`aud`** validation, and live session revocation checks on every request.
-- **OIDC scopes & workspace RBAC:** Standard OIDC scopes (`openid`, `email`, `profile`, `offline_access`) grant MCP read/write access bounded strictly by the authenticated user's live workspace role and granular Team RBAC permissions.
+- **OAuth 2.1 security & token binding:** Enforces **PKCE (`S256`)**, Dynamic Client Registration, strict `client_id` and **RFC 8707 `resource`/`aud`** validation, and live session revocation checks on every request.
+- **OIDC scopes & workspace RBAC:** Standard OIDC scopes (`openid`, `email`, `profile`, `offline_access`) grant MCP read/write access bounded strictly by the authenticated user's live workspace role and Team RBAC permissions.
 
 ## Creating & Revoking Scoped `bt_*` API Tokens
 
-Use scoped `bt_*` API tokens for **Claude Code**, **Cursor**, **VS Code**, **n8n/Make**, and custom automation scripts that expect a static bearer token.
+Use scoped `bt_*` API tokens for **Claude Code**, **Cursor**, **VS Code**, **Zapier**, **Make**, **n8n**, and custom automation scripts that expect a static bearer token.
 
 <Steps>
 
@@ -67,60 +67,93 @@ Use scoped `bt_*` API tokens for **Claude Code**, **Cursor**, **VS Code**, **n8n
 2. **Choose a descriptive name and scopes**
 
    Give the token a clear name (up to 80 characters in Settings; up to 120 characters via API) and pick its access scopes:
-   - `read` — Allows calling read-only tools (`list_clients`, `list_projects`, `list_tasks`, `budget_status`, `unbilled_summary`, `get_client`, `list_opportunities`, `list_follow_ups`).
-   - `write` — Required for mutating tools (`create_task`, `log_time`, `create_client`, `update_client`, `log_client_activity`, `create_opportunity`, `update_opportunity_stage`).
+   - `read` — Allows calling all **10 read-only tools** (`list_tasks`, `unbilled_summary`, `list_projects`, `budget_status`, `list_calendar_entries`, `list_clients`, `get_client`, `list_opportunities`, `list_follow_ups`, `list_invoices`).
+   - `write` — Required for all **15 write tools** (`create_task`, `update_task`, `complete_task`, `start_timer`, `stop_timer`, `log_time`, `create_project`, `create_calendar_block`, `create_client`, `update_client`, `log_client_activity`, `create_opportunity`, `update_opportunity_stage`, `create_draft_invoice`, `log_expense`).
 
 3. **Save the `bt_*` token immediately**
 
-   basetime stores only a SHA-256 hash of the token and a 12-character prefix (`token_prefix`), updating `last_used_at` at most once every 5 minutes. The full `bt_...` secret is displayed only once at creation. You can revoke any token anytime under **Settings → Integrations → Webhooks & API**—revocation remains available even if a subscription lapses.
+   basetime stores only a **SHA-256 hash** of the token and a 12-character prefix (`token_prefix`), updating `last_used_at` at most once every 5 minutes. The full `bt_...` secret is displayed only once at creation. Revoke any token anytime under **Settings → Integrations → Webhooks & API**—even if a subscription later lapses.
 
 </Steps>
 
-## Team Roles & Permission Enforcement
+## Team Roles, RBAC & Privacy Safeguards
 
-Permission rules apply identically to **both OAuth 2.1 connections and `bt_*` API tokens**. In team workspaces, non-leaders need the **Manage integrations** permission to connect OAuth 2.1 AI apps or create and use `bt_*` API tokens. Non-leaders can only view and revoke their **own** `bt_*` tokens and **Connected AI Apps (OAuth 2.1)**, while Team Leaders manage all workspace `bt_*` tokens (and workspace webhooks remain Leader-only). Removing a teammate or revoking **Manage integrations** immediately blocks their `/api/mcp` requests across both OAuth 2.1 sessions and `bt_*` tokens.
+Permission rules apply identically to **both OAuth 2.1 connections and `bt_*` API tokens**. In team workspaces, non-leaders need **`manage_integrations`** to connect OAuth 2.1 AI apps or create and use `bt_*` API tokens. Non-leaders can only view and revoke their **own** `bt_*` tokens and **Connected AI Apps (OAuth 2.1)**, while Team Leaders manage all workspace `bt_*` tokens (and workspace webhooks remain Leader-only). Removing a teammate or revoking `manage_integrations` immediately blocks their `/api/mcp` requests.
 
-Every `/api/mcp` request re-checks the authenticated user's active account status, team membership, role, assigned projects, and granular permissions—neither an OAuth 2.1 session nor a `bt_*` token ever grants access beyond what that teammate is authorized to read or modify:
+Every `/api/mcp` request re-checks live account status, team membership, role, assigned projects, and granular permissions—never exposing unauthorized workspace records:
 
-- **Team Leader only:** `create_client` and modifying `contactEmail` via `update_client`.
-- **`manage_projects`:** Required for `create_task` (scoped to assigned projects and clients).
+- **Team Leader only:** `create_client`, and modifying `contactEmail` inside `update_client`.
+- **`manage_projects`:** Required for `create_task`, `create_project`, and reassigning `projectId` / `clientId` via `update_task`; `complete_task` requires being assigned to the task/project or holding `manage_projects`.
 - **`view_budgets`:** Required for `budget_status`; without it, `list_projects` returns `budgetMinutes: null`.
-- **`view_rates`:** Without it, `hourlyRateCents` and `amountCents` fields are redacted to `null`.
-- **`client_communication`:** Required for `get_client`, `update_client`, `log_client_activity`, `list_opportunities`, `create_opportunity`, `update_opportunity_stage`, and `list_follow_ups` (scoped to assigned projects/clients; task-linked activities are scoped to assigned projects or assigned tasks).
+- **`view_rates`:** Without it, hourly rates and monetary totals (`hourlyRateCents`, `amountCents`) are redacted to `null` in `list_projects`, `list_clients`, and `unbilled_summary`.
 - **`view_team_time`:** Without it, non-leaders only see their own time entries in `budget_status` and `unbilled_summary`.
+- **Private calendar isolation:** `list_calendar_entries` **never exposes another teammate's private `meeting` or `event` rows**.
+- **`client_communication`:** Required for `get_client`, `update_client`, `log_client_activity`, `list_opportunities`, `create_opportunity`, `update_opportunity_stage`, and `list_follow_ups` (scoped to assigned projects/clients for non-leaders).
+- **`manage_invoices`:** Required for `list_invoices` (sanitized—never returns public tokens or signature hashes), `create_draft_invoice` (**always draft-only**—never issues or emails invoices), and `log_expense`.
 
-## All 15 MCP Tools
+## All 25 Safety-Annotated MCP Tools (10 Read, 15 Write)
 
-Every tool returned by `tools/list` publishes a human-readable `title` and MCP tool `annotations` (`readOnlyHint`, `destructiveHint: false`, `idempotentHint`, `openWorldHint: false`): **8 read tools** (`readOnlyHint: true`) and **7 non-destructive write tools** (`readOnlyHint: false`, `destructiveHint: false`). The **Scope** column indicates the required `bt_*` token scope (`read` or `write`); OAuth 2.1 sessions grant read/write access bounded by the user's live workspace role and Team RBAC permissions.
+Every tool returned by `tools/list` publishes a human-readable `title` and MCP tool `annotations` with **`destructiveHint: false`** and **`openWorldHint: false`** across **10 read tools** (`readOnlyHint: true`, `read` scope) and **15 non-destructive write tools** (`readOnlyHint: false`, `write` scope).
 
-### Workspace, Tasks, Time & Billing Tools (7 Tools)
+### Tasks & Time (8 Tools)
 
-| Tool Name | Scope | Required Parameters | Optional Parameters & Behavior |
-| :--- | :--- | :--- | :--- |
-| `list_clients` | `read` | — | `includeArchived` (boolean), `query` (string), `limit` (`1`–`100`) |
-| `list_projects` | `read` | — | `clientId`, `status` (`active` \| `paused` \| `complete`), `includeArchived`, `limit` (`1`–`100`) |
-| `list_tasks` | `read` | — | `projectId`, `clientId`, `status` (`ready` \| `in_progress` \| `waiting` \| `complete`), `limit` (`1`–`100`) |
-| `create_task` | `write` | `title` (1–240 chars) | `projectId`, `clientId`, `notes` (max 5000), `dueAt`, `estimateMinutes` (&ge;0), `status` |
-| `log_time` | `write` | `title` (1–240 chars) + `minutes` or `startAt` &amp; `endAt` | `minutes` (`1`–`1440`), `startAt`, `endAt`, `clientId`, `projectId`, `taskId`, `billable` (defaults to `true`), `notes` (max 5000) |
-| `budget_status` | `read` | — | `projectId` — summarizes project hour budgets against recorded time |
-| `unbilled_summary` | `read` | — | `clientId` — summarizes unbilled billable time grouped by client and currency |
+| Tool Name | Mode | Key Parameters & RBAC / Behavior |
+| :--- | :---: | :--- |
+| `list_tasks` | Read | `projectId?`, `clientId?`, `status?` (`ready` \| `in_progress` \| `waiting` \| `complete`), `limit?` (`1`–`100`). Scoped to assigned projects for non-leaders. |
+| `unbilled_summary` | Read | `clientId?`. Summarizes unbilled billable time by client and currency; rates redacted without `view_rates`; own entries only without `view_team_time`. |
+| `create_task` | Write | `title` *(req)*, `projectId?`, `clientId?`, `notes?`, `dueAt?`, `estimateMinutes?`, `status?`. Requires `manage_projects`. Emits `task.created`. |
+| `update_task` | Write | `taskId` *(req)*, `title?`, `status?`, `notes?`, `dueAt?`, `estimateMinutes?`, `priority?`, `position?`, `projectId?`, `clientId?`. Blocks internal/client mismatch; moving projects/clients requires `manage_projects`. Emits `task.completed` if moved to `complete`. |
+| `complete_task` | Write | `taskId` *(req)*. Marks a task `complete` when caller is an assignee or holds `manage_projects`. Emits `task.completed`. |
+| `start_timer` | Write | `title?`, `taskId?`, `projectId?`, `clientId?`, `billable?`, `notes?`. Enforces 1 active running timer per user. Emits `time_entry.created`. |
+| `stop_timer` | Write | `entryId?`. Stops your active running timer and returns logged duration. Emits `time_entry.stopped`. |
+| `log_time` | Write | `title` *(req)*, `minutes?` (`1`–`1440`) or `startAt` &amp; `endAt`, `clientId?`, `projectId?`, `taskId?`, `billable?`, `notes?`. Emits `time_entry.created`. |
 
-### CRM & Pipeline Tools (8 Tools)
+### Projects & Calendar (5 Tools)
 
-| Tool Name | Scope | Required Parameters | Optional Parameters & Behavior |
-| :--- | :--- | :--- | :--- |
-| `get_client` | `read` | `clientId` | Returns CRM details, contacts, open/recent opportunities, recent activity, and project count |
-| `create_client` | `write` | `name` (1–120 chars) | `contactName`, `contactEmail`, `contactPhone`, `website`, `relationshipStatus` (`lead` \| `active` \| `past`; defaults to `active`), `leadSource`, `tags` (max 20), `nextFollowUpOn` (`YYYY-MM-DD`), `nextFollowUpNote` |
-| `update_client` | `write` | `clientId` | Updates `relationshipStatus`, `nextFollowUpOn`, `nextFollowUpNote`, `leadSource`, `tags`, or primary contact fields (nullable fields supported) |
-| `log_client_activity` | `write` | `clientId`, `kind`, `body` | `kind`: `note` \| `call` \| `meeting` \| `email_log`; optional `projectId`, `subject`. Updates `last_activity_at` |
-| `list_opportunities` | `read` | — | `clientId`, `stage` (`inquiry` \| `discovery` \| `proposal` \| `won` \| `lost`), `limit` (`1`–`100`) |
-| `create_opportunity` | `write` | `clientId`, `title` | `stage` (`inquiry` \| `discovery` \| `proposal` \| `won` \| `lost`; defaults to `inquiry`), `valueCents`, `currency` (3-letter ISO), `expectedCloseOn`, `source`, `nextStepNote`. Enforces the **500-opportunity** workspace cap (`-32602` when full); creating directly in `won` promotes a `lead` client to `active` |
-| `update_opportunity_stage` | `write` | `opportunityId`, `stage` | `stage` (`inquiry` \| `discovery` \| `proposal` \| `won` \| `lost`), `lostReason`, `nextStepNote`. Moving a `lead` client's opportunity to `won` promotes the client to `active` |
-| `list_follow_ups` | `read` | — | `dueBefore` (`YYYY-MM-DD`), `includeFuture` — lists unarchived clients with follow-ups due on or before today by default (unless `dueBefore` or `includeFuture: true` is passed), sorted ascending |
+| Tool Name | Mode | Key Parameters & RBAC / Behavior |
+| :--- | :---: | :--- |
+| `list_projects` | Read | `clientId?`, `status?` (`active` \| `paused` \| `complete`), `includeArchived?`, `limit?` (`1`–`100`). Redacts `budgetMinutes` (`view_budgets`) and `hourlyRateCents` (`view_rates`). |
+| `budget_status` | Read | `projectId?`. Summarizes project hour budgets vs. recorded time. Requires `view_budgets`; own entries only without `view_team_time`. |
+| `list_calendar_entries` | Read | `startAt?`, `endAt?`, `kind?` (`meeting` \| `event` \| `time`), `clientId?`, `projectId?`, `limit?` (`1`–`100`). **Never exposes another member's private `meeting` or `event` rows.** |
+| `create_project` | Write | `name` *(req)*, `clientId?` (`null` = internal project), `status?`, `budgetMinutes?`, `dueDate?`, `hourlyRateCents?`, `sharedWithClient?`. Requires `manage_projects`. |
+| `create_calendar_block` | Write | `title` *(req)*, `startAt` *(req)*, `endAt` *(req)*, `kind?` (`event` \| `meeting`), `clientId?`, `projectId?`, `taskId?`, `location?`, `notes?`, `billable?`. Schedules a block for your own user. |
+
+### Clients & CRM (9 Tools)
+
+| Tool Name | Mode | Key Parameters & RBAC / Behavior |
+| :--- | :---: | :--- |
+| `list_clients` | Read | `includeArchived?`, `query?`, `limit?` (`1`–`100`). Redacts rates without `view_rates`; scoped to assigned projects for non-leaders. |
+| `get_client` | Read | `clientId` *(req)*. Returns CRM profile, contacts, recent opportunities, recent activity, and project count. Requires `client_communication`. |
+| `list_opportunities` | Read | `clientId?`, `stage?` (`inquiry` \| `discovery` \| `proposal` \| `won` \| `lost`), `limit?` (`1`–`100`). Requires `client_communication`. |
+| `list_follow_ups` | Read | `dueBefore?` (`YYYY-MM-DD`), `includeFuture?`. Lists unarchived clients sorted by `next_follow_up_on`. Requires `client_communication`. |
+| `create_client` | Write | `name` *(req)*, `contactName?`, `contactEmail?`, `contactPhone?`, `website?`, `relationshipStatus?` (`lead` \| `active` \| `past`), `leadSource?`, `tags?` (max 20), `nextFollowUpOn?`, `nextFollowUpNote?`. **Leader only.** Emits `client.created`. |
+| `update_client` | Write | `clientId` *(req)*, `relationshipStatus?`, `nextFollowUpOn?`, `nextFollowUpNote?`, `leadSource?`, `tags?`, `contactName?`, `contactEmail?`, `contactPhone?`, `website?`. Requires `client_communication` (**`contactEmail` is Leader only**). Emits `client.status_changed`. |
+| `log_client_activity` | Write | `clientId` *(req)*, `kind` *(req: `note` \| `call` \| `meeting` \| `email_log`)*, `body` *(req)*, `projectId?`, `subject?`. Updates `last_activity_at`. Requires `client_communication`. |
+| `create_opportunity` | Write | `clientId` *(req)*, `title` *(req)*, `stage?`, `valueCents?`, `currency?` (3-letter ISO), `expectedCloseOn?`, `source?`, `nextStepNote?`. Enforces 500-deal cap; requires `client_communication`. Emits `opportunity.created` (plus `opportunity.won` &amp; `client.status_changed` if `won`). |
+| `update_opportunity_stage` | Write | `opportunityId` *(req)*, `stage` *(req)*, `lostReason?`, `nextStepNote?`. Moving a `lead` client's deal to `won` promotes the client to `active`. Requires `client_communication`. Emits `opportunity.stage_changed`, `opportunity.won`, and `client.status_changed`. |
+
+### Invoices & Expenses (3 Tools)
+
+| Tool Name | Mode | Key Parameters & RBAC / Behavior |
+| :--- | :---: | :--- |
+| `list_invoices` | Read | `kind?` (`invoice` \| `estimate` \| `contract`), `status?`, `clientId?`, `limit?` (`1`–`100`). Sanitized output (no public tokens or signature hashes). Requires `manage_invoices`. |
+| `create_draft_invoice` | Write | `clientId` *(req)*, `items` *(req, 1–200)*, `projectId?`, `title?`, `currency?`, `issueDate?`, `dueDate?`, `taxInclusive?`, `notes?`, `terms?`. **Always draft-only** (never issues or emails clients). Requires `manage_invoices`. |
+| `log_expense` | Write | `description` *(req)*, `amountCents` *(req)*, `vendor?`, `taxCents?`, `currency?`, `category?`, `incurredOn?`, `clientId?` (`null` = non-billable overhead), `projectId?`, `billable?`, `markupPercent?` (`0`–`1000`), `notes?`. Requires `manage_invoices`. |
+
+## All 4 Built-In MCP Prompt Playbooks (`prompts/list`, `prompts/get`)
+
+MCP Server v1.2.0 exposes **4 built-in AI Prompt Playbooks** discoverable via `prompts/list` and rendered with validated optional arguments via `prompts/get`:
+
+| Prompt Name | Optional Arguments | Purpose & Workflow |
+| :--- | :--- | :--- |
+| `monday_cashflow_pipeline_briefing` | `week_start?` (`YYYY-MM-DD`) | Reviews overdue/issued invoices, unbilled billable hours by client, due CRM follow-ups, open deals, and upcoming calendar blocks for the week. |
+| `prep_next_client_call` | `client_name?`, `project_name?` | Compiles upcoming meeting context, client CRM profile &amp; recent touchpoints, active project tasks, budget burn, and unpaid/draft invoices before a call. |
+| `audit_scope_creep` | `project_name?`, `client_name?` | Compares recorded hours against project budgets to flag projects at **≥85%** or over budget, accumulating unbilled hours, and waiting tasks. |
+| `draft_weekly_client_updates` | `week_start?` (`YYYY-MM-DD`), `client_name?` | Summarizes completed tasks, logged hours, and upcoming milestones into calm client-ready update drafts for human review without auto-sending. |
 
 ## Outbound Webhooks from MCP Mutations
 
-Mutating MCP tools (`create_task`, `log_time`, `create_client`, `update_client`, `create_opportunity`, and `update_opportunity_stage`) emit corresponding workspace [outbound webhooks](/developers/webhooks/) on a best-effort basis with `"source": "mcp"` inside `data` whether called via OAuth 2.1 or `bt_*` API tokens.
+Mutating MCP tools (including `create_task`, `update_task` when completing a task, `complete_task`, `start_timer`, `stop_timer`, `log_time`, `create_client`, `update_client`, `create_opportunity`, and `update_opportunity_stage`) emit corresponding workspace [outbound webhooks](/developers/webhooks/) with `"source": "mcp"` inside `data` whether called via OAuth 2.1 or `bt_*` API tokens.
 
 <Aside type="tip">
   If an automation consumes basetime webhooks and also calls `/api/mcp`, inspect `data.source === "mcp"` in incoming payloads to avoid infinite feedback loops.
@@ -185,6 +218,20 @@ curl -sS https://app.baseti.me/api/mcp \
         "includeFuture": false
       }
     }
+  }'
+```
+  </TabItem>
+  <TabItem label="prompts/list">
+```bash
+curl -sS https://app.baseti.me/api/mcp \
+  -H "Authorization: Bearer $BASETIME_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -H "MCP-Protocol-Version: 2025-06-18" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 4,
+    "method": "prompts/list",
+    "params": {}
   }'
 ```
   </TabItem>

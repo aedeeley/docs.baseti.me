@@ -1,0 +1,87 @@
+---
+title: Client Pulse & Wait Clock
+description: Send 7-day client-safe weekly updates in one click from Friday's Wrap-up ritual, and surface pending client reviews internally and in portals with a neutral Wait Clock.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Consistent communication keeps engagements moving without manual status-report busywork. **Client Pulse** compiles a clean weekly update from work you have already shared, while **Wait Clock** makes pending client decisions visible—both internally for your team and gently inside the Client Portal when enabled.
+
+## Friday 1-Click Client Pulse
+
+Inside **Today → Wrap-up** (the evening daily ritual surfaced from **`15:00`** local time onward), **Friday Client Pulse** is highlighted as **`Friday client pulse — Suggested today`** every Friday and remains available whenever you open Wrap-up.
+
+### What Client Pulse Compiles
+
+For every active client (excluding `lead`, archived, and merged records), basetime compiles a **7-day rolling summary** (today plus the prior 6 days in your workspace timezone, up to **`2,000` characters**) strictly from portal-safe records:
+
+- **Completed shared tasks:** Tasks marked `shared_with_client` and completed within the 7-day window.
+- **Shared deliverables:** Deliverables on shared projects created, updated, or approved during the week, plus items awaiting sign-off.
+- **Project `Next step` updates:** Open shared projects' client-facing next step lines.
+- **Retainer hour-bank status:** Used vs. available hours (and remaining or overage balance) on shared retainer projects.
+
+*(Private projects, private tasks, internal notes, call/meeting logs, internal budgets, hourly rates, and raw time logs are **never** included.)*
+
+### Cross-Industry Pulse Examples
+
+- **Accounting & Advisory:** *"Completed: Reconcile March bank & credit card statements; Prepare Q1 sales tax summary. Next steps: Monthly Close Retainer — Review owner draw classification questions. Retainer balance: 9.5h of 12h used (2.5h remaining)."*
+- **Home & Trade Services:** *"Completed: Rough-in plumbing inspection passed; Cabinetry delivery verified. Deliverables shared or approved: Kitchen Fixture Schedule v2 (Awaiting review). Next steps: Main Bath Remodel — Confirm tile grout selection by Tuesday."*
+- **IT & Managed Services:** *"Completed: Migrate 14 workstations to MFA; Patch staging firewall. Retainer balance: Monthly Support Bank — 14h of 20h used (6h remaining)."*
+- **Consulting & Creative Studios:** *"Deliverables shared or approved: Brand Guidelines v2 (Approved); Launch Deck Walkthrough (Awaiting review). Next steps: Q3 GTM Rollout — Stakeholder sign-off on messaging pillars."*
+
+### Reviewing, Customizing & Batch Sending
+
+<Steps>
+
+1. **Edit copy inline if needed**
+
+   Each ready client card displays a pre-written plain-text draft (up to **2,000 characters**) with quick badges for completed tasks, deliverables, and items awaiting review. Adjust any wording directly inside the card before sending.
+
+2. **Choose `Email + Portal` or `Portal only` per client**
+
+   Toggle the delivery pill on each client card between **`Email + Portal`** (posts to the client's timeline and sends an email notification—requires an active portal link and contact email) and **`Portal only`** (posts to the Client Portal timeline without sending email).
+
+3. **Send individually or batch with `Send all ready`**
+
+   Click **`Send update`** on an individual client, or click **`Send all ready`** at the top of the panel to dispatch every unsent client update in sequence.
+
+</Steps>
+
+<Aside type="note" title="Week-key deduplication & idempotency">
+  Client Pulse tracks an ISO week key (`YYYY-Www`) in your workspace timezone so clients already updated this week display a **`Sent this week`** badge and are skipped by **`Send all ready`**. Deterministic request IDs prevent accidental duplicate posts from double-clicks, while **Send again** lets you intentionally send a revised follow-up.
+</Aside>
+
+---
+
+## Wait Clock (`Waiting on client`)
+
+When timelines slip because an approval, answer, or deposit is sitting in a client's inbox, **Wait Clock** surfaces exactly what is waiting and how long it has been pending.
+
+### What Wait Clock Detects Automatically
+
+Wait Clock scans active client records across three client-owned action types:
+
+| Item Type | Label in Strip | When Wait Clock Triggers |
+| :--- | :--- | :--- |
+| **Client Information Request** | `Request` | Open request (`status: open`) on an active shared project that is **overdue** (`due_on` passed) or open for **≥48 hours** |
+| **Pending Shared Deliverable** | `Deliverable` | Shared deliverable on an active shared project still **`pending`** client sign-off for **≥48 hours** |
+| **Unpaid Issued Invoice** | `Invoice` | Issued invoice with collectible balance due (excluding disputed, revoked, or refunded invoices) that is **overdue** or issued **≥48 hours** ago (labeled `Deposit on ...` when an initial deposit or before-start item is unpaid) |
+
+### Where Wait Clock Surfaces Internally
+
+- **360&deg; Client Hub:** Displays a compact expandable chip (`Waiting on client · Xd`) near the top of the hub listing each pending item's category, label, and day count. See [360° Client Hub & Contacts](/clients-crm/client-hub-and-contacts/).
+- **Project Workspace (`/projects/[projectId]`):** Surfaces the client's Wait Clock chip right alongside project health and budget tracking.
+- **Today Command Center (`/today`):** Pairs with the **Needs attention** module to highlight overdue invoices, estimates awaiting reply, unreplied Client Inbox threads, and due follow-ups.
+
+### Optional Client Portal Banner (Per-Project Toggle)
+
+By default, Wait Clock stays internal-only. To share a calm, transparent expectation directly with your client:
+
+1. Open any shared client project under **Projects**.
+2. Check **`Show wait clock in Client Portal`** (you can also set the workspace default for new projects in preferences).
+
+When enabled on at least one active shared project with pending items, the client's 90-day portal displays a neutral banner above Action Needed—for example:
+
+> *Awaiting your review on 2 items (up to 4 days) — delivery timelines adjust with review time.*
+
+Accompanied by clean item chips (for example, `Request · Brand questionnaire · 4d` and `Deliverable · Floor Plan v2 · 3d`), the portal Wait Clock strictly strips internal database IDs, exact timestamps, and invoice dollar amounts—keeping the tone constructive and privacy-safe. See [90-Day Client Portals & Requests](/clients-crm/client-portals/) and [Retainers, Scope-Drift & Offboarding](/work-schedule/retainers-scope-drift-and-offboarding/).

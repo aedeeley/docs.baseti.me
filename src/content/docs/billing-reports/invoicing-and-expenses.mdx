@@ -1,12 +1,12 @@
 ---
 title: Invoicing, Retainers & Expenses
-description: Create invoices across 165 ISO currencies, import unbilled hours and expenses in one click, automate recurring invoices and retainers, and export PDFs.
+description: Create invoices across 165 ISO currencies with a 500-item service catalog, Proof-of-Work cards, automated -3d/0d/+7d reminders, recurring schedules, and receipt-backed expense tracking.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 import ScreenFrame from '../../../components/ScreenFrame.astro';
 
-**Billing → Invoices** brings together manual and time-backed invoicing, billable expenses, retainers, recurring schedules, and **165 ISO currencies** in one workspace.
+**Billing → Invoices** brings together manual and time-backed invoicing, a reusable service catalog, Proof-of-Work summaries, automated payment reminders, recurring schedules, and receipt-backed expenses across **165 ISO currencies**—built for solo operators and growing teams across consulting, accounting, creative, engineering, and field-service businesses.
 
 <ScreenFrame
   src="/screens/billing.webp"
@@ -14,24 +14,54 @@ import ScreenFrame from '../../../components/ScreenFrame.astro';
   caption="Invoices dashboard summarizing Draft, Awaiting payment, and Paid balances without cross-currency conversion."
 />
 
-## Creating Invoices & 1-Click Time Import
+## Creating Invoices, Catalog Items & 1-Click Imports
 
-- **Draft autosaving:** Unissued invoice drafts autosave continuously so navigating away never loses work.
-- **Import unbilled time & expenses:** Click **Import unbilled time** inside any draft invoice to pull recorded billable `Time` entries and billable expenses for that client (or project) in one click—automatically marking imported time billed so hours are never double-billed.
-- **Team approval requirement:** When weekly team timesheet approvals are active, new invoice time allocations require every covered Monday–Sunday week to be approved first.
-- **Customer preview & PDFs:** Use **Recipient preview** to inspect the exact public payment page, copy the private customer link, resend invoice emails, or download built-in PDFs.
+- **Line items & draft autosave:** Add **1–200 line items** per invoice (and up to **220 installment splits** across estimate-driven payment schedules). Unissued drafts autosave continuously so navigating away never loses work.
+- **165 ISO currencies:** Pre-configure your **Default currency** under **Settings → Account**, assign per-client currencies in **Work → Clients**, or override currency on any estimate or invoice. Exact minor-unit rounding keeps zero-, two-, and three-decimal currencies consistent across browser views and PDFs without mixing totals across currencies.
+- **Taxes & discounts:** Apply per-line tax percentages, toggle **Prices include tax** for tax-inclusive pricing, and add a **percentage (%) or fixed-amount discount** per invoice.
+- **500-item Service Catalog:** Store up to **500 reusable services or products** (name, description, unit price, currency, tax rate, and payment timing) to insert standard packages in one click or save new line items straight back to your catalog.
+- **Import unbilled time & billable expenses:** Click **Import unbilled time** or **Import expenses** inside any draft invoice to pull recorded billable `Time` entries and unbilled billable expenses for that client or project—automatically linking them so hours and receipts are never double-billed. When weekly team timesheet approvals are active, importing team time requires every covered Monday–Sunday week to be approved first (see [Timesheets & Project Budgets](/teams-customization/timesheets-and-budgets/)).
+- **View tracking, cached PDFs & voiding:** Track when recipients view the public invoice link (`/d/[token]`), inspect layouts beforehand with **Recipient preview**, download cached branded PDFs, and **Void** uncollectible issued invoices while preserving audit trails and linked estimate schedule integrity.
 
-## 165 Currencies & Default Billing Settings
+## Proof-of-Work Summary Card
 
-- **165 ISO currencies:** Pre-configure your **Default currency** under **Settings → Account**, assign per-client currencies in **Work → Clients**, or override currency on any estimate or invoice. Zero-decimal, two-decimal, and three-decimal minor units render consistently across browser tables and PDFs.
-- **Business defaults:** Set default invoice numbering prefixes, tax rates, payment due days, and standard terms under **Settings → Business**.
-- **Voiding:** Issued invoices that should no longer be collected can be **Voided** while preserving audit trails (and keeping replacement invoice schedules linked when derived from a signed estimate).
+On any draft invoice, toggle **Attach Proof-of-Work Summary** (and click **Refresh from project** when linked to a client or project) to attach a calm, client-ready summary card directly on the public invoice page and PDF:
 
-## Expenses, Retainers & Recurring Invoices
+- Displays **hours worked**, **completed shared tasks**, **shared deliverables**, the **billing period**, and an optional summary note.
+- Keeps private internal task notes, cost rates, and raw time logs hidden while giving advisory, agency, IT, and field-service clients clear visibility into completed work before they pay.
 
-- **Expenses:** Log receipt-backed workspace expenses as **billable** (ready to pull onto client invoices) or **non-billable** (tracked for project margin reporting).
-- **Recurring Invoices & Retainers:** Schedule automated monthly/periodic invoices and track fixed client retainers cleanly without rebuilding identical drafts each billing cycle.
+## Automated Payment Reminders (`-3d`, `0d`, `+7d`)
+
+Under **Payment methods & reminders** on an invoice or recurring schedule, opt in to **Send automatic payment reminders**:
+
+- Sends clean reminder emails **3 days before** (`-3 days`), **on** (`0 days`), and **7 days after** (`+7 days`) the applicable due date.
+- Automatically suppresses reminders whenever an invoice is **paid in full**, **voided**, **disputed**, **refunded**, **revoked**, **email-suppressed**, or when your workspace subscription ends.
+
+## Recurring Invoice Schedules (`/invoices?view=recurring`)
+
+Open **Billing → Invoices → Recurring** to automate repeatable billing for ongoing clients—such as monthly bookkeeping retainers, quarterly IT support, or scheduled lawn and property maintenance:
+
+- Choose **Weekly**, **Monthly**, **Quarterly**, or **Annual** cadences, set the next run date and payment terms (`due days`), and include discounts, tax-inclusive settings, Stripe Checkout, and `-3 / 0 / +7` day reminders.
+- A background worker processes due schedules automatically:
+  - **Paid subscriptions:** Can **auto-issue and auto-email** each generated invoice directly to the client.
+  - **30-day free trial:** Generates **drafts only** so you can review and send within your trial send limit.
+
+## Global & Project Expenses (`/invoices/expenses`)
+
+Track every out-of-pocket cost in **Billing → Expenses** (or directly inside any client project):
+
+- **7 expense categories:** `general`, `software`, `travel`, `materials`, `subcontractor`, `equipment`, and `other`.
+- **Three expense scopes:**
+  - **Client billable:** Attach to a client/project with an optional **`0–1000%` markup** for 1-click import onto client invoices.
+  - **Client non-billable:** Attach to a client/project so it counts against project **Margin & tax** profitability without charging the client.
+  - **Business overhead:** Log non-client workspace expenses (software subscriptions, tools, office costs) with no client or project attached.
+- **Input tax/VAT & 25 MB R2 receipts:** Record included input tax/VAT for annual tax summaries, and either upload a receipt file up to **25 MB** directly to Cloudflare R2 (sharing your workspace quota of **250 MB on Trial / 10 GB on Paid plans**) or save an external receipt URL.
+- **Locking & CSV export:** Once a billable expense is linked to an invoice, its amount, client, and billable settings lock against accidental edits (and release automatically if removed from an unissued draft). Export filtered expense logs as **formula-safe CSV** anytime.
+
+## Retainer Hour-Banks & Scope Protection
+
+Pair recurring retainer invoices with **Retainer Hour-Banks** (`monthly` or `quarterly` contracted hours with optional `0–100%` 1-period unused rollover and `≥80%` internal / `≥85%` portal burn alerts) and **Scope-Drift Radar** to protect your effective hourly rate—see [Retainers, Scope-Drift & Offboarding](/work-schedule/retainers-scope-drift-and-offboarding/).
 
 <Aside type="tip">
-  During your 30-day free trial, you can send up to **2 live client documents** (estimates or invoices). Unlimited billing sends, customer links, and PDF downloads unlock as soon as you start a paid subscription.
+  During your 30-day free trial, you can send up to **2 live client documents** (estimates, contracts, or invoices), store up to **250 MB** of files and expense receipts (`25 MB` max receipt), and generate recurring invoices as drafts. Unlimited sends, **10 GB** storage, and recurring auto-issue/auto-email unlock as soon as you start a paid subscription.
 </Aside>

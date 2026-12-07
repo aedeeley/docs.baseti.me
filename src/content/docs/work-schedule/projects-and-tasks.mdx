@@ -1,11 +1,12 @@
 ---
 title: Projects, Tasks & Checklists
-description: Organize client delivery with List, Kanban Board, and Table task views, checklists, reusable project templates, hour budgets, retainers, and change orders.
+description: Organize client and internal projects across 23 mineral colors, List/Board/Table task views, checklists, recurring tasks, and 4 reusable template types.
 ---
 
+import { Aside } from '@astrojs/starlight/components';
 import ScreenFrame from '../../../components/ScreenFrame.astro';
 
-basetime connects **Clients → Projects → Tasks → Time Entries** so work stays linked from initial proposal to final invoice without manual cross-referencing.
+basetime connects **Clients → Projects → Tasks → Time Entries** so work stays linked from initial inquiry to final invoice—whether you run a solo practice or a growing service team across design, consulting, accounting, architecture, IT, coaching, or field services.
 
 <ScreenFrame
   src="/screens/tasks.webp"
@@ -13,29 +14,61 @@ basetime connects **Clients → Projects → Tasks → Time Entries** so work st
   caption="Tasks Kanban Board displaying Ready, In progress, Waiting, and Complete columns with checklist steps and inline timers."
 />
 
-## Views: List, Kanban Board, Table & Project Cards
+## Client Projects vs. Internal Projects
 
-Choose the layout that fits how you work across **Work → Clients**, **Work → Projects**, and **Work → Tasks**:
+Every project in **Work → Projects** is either a **Client Project** or an **Internal Project**:
 
-- **Clients & Projects (`List` or `Cards`):** Switch between clean row lists and card grids, and sort by `recent`, `name`, or `due date`.
+| Project Type | Color & Timer Default | Portal Visibility | Available Controls |
+| :--- | :--- | :--- | :--- |
+| **Client Project** | Inherits the assigned client's color; timer defaults to **Billable** | Can be selectively shared to the client's 90-day **Client Portal** with an optional **Wait Clock** toggle and `Next step` label | Hour budgets, project hourly rate overrides, retainer hour-banks, deliverables, billable expenses, **Scope-Drift Radar**, and 4-step offboarding |
+| **Internal Project** | Neutral `slate` color; timer defaults to **Non-billable** | Never shared to any Client Portal | Tasks, checklists, time estimates, non-billable time tracking, and internal business expenses (client billing, deliverables, and retainer panels stay hidden) |
+
+## 23 Mineral Work Colors
+
+basetime uses a curated palette of **23 light- and dark-adaptive mineral colors** across clients, projects, tasks, and calendar entries:
+
+`sky`, `mint`, `amber`, `lavender`, `coral`, `teal`, `rose`, `olive`, `cobalt`, `peach`, `plum`, `sage`, `crimson`, `aqua`, `indigo`, `gold`, `berry`, `pine`, `terracotta`, `periwinkle`, `orchid`, `sand`, and `slate`.
+
+- **Deterministic client assignment:** When you create a client, basetime hashes the client's name and steps away from colors already used by existing clients so accounts remain visually distinct.
+- **Dynamic inheritance:** The client owns its color. Changing a client's color automatically updates linked projects, tasks, and calendar blocks (including historical entries) without manual cleanup.
+
+## Views, Inline Creation & Task Features
+
+Choose the view that fits how you plan and deliver across **Work → Projects** and **Work → Tasks**:
+
+- **Projects (`List` or `Cards`):** Filter by status, overdue items, search query, or `Internal projects`, and sort by `recent`, `name`, or `due date`.
 - **Tasks (`List`, `Board`, `Table`):**
-  - **Kanban Board:** Drag and drop tasks across four standard workflow columns—`Ready`, `In progress`, `Waiting`, and `Complete`.
-  - **List:** Scan grouped tasks with client color indicators, due dates, note previews, and inline timers.
-  - **Table:** Sort and review dense task attributes, client/project links, estimated minutes, and status columns.
+  - **Board:** Drag and drop tasks across the four workflow statuses—`Ready`, `In progress`, `Waiting`, and `Complete`.
+  - **List:** Scan grouped tasks with client color indicators, due dates, note previews, recurrence badges, and inline timers.
+  - **Table:** Sort and inspect dense task attributes, client/project links, estimated minutes, and status columns.
+- **Checklists, Estimates, Notes & Backlinks:** Break tasks into checkable steps, add descriptions and notes, set minute estimates, start inline timers directly from any row or card, and follow originating backlinks when a task was created via 1-click **Response-to-Task** from a client request.
+- **Inline creation everywhere:** Every client, project, and task selector lets you create a missing client, project, or task directly inside the picker—preserving your active form draft and inheriting the active client/project context.
 
-Your view layouts, sorting defaults (`recent`, `name`, `due date`), completed-task visibility, and task note previews are saved in-place to your account.
+## Recurring Tasks (`weekly`, `biweekly`, `monthly`, `quarterly`)
 
-## Inline Creation
+Set a **Recurrence** rule inside any task editor—great for monthly bookkeeping closes, quarterly tax reviews, routine IT patching, or recurring property maintenance visits:
 
-Every client, project, and task picker across basetime lets you create a new client, project, or task inline—even inside an empty or filtered search dropdown—immediately selecting the new record, preserving your current form draft, and inheriting the active client/project context.
+- **Supported intervals:** `Weekly`, `Every 2 weeks` (`biweekly`), `Monthly`, and `Quarterly`.
+- **DST and month-end clamping:** Next due dates advance safely without skipping months—for example, a monthly task due on `Jan 31` clamps cleanly to `Feb 28`/`Feb 29` or `Apr 30` instead of overflowing into the next month.
+- **Automatic next occurrence:** Completing a recurring task idempotently spawns the next `Ready` task with the updated due date while cloning its checklist items and assignees.
 
-## Checklists, Time Estimates & Project Templates
+## Reusable Templates (4 Kinds)
 
-- **Task Checklists & Estimates:** Break tasks into checkable steps, add descriptions/notes, set estimated durations, and attach inline timers directly to individual tasks or projects.
-- **Project Templates:** Save repeatable project milestone and task checklists to spin up new client engagements in seconds.
+Open **New from template** on **Work → Projects** (or open **Templates** from project/document/message pickers) to manage up to **100 custom workspace templates** alongside **8 built-in starter templates** across four kinds:
 
-## Hour Budgets, Retainers & Change Orders
+| Template Kind | Built-In Starters | What It Stores & Applies |
+| :--- | :--- | :--- |
+| **`project`** | *Marketing Website Launch*, *Brand Identity Sprint*, *Monthly Maintenance Retainer* | **1–50 tasks** (up to **30 checklist items** per task), optional hour budget, relative project & task due-day offsets, task recurrence rules, portal sharing flag, and `client_next_step`. Click **Save as template** in the `...` menu of any existing client project to turn it into a reusable blueprint. |
+| **`estimate`** | Custom workspace templates | **1–100 line items** (including per-item `Before work starts` or `At project completion` payment timing), estimate notes, and terms. |
+| **`clause`** | *Standard Payment & Revision Clauses* | Reusable static agreement language (up to 8,000 characters per clause) ready to insert into Estimates and standalone Contracts. |
+| **`message`** | *Discovery call follow-up*, *Proposal check-in*, *Project kickoff welcome*, *Quarterly client check-in* | Reusable CRM snippets supporting the 5 merge tokens (`{{contact_first_name}}`, `{{client_name}}`, `{{business_name}}`, `{{portal_link}}`, `{{booking_link}}`) with automatic cleanup of empty link sentences. |
 
-- **Project Hour Budgets:** Set a target hour budget on any project to display a live progress bar against team-recorded time (excluding unrecorded planned schedule blocks). Team workspaces automatically trigger one alert at **80%** and **100%** for each budget revision without blocking active timers.
-- **Retainers & Change Orders:** Track recurring monthly client retainers alongside formal scope additions via **Change Orders** linked directly to projects and billing.
-- **Client Next Step:** Set an explicit next milestone label for shared portal visibility, or let basetime derive status automatically from active project work.
+<Aside type="note">
+  Merge tokens apply only to **`message`** CRM snippets. **`clause`** templates insert clean static text into Contracts and Estimates so you can review exact wording before sending.
+</Aside>
+
+## Hour Budgets, Retainers & Scope Protection
+
+Every client project tracks recorded team `Time` against its optional target hour budget—automatically sending authorized Leaders and Managers one non-blocking alert at **80%** and **100%** of budget without ever stopping active timers.
+
+For monthly or quarterly hour-banks with rollover, forward-looking **Scope-Drift Radar**, 1-click Change Order drafting, and 4-step engagement wrap-up, see [Retainers, Scope-Drift & Offboarding](/work-schedule/retainers-scope-drift-and-offboarding/).

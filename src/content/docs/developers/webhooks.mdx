@@ -1,19 +1,19 @@
 ---
 title: Outbound Webhooks & HMAC
-description: Subscribe to 15 workspace and CRM events over SSRF-safe HTTPS on paid plans, handle async retries, verify X-Basetime-Signature HMAC-SHA256 payloads, and inspect redacted delivery logs.
+description: Subscribe to 15 workspace and CRM events over SSRF-safe HTTPS on paid plans, rotate secrets by replacing webhooks, handle 5 async retries, verify X-Basetime-Signature HMAC-SHA256 payloads, and inspect the 50-item delivery log.
 ---
 
 import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
-Subscribe to real-time **HMAC-SHA256 signed webhooks** under **Settings → Integrations → Webhooks & API** to connect basetime events to Zapier, Make, Cloudflare Workers, or your own backend.
+Subscribe to real-time **HMAC-SHA256 signed webhooks** under **Settings → Integrations → Webhooks & API** to connect basetime events to Zapier, Make, n8n, Cloudflare Workers, or your own backend across consulting, accounting, studio, or field-service workflows.
 
 ## Access, Roles & Limits
 
 - **Active paid subscription required:** Outbound webhooks require an active paid subscription and are not available during the cardless 30-day free trial. If a subscription lapses, pending deliveries stop cleanly instead of retrying, while leaders can still delete existing webhooks.
-- **Team Leader only:** In team workspaces, only the **Team Leader** can view, create, toggle, test, or delete workspace webhooks and inspect **Recent deliveries**.
+- **Team Leader only:** In team workspaces, only the **Team Leader** can view, create, toggle, test, retry, or delete workspace webhooks and inspect **Recent deliveries**.
 - **Workspace limit:** Up to **20 webhooks** per workspace.
 
-## Endpoint Requirements (SSRF-Safe HTTPS)
+## Endpoint Requirements (SSRF-Safe HTTPS) & Secrets
 
 To keep webhook delivery safe and reliable, every destination URL is validated before saving and again before dispatch:
 
@@ -23,22 +23,26 @@ To keep webhook delivery safe and reliable, every destination URL is validated b
 
 Each webhook receives a dedicated signing secret prefixed with `whsec_`, shown **only once** at creation and encrypted at rest using **AES-256-GCM** on basetime servers.
 
-## All 15 Subscribable Event Types (Plus Test Event)
+<Aside type="note">
+  **Rotating a webhook secret:** basetime does not expose an in-place secret rotation endpoint. To rotate a `whsec_...` signing secret without downtime, **create a new webhook** (which issues a fresh `whsec_...` secret), update your receiver to accept it, and **delete the old webhook**.
+</Aside>
 
-### Workspace, Time, Tasks, Billing & Bookings (8 Events)
+## All 15 Subscribable Event Types (Plus `webhook.test`)
+
+### Workspace & Billing (8 Events)
 
 | Event Type | Trigger |
 | :--- | :--- |
-| `time_entry.created` | Manual `time` entry created (`app`), Focus timer started when no timer is running (`app`), or MCP `log_time` (`mcp`) |
-| `time_entry.stopped` | Running Focus timer stops and records duration (idempotent, `app`) |
+| `time_entry.created` | Manual `time` entry created (`app`), Focus timer started (`app` or MCP `start_timer`), or MCP `log_time` (`mcp`) |
+| `time_entry.stopped` | Running Focus timer stops and records duration (`app` or MCP `stop_timer`; idempotent) |
 | `task.created` | Task created in-app (`app`), generated from a client form response (`app`), or created via MCP `create_task` (`mcp`) |
-| `task.completed` | Incomplete task transitions to `complete` via toggle or edit (idempotent, `app`) |
+| `task.completed` | Incomplete task transitions to `complete` via toggle/edit (`app`) or MCP `update_task` / `complete_task` (`mcp`; idempotent) |
 | `invoice.sent` | Invoice issued in-app (`app`) or auto-issued by a recurring invoice schedule (`worker`, includes `schedule_id`) |
-| `invoice.paid` | Issued invoice becomes paid in full with no disputes or refunds, via manual payment (`app`, includes `payment_method`) or online Stripe/PayPal reconciliation (`public`, includes `provider`); fires once (idempotent) |
+| `invoice.paid` | Issued invoice becomes paid in full with no disputes or refunds, via manual/PayPal-link recording (`app`, includes `payment_method`) or online Stripe Checkout reconciliation (`public`, includes `provider`); fires once (idempotent) |
 | `booking.confirmed` | Guest confirms a booking via `/book/<id>` (`public`). Also emits `client.created` (`lead_source: "booking"`) if automatic lead creation creates a new lead |
 | `booking.cancelled` | Confirmed booking is cancelled by the host in-app (`app`, `cancelled_by: "host"`) or by the guest via their manage link (`public`, `cancelled_by: "guest"`); fires once (idempotent) |
 
-### CRM, Intake, Pipeline & Estimates (7 Events)
+### CRM & Pipeline (7 Events)
 
 | Event Type | Trigger |
 | :--- | :--- |
@@ -87,16 +91,17 @@ Payload JSON structure (for example, `invoice.paid`):
 }
 ```
 
-- **`source` attribution:** Every event's `data` object includes `"source"` (`app`, `mcp`, `public`, or `worker`), making it easy to distinguish in-app actions, MCP API calls, public portal/form activity, and scheduled background jobs.
+- **`data.source` attribution & loop protection:** Every event's `data` object includes `"source"` (`app`, `mcp`, `public`, or `worker`), making it easy to distinguish in-app actions, [MCP Server v1.2.0](/developers/api-tokens-and-mcp/) calls, public portal/form activity, and scheduled background jobs—and ignore `"source": "mcp"` events if your receiver also writes back via `/api/mcp`.
 - **Minor currency units:** Monetary amounts such as `total`, `paid_amount`, and `value_cents` are integers in minor currency units (for example, `15000` equals `$150.00` USD).
 - **Allowlisted payloads:** Outbound webhook payloads only include allowlisted fields—omitting private notes, guest phone numbers, booking manage tokens, and internal opportunity lost reasons or next-step notes.
 
-## Async Delivery, Retries & Queue Fairness
+## Async Delivery, Retries & 50-Item Delivery Log
 
 - **Best-effort async outbox:** Live workspace and public events enqueue asynchronously (`pending`) without blocking or failing the underlying action, and are drained every minute by the background delivery worker (`webhook.test` dispatches synchronously).
 - **Retries with exponential backoff:** Failed deliveries retry up to **5 total attempts** with backoff delays of **1 min**, **2 min**, **4 min**, and **8 min**. After the 5th attempt fails, the delivery is marked permanently `failed`.
 - **Queue cap & multi-tenant fairness:** Each workspace is capped at **250 pending deliveries** (additional events are skipped until pending items drain). Each worker cycle claims up to **5 deliveries per workspace** (**25 total per cycle**, processed with concurrency 5) so high-volume workspaces cannot starve others.
 - **Disabled or unentitled webhooks:** Pending deliveries for disabled webhooks or workspaces without an active paid subscription are marked permanently `failed` instead of retrying.
+- **50-item delivery log & manual retry:** Team leaders can inspect up to the **50 most recent deliveries** in **Settings → Integrations → Webhooks & API → Recent deliveries** (event type, `pending` / `delivered` / `failed` status, HTTP response code, attempt count, and sanitized error summary) and trigger a **manual retry** on failed deliveries.
 
 ## Verifying `X-Basetime-Signature`
 
@@ -182,5 +187,5 @@ def verify_basetime_webhook(
 </Tabs>
 
 <Aside type="tip">
-  Team leaders can inspect **Recent deliveries** (up to the 5 most recent workspace deliveries in the UI) under **Settings → Integrations → Webhooks & API** to check event type, status (`pending`, `delivered`, `failed`), and HTTP status codes. Payload bodies are omitted from API delivery-log responses for privacy.
+  Delivery-log API responses omit payload bodies for privacy while preserving event names, timestamps, HTTP codes, and attempt metadata so leaders can debug endpoints and trigger manual retries safely.
 </Aside>

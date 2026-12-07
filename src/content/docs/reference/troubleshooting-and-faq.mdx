@@ -1,95 +1,142 @@
 ---
 title: Troubleshooting & FAQ
-description: Quick answers for missing navigation tabs, scheduled blocks not appearing in Reports, locked timesheets or signed estimates, missing currency values, expired 90-day portals, failed renewals and lapsed exports, team seat billing, MCP OAuth 2.1 / API errors, and mobile usage.
+description: Quick answers for missing tabs, $0 reports, R2 storage quotas, Custom Portal Domains DNS/SSL, Ownership Transfer & /team-access, 14-day self-serve refunds, MCP Server v1.2.0, Guided Support Tickets, and offline PWA timer support.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Quick solutions to the most common workspace questions.
+Quick solutions to the most common workspace, billing, team, and integration questions.
 
 ### Why don't I see Billing, Budgets, or Team sub-links in my navigation?
 
 Navigation visibility reflects your active workspace state and role permissions:
-1. **Billing (`Estimates`, `Invoices`, `Payments`):** On a team workspace, **Billing** only appears if your role includes the **Manage invoices** permission. Ask your Team Leader under **Team → Members**.
-2. **Team sub-links (`Members`, `Timesheets`, `Budgets`):** Team navigation expands automatically once a multi-seat team is active, and **Budgets** only displays for members with the **View budgets** permission.
-3. **Quick Search (<kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd>):** Press <kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd> anytime to jump directly to any permitted workspace page, client, project, or task.
+
+1. **Billing (`Estimates`, `Contracts`, `Invoices`, `Expenses`, `Payments`):** On a team workspace, **Billing** only appears if your role includes **`manage_invoices`**. Ask your Team Leader under **Team → Members**.
+2. **Team sub-links (`Members`, `Assignments`, `Timesheets`, `Budgets`):** Team navigation expands once a multi-seat team is active, **Weekly Capacity Strip** on **Assignments** requires `Leader`, `Manager`, or `view_team_reports | view_budgets | manage_assignments`, and **Budgets** requires **`view_budgets`**.
+3. **Quick Search (<kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd>):** Press <kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd> anytime to jump straight to any permitted page, client, project, task, or Help Center article.
 
 ---
 
 ### Why isn't a scheduled meeting or work block showing up in Reports or Invoice time import?
 
-basetime separates **planned schedule items** (`Event` and `Work`) from **worked time** (**Time**) so future meetings or canceled blocks never inflate client bills.
+basetime separates **planned schedule items** (`Event` and `Work`) from **worked time** (**`Time`**) so future meetings or canceled blocks never inflate client bills:
 
-- Open the block on **Calendar**: either switch its type to **Time** to log actual hours, or keep it as an **Event**/**Work** block and enable **Auto track** so elapsed hours record automatically.
-- Adding **Auto track** to a block that is already in the past? Confirm the prompt in the editor to record those past elapsed hours.
-- Confirm your workspace has an **active 30-day free trial or paid subscription**—background automatic calendar recording pauses whenever a trial or paid plan is no longer active.
+- Open the block on **Calendar**: either switch its type to **Time** to log actual hours, or enable **Auto track** on an **Event**/**Work** block so elapsed hours record automatically.
+- Adding **Auto track** to a block already in the past? Confirm the prompt in the editor to record past elapsed hours.
+- Confirm your workspace has an **active 30-day free trial or paid subscription**—background automatic calendar recording pauses whenever a trial or paid plan is inactive.
 
 ---
 
-### Why is a time entry, estimate, or invoice locked from editing?
+### Why is a time entry, contract, estimate, or invoice locked from editing?
 
-basetime locks records intentionally in two scenarios to protect payroll and contract integrity:
+basetime locks records intentionally to protect payroll and agreement integrity:
 
-- **Submitted or approved team timesheet:** Time entries inside a submitted or approved Monday–Sunday week lock in the database. Ask an authorized approver in **Team → Timesheets** to click **Return** or **Reopen** (with a reason) for that specific week.
-- **Signed estimates & linked invoices:** Once a client signs an estimate via 6-digit email OTP, line items, optional add-ons, and child schedule amounts lock under the **SHA-256 scope fingerprint**. Create a new **Estimate** or **Change Order** for additional scope rather than editing the signed contract.
+- **Submitted or approved team timesheet:** Time entries inside a submitted or approved Monday–Sunday week lock in PostgreSQL. Approvers can return unapproved submissions; **only the Team Leader** can reopen an already-approved week under **Team → Timesheets** (with a required reason note).
+- **Signed contracts, estimates & linked invoices:** Once a client signs via 6-digit email OTP, scope, terms, optional add-ons, and child schedules lock under the **SHA-256 document fingerprint**. Create a new **Estimate** or **Change Order** (1-click from **Scope-Drift Radar**) rather than editing signed documents.
 
 ---
 
 ### Why does my Report show accurate hours, but `$0` or blank dollar values?
 
-In **Reports**, billable monetary totals are calculated from each **Client's current hourly rate and currency** (not historical invoice overrides):
+In **Reports**, billable monetary totals follow three specific rules:
 
-1. Check that the recorded time entries are linked to the right **Client**.
-2. Open that client in **Work → Clients** and confirm a positive **Hourly rate** and **Currency** are saved.
-3. Open **Filters** inside **Reports** and verify billable value display isn't toggled off, then click **Generate report** to refresh. *(Multi-currency clients always display separate totals per currency without silent conversion.)*
+1. **Project hourly rate overrides client hourly rate:** Check the **Project** settings first—if a project has an explicit hourly rate override, it overrides the Client's default hourly rate. Otherwise, open the **Client** in **Work → Clients** and confirm a positive **Hourly rate** and **Currency** are saved.
+2. **Billable toggle:** Confirm the time entries themselves are marked **Billable** and that **Reports → Filters** is not filtering out billable amounts.
+3. **Internal Projects are non-billable:** Entries logged under an **Internal Project** (`client_id` empty) default to non-billable and never compute client billable revenue. *(Multi-currency clients always display separate totals per currency without silent conversion.)*
+
+---
+
+### What are the file upload limits and R2 storage quotas?
+
+File storage in Cloudflare R2 is shared across deliverable versions and expense receipts:
+
+- **30-day free trial:** **`250 MB`** total workspace R2 storage quota and **`50 MB`** max deliverable file size.
+- **Paid workspace:** **`10 GB`** total workspace R2 storage quota and **`250 MB`** max deliverable file size.
+- **Receipts & portal attachments:** **`25 MB`** max per expense receipt or portal message attachment (up to 5 attachments per portal message). **28 executable extensions** are blocked for safety. See [Deliverables & Approvals](/clients-crm/deliverables/).
+
+---
+
+### How do Custom Portal Domains (DNS and SSL) work?
+
+On **paid plans** (unavailable on the cardless 30-day free trial), Leaders can connect **1 custom subdomain** (such as `portal.yourcompany.com`) via **Cloudflare for SaaS**:
+
+1. Point a `CNAME` DNS record at `portal.baseti.me` and complete the TXT domain validation record shown in Settings.
+2. Watch provisioning progress through `pending_dns` → `pending_ssl` → `active`.
+3. Once active, client portal (`/client-portal/[token]`), document (`/d/[token]`), and shared report (`/reports/shared/[token]`) links automatically use your custom domain with strict edge isolation (**`404`** on all non-portal/internal routes, zero auth cookies read). See [Custom Domains & Reply-by-Email](/clients-crm/custom-domains-and-reply-by-email/).
 
 ---
 
 ### What happens if a Client Portal link expires after 90 days?
 
-Portal links remain active for **90 days**. When a link expires:
+Portal links remain active for **90 days**. When a link expires (or is within 24 hours of expiring):
 
-- **Self-service client renewal:** If the client opens an expired link and has an email address on file, the expired page offers a **Request fresh link** button that emails a new 90-day portal URL directly to them.
-- **Leader renewal or rotation:** Inside **Client Hub → Client access**, the workspace leader can click **Renew**, **Replace link** (which immediately revokes older URLs), or **Send portal invite** anytime.
+- **Self-service client renewal:** If the client opens the portal link and has an email address on file, they can click **Send me a fresh link** (60-second IP cooldown) to receive a fresh 90-day URL via email.
+- **Workspace renewal or rotation:** Inside **Client Hub → Client access**, click **Renew**, **Replace link** (which revokes older URLs immediately), or **Send portal invite** anytime.
 
 ---
 
 ### What happens if my trial ends, my plan cancels, or a renewal payment fails?
 
-- **No automatic deletion of inactive workspaces:** basetime does **not** automatically delete inactive workspaces. Whether a 30-day free trial ends or a paid subscription is canceled or lapses, your workspace data stays safely stored until you return, download a JSON backup, or email **info@baseti.me** from your account email to request permanent deletion *(subject to legal-retention requirements for billing, tax, signed-agreement audit, and withdrawal records)*.
-- **Failed renewal recovery:** When a renewal payment fails, workspace access and background automatic calendar recording pause until the payment is settled. Signing in routes the workspace leader directly to `/subscribe`, where clicking **Update payment method** opens the Stripe billing portal *(while active, **Settings → Account → Manage billing** is also available)*.
-- **Downloading a JSON backup when lapsed:** Workspace owners and team leaders with an expired trial, canceled/refunded plan, or failed payment can download a full **JSON export** directly from `/subscribe` (in addition to **Settings → Account → Privacy & data** while active).
+- **No automatic deletion:** basetime **never automatically deletes inactive workspaces**. Whether a trial ends or a paid subscription is canceled, refunded, or lapses, your data stays safely stored until you return, download a backup, or email **info@baseti.me** from your registered email to request permanent deletion.
+- **Failed renewal recovery:** When a base renewal fails, workspace access and background automatic calendar recording pause until settled. Leaders land directly on **`/subscribe`** with **Update payment method** (Stripe Billing Portal) and **Download JSON export**.
+- **Downloading a JSON backup when lapsed:** Solo owners and team leaders can download a full **Schema v2 JSON export** directly from `/subscribe` anytime after a trial ends, a plan cancels/refunds, or a renewal fails.
+
+---
+
+### How do 14-day self-serve refunds work?
+
+- **Initial paid subscription (within 14 calendar days):** Eligible workspace owners/leaders can click **Issue instant refund** inside **Settings → Account** for a full refund—**automated immediately up to `$500`**, or handled manually via **info@baseti.me** for initial checkouts **over `$500`**. Limited to **one self-serve refund per account/workspace**; issuing it cancels the subscription immediately.
+- **Annual renewals:** Eligible for a full refund within **7 calendar days** of the renewal charge date by emailing **info@baseti.me**.
+- **EU / EEA withdrawal right:** Statutory 14-day withdrawal right applies via [baseti.me/withdrawal](https://baseti.me/withdrawal) or **info@baseti.me**. See [Pricing, Trial & Refunds](/reference/pricing-plans-and-refunds/).
+
+---
+
+### How do Ownership Transfer (`billing_payer_user_id`) and `/team-access` recovery work?
+
+- **Single active workspace per user:** Each basetime account belongs to **one active workspace at a time**.
+- **Ownership transfer keeps existing Stripe billing intact:** When a teammate accepts leadership transfer, **`owner_user_id` and the `Leader` role update immediately** to the new leader, while **`billing_payer_user_id` remains with the prior billing payer until their existing Stripe subscription ends**. The prior billing payer gets a **`Manage billing`** link on **`/team-access`** to manage or cancel that Stripe subscription cleanly.
+- **Recovering after removal or lapsed team access:** Removed or unseated teammates land on **`/team-access`**, where they can **accept another team invite**, **leave the team**, or **start their own solo workspace**. See [Teams, Roles & Permissions](/teams-customization/teams-and-permissions/).
 
 ---
 
 ### Does removing a teammate lower my team seat bill automatically?
 
-No. Removing a teammate under **Team → Members** revokes their access immediately and preserves their historical work **without changing your purchased seat capacity**—freeing the seat for a replacement. To lower your next renewal bill, reduce seats in **Team → Settings & plan**, which schedules the reduction for your next billing cycle with no prorated refund.
+No. Removing a teammate under **Team → Members** revokes their access and MCP/API tokens immediately and preserves historical attribution **without changing your purchased seat capacity**—freeing the seat for a replacement. To lower your next renewal bill, reduce seats separately in **Team → Settings & plan**, which schedules the reduction for the next billing cycle with no prorated refund.
 
 ---
 
 ### What happens when I disconnect Google or Outlook Calendar?
 
-Disconnecting under **Settings → Integrations** immediately revokes and deletes stored OAuth refresh tokens on basetime servers without deleting your basetime projects or time history. Any imported Google events that you edited in basetime retain a durable local copy.
+Disconnecting under **Settings → Integrations** immediately revokes and deletes stored OAuth refresh tokens on basetime servers without deleting your basetime projects or time history.
 
 ---
 
-### How do I connect or revoke Claude or ChatGPT with MCP OAuth 2.1?
+### How do I connect or revoke Claude or ChatGPT with MCP Server v1.2.0?
 
-On any active paid plan, add `https://app.baseti.me/api/mcp` as a custom MCP connector URL in **Claude** (Web or Desktop) or **ChatGPT**, then sign in to basetime and approve access at `https://app.baseti.me/oauth/consent`—RFC 9728 discovery, PKCE (`S256`), and Dynamic Client Registration (DCR) run automatically without creating a `bt_*` token. To disconnect an app, open **Settings → Integrations → Webhooks & API → Connected AI Apps (OAuth 2.1)** and revoke it to terminate active sessions immediately (available even if a subscription lapses). See [MCP OAuth 2.1 & API Tokens](/developers/api-tokens-and-mcp/) for details.
+On any active paid plan, add `https://app.baseti.me/api/mcp` as a custom MCP connector URL in **Claude** (Web or Desktop) or **ChatGPT**, sign in, and approve access at `https://app.baseti.me/oauth/consent`—exposing **25 safety-annotated tools** and **4 built-in AI Prompt Playbooks** over RFC 9728 discovery, PKCE (`S256`), and DCR without creating a `bt_*` token. Disconnect anytime under **Settings → Integrations → Webhooks & API → Connected AI Apps (OAuth 2.1)** (available even if a subscription lapses). See [MCP OAuth 2.1 & API Tokens](/developers/api-tokens-and-mcp/).
 
 ---
 
 ### Why am I getting `401` or `403` errors from `/api/mcp`?
 
-- **`401 Unauthorized`:** Expected for unauthenticated RFC 9728 discovery probes (`WWW-Authenticate: Bearer resource_metadata="https://app.baseti.me/.well-known/oauth-protected-resource"`), or when your OAuth 2.1 session or `bt_*` API token has expired or been revoked. Reconnect the custom connector in your AI client or generate a new `bt_*` token.
-- **`403 Forbidden` (JSON-RPC `-32003`):** MCP access requires an **active paid subscription** (cardless 30-day free trials and lapsed/canceled plans are blocked) and valid Team RBAC permissions—non-leaders need **Manage integrations** to call `/api/mcp`, plus tool-specific permissions such as `manage_projects`, `view_budgets`, `client_communication`, or Team Leader status for `create_client` and `contactEmail` updates.
+- **`401 Unauthorized`:** Expected for unauthenticated RFC 9728 discovery probes (`WWW-Authenticate: Bearer resource_metadata="https://app.baseti.me/.well-known/oauth-protected-resource"`), or when an OAuth 2.1 session or `bt_*` token has been revoked or expired.
+- **`403 Forbidden` (JSON-RPC `-32003`):** **MCP Server v1.2.0** requires an **active paid subscription** (cardless 30-day free trials and lapsed plans are blocked) and valid Team RBAC permissions—non-leaders need **`manage_integrations`** plus tool-specific permissions (such as `manage_projects`, `view_budgets`, `client_communication`, `manage_invoices`, or Team Leader status for `create_client` and `contactEmail` updates).
 
 ---
 
 ### Why does Interactive Demo say changes are read-only?
 
-The public Interactive Demo ([baseti.me/demo](https://baseti.me/demo)) mounts an isolated, read-only sample workspace populated with fictional *Juniper Studio* / *Cedar & Finch Architecture* data so anyone can explore every view without signing up. To save your own clients, schedules, and invoices, start a free 30-day trial at [app.baseti.me](https://app.baseti.me/signup).
+The public Interactive Demo ([baseti.me/demo](https://baseti.me/demo)) mounts an isolated, read-only sample workspace populated with fictional *Juniper Studio* / *Cedar & Finch Architecture* data so anyone can explore every screen without signing up. Start a free 30-day cardless trial at [app.baseti.me](https://app.baseti.me/signup) to save your own work.
+
+---
+
+### How do I submit a support ticket in-app?
+
+Open **Help & FAQ** (`/help?view=support`, or `/support`) inside the workspace to use **Guided Support Tickets**:
+
+- Choose from **7 guided categories** (`Bug or issue`, `Billing & subscription`, `Account & access`, `Workflow & how-to`, `Integrations & API`, `Feature request`, `Security, privacy & legal`).
+- Review the **3-step live Helpbase deflection** suggestions as you type.
+- Submit to receive a sequential **`SUP-1001+`** ticket ID and continue the conversation via threaded email replies.
 
 ---
 
@@ -97,10 +144,10 @@ The public Interactive Demo ([baseti.me/demo](https://baseti.me/demo)) mounts an
 
 basetime supports modern desktop and mobile browsers (Chrome, Safari, Firefox, Edge). On narrow mobile screens:
 
-- The left sidebar automatically shifts to a **bottom navigation bar** (`Today`, `Calendar`, `Work`, `Billing`, `Team`, and `More`).
+- The left sidebar shifts to a **bottom navigation bar** (`Today`, `Calendar`, `Work`, `Billing`, `Team`, and `More`).
 - Tap **More** at the bottom-right to reach **Inbox**, **Search workspace**, **Settings**, **Help & FAQ**, and your **Account menu**.
-- Install basetime as a Progressive Web App (PWA) for an app-like mobile window with cached static assets and optional Web Push reminders.
+- Install basetime as a **Progressive Web App (PWA)** for an app-like mobile window with cached static assets and an **offline local timer queue** that saves timer start, stop, create, and update actions offline and auto-flushes with your original timestamps once reconnected.
 
 <Aside type="tip">
-  Still stuck? Reach out via [baseti.me/contact](https://baseti.me/contact) or email **info@baseti.me** for account, billing, refund, and privacy requests.
+  Still need help? Open a Guided Support Ticket at `/help?view=support` inside the app, reach out via [baseti.me/contact](https://baseti.me/contact), or email **info@baseti.me** for account, billing, refund, and privacy requests.
 </Aside>

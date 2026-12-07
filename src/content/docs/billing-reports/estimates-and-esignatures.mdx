@@ -1,12 +1,12 @@
 ---
 title: Estimates & Verified E-Signatures
-description: Create interactive estimates with optional client-toggleable services, custom deposit/installment schedules, 6-digit email OTP verification, SHA-256 scope locking, and automatic initial invoicing.
+description: Create interactive estimates with up to 20 client-toggleable add-ons, 4 payment schedule modes including 2–10 custom milestones, dual countersignatures, 6-digit email OTP verification, Change Orders, and post-signature onboarding.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 import ScreenFrame from '../../../components/ScreenFrame.astro';
 
-Turn proposals into signed agreements and scheduled invoices without third-party e-signature subscriptions.
+Turn proposals into legally signed agreements, scheduled invoices, and active client engagements without third-party e-signature tools—whether you run an architecture practice, consulting firm, trade business, accounting practice, or creative studio.
 
 <ScreenFrame
   src="/screens/estimates.webp"
@@ -14,26 +14,35 @@ Turn proposals into signed agreements and scheduled invoices without third-party
   caption="Estimates workspace tracking Draft, Sent and open, and Accepted agreement totals across status filters."
 />
 
-## Interactive Optional Services & Payment Schedules
+## Interactive Optional Services & 4 Payment Schedule Modes
 
 When building an estimate under **Billing → Estimates**:
 
-- **Optional client-toggleable services:** Mark specific line items as optional add-ons. When your client opens the link, they can check or uncheck optional services and see the total and payment schedule recalculate live before signing.
-- **Payment schedules:** Choose **full payment on signature**, a **percentage or fixed deposit + balance**, or **2–5 equal installments** with configurable days between payments (starting from the signature date in your workspace timezone).
-- **Item-level payment timing:** Configure each item to **Follow payment schedule**, **Before project starts** (allocated to the first payment), or **At project completion** (held as **Awaiting completion** until you click **Release completion payment** on the invoice).
-- **Recipient preview:** Inspect the exact customer signing page (including unsaved draft changes) before issuing a live link or email.
+- **Up to 20 client-toggleable add-ons:** Add up to **20 optional services** with their own pricing and tax rates. When your client opens their link, they can choose **Include** or **Decline** on any optional service and watch totals, taxes, and every scheduled payment recalculate live before signing.
+- **Four payment schedule modes:** Choose the billing structure that matches how your business delivers work:
+  - **Full (`100% upfront` / `Single invoice`):** Collects 100% of the estimate total upon signature.
+  - **Deposit + Balance:** Collects a percentage or fixed upfront deposit on signature, with the remaining balance due a configured number of days (`1–365`) after signature.
+  - **Installments:** Splits the total into **2–5 equal payments** spaced a configured number of days (`1–365`) apart, starting from the signature date in your workspace timezone.
+  - **Milestones:** Define **2–10 custom-labeled milestones** using **% Percent** or fixed currency amounts, with per-milestone due rules:
+    - **On signature** (`on_signature`)
+    - **Days after signature** (`days_after_signature`, `0–730` days)
+    - **Specific date** (`date`)
+    - **Project trigger** (`on_trigger`, e.g., *Permits approved*, *Phase 1 sign-off*, or *Final inspection*)
+- **Item-level payment timing:** Configure individual line items to **Follow payment schedule**, bill **Before project starts** (allocated to the initial upfront invoice before work begins), or hold **At project completion** (held as **Awaiting completion** on the final invoice until you click **Release completion payment** or run project offboarding).
+- **Expiration dates & client decline:** Set a **Valid until** date so unaccepted proposals expire cleanly. Clients can also click **Decline** directly on the public link (with an optional reason) so your pipeline stays accurate without back-and-forth emails.
+- **Recipient preview:** Click **Recipient preview** to test the live client signing experience—including unsaved draft changes and optional add-on toggles—before sending.
 
-## Verified E-Signature & Automatic Invoicing Flow
+## Verified E-Signature, Countersignatures & Automatic Invoicing
 
 <Steps>
 
 1. **Issue and send the estimate**
 
-   Issuing creates a private bearer signing link and optionally emails the client. If the client has an open `Inquiry` or `Discovery` opportunity in the CRM pipeline, sending the estimate advances it to `Proposal`.
+   Issuing creates a private bearer signing link (`/d/[token]`) and optionally emails the client. If the client has an open `Inquiry` or `Discovery` opportunity in the CRM pipeline, sending the estimate advances it to `Proposal`.
 
 2. **Client reviews & requests a 6-digit email OTP**
 
-   The client reviews scope, optional add-ons, payment schedule, and agreement terms directly in their browser (no PDF reader or account required), types their full legal name, and confirms electronic consent, authority, and intent to be bound.
+   The client reviews scope, optional add-ons, payment schedule, and agreement terms directly in their browser (no PDF reader or account required), enters their full legal name, and confirms electronic consent, authority, and intent to be bound.
 
    Clicking to verify sends a **6-digit verification code** strictly to the recipient email stored on the issued agreement (the email address cannot be substituted in the form):
    - Codes expire after **10 minutes**
@@ -41,23 +50,38 @@ When building an estimate under **Billing → Estimates**:
    - **60-second** resend cooldown, up to **5 codes per agreement per hour**
    - Stored hashed and consumed once upon signing
 
-3. **SHA-256 snapshot locking**
+3. **SHA-256 snapshot locking & optional dual countersignature**
 
    Entering the code and clicking **Verify and sign** freezes the agreement permanently and records:
    - Server signature timestamp
    - Verified recipient email and verification timestamp
    - Exact consent text and version
-   - Canonical **SHA-256 document fingerprint** of the accepted scope and add-ons
+   - Canonical **SHA-256 document fingerprint** of the accepted scope, optional add-ons, terms, and payment schedule
 
-4. **Automatic initial invoice & signed PDF archive**
+   Both Estimates and standalone Contracts also support optional **Dual Provider Countersignature**—sign before issuing or click **Countersign now** after the client signs to produce a dual-signature SHA-256 PDF audit certificate and final `"Signed & approved"` (or `"Executed"` on contracts) status. See [Contracts & Onboarding Rail](/billing-reports/contracts-and-onboarding-rail/).
+
+4. **Automatic initial invoice, signed PDF archive & CRM conversion**
 
    In the same transaction as acceptance, basetime:
-   - Archives a separate signed PDF containing the signature record and agreed schedule, and queues a signed-copy email to the client.
-   - Creates the scheduled child invoices and **automatically issues the first invoice** (with PDF email queued; later installment invoices stay as drafts for your review).
+   - Archives a signed PDF containing the signature audit record and agreed schedule, and queues a signed-copy email to the client.
+   - Creates the scheduled child invoices with locked scope, amounts, terms, and due dates, and **automatically issues the first invoice** (with PDF email queued; later installment and milestone invoices stay as drafts for your review).
    - Promotes a `lead` client to `active` (emitting `client.status_changed`), marks linked pipeline opportunities `Won` (emitting `opportunity.won`), and emits the `estimate.accepted` webhook.
 
 </Steps>
 
+## Linked Change Orders & Scope-Drift Prefill
+
+Once an estimate is signed and locked, new or expanded work never overwrites the original agreement. Instead, create a linked **Change Order** directly from the accepted estimate:
+
+- Click **Create change order** on an accepted estimate (or click **Draft change order** straight from a project's **Scope-Drift Radar** to prefill overage hours and rate automatically).
+- Each Change Order references its original estimate (`parent_estimate_id`), displays a running summary of **Original estimate**, **Accepted change orders**, **Pending / Draft**, and **Revised contract total**, and goes through the same 6-digit email OTP signature and invoicing flow.
+
+See [Retainers, Scope-Drift & Offboarding](/work-schedule/retainers-scope-drift-and-offboarding/) for how Scope-Drift Radar detects budget and Effective Hourly Rate (EHR) drift before margin erodes.
+
+## Post-Signature Client Onboarding Rail
+
+On any estimate draft, toggle **Post-signature client rail** to turn acceptance into a 4-step **Sign → Pay → Book → Portal** onboarding experience—automatically collecting the deposit invoice, embedding your live kickoff booking link, spawning a project from a template, and opening the client's 90-day Client Portal on `/d/[token]`. Read the full walkthrough in [Contracts & Onboarding Rail](/billing-reports/contracts-and-onboarding-rail/).
+
 <Aside type="note" title="Contract & legal scope">
-  basetime's typed e-signature verifies access to the issued recipient mailbox at signing time—it does not establish government identity or use certificate-based digital signatures. Under the U.S. federal E-SIGN Act (15 U.S.C. &sect; 7001), enforceability still depends on your agreement terms and applicable jurisdiction. Once signed, an agreement locks permanently; new scope requires a separate estimate or change order.
+  basetime's typed e-signature verifies access to the issued recipient mailbox at signing time—it does not establish government identity or use certificate-based digital signatures. Under the U.S. federal E-SIGN Act (15 U.S.C. &sect; 7001), enforceability still depends on your agreement terms and applicable jurisdiction. Once signed, an agreement locks permanently; additional work requires a linked Change Order or separate estimate.
 </Aside>

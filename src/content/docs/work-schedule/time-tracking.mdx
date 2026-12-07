@@ -1,48 +1,52 @@
 ---
 title: Time Tracking & Auto-Recording
-description: Track billable and non-billable hours with the live Focus timer, automatic recording of scheduled calendar blocks, manual logging, and forgotten-timer safeguards.
+description: Record billable and non-billable hours with the Live Focus Timer (Shift+T), automatic scheduled recording with preemption, ⌘K natural-language logging, future-time & 4-hour guards, and an offline PWA timer queue.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-basetime captures real worked hours without forcing you to remember every start and stop click—supporting live timers, automatic scheduled block recording, and manual or natural-language entries.
+basetime captures real worked hours accurately without double-billing or relying on memory—across client consultations, creative studio sessions, advisory reviews, and on-site service work.
 
-## Three Ways to Record Time
+## Three Time Capture Paths
 
-### 1. Live Focus Timer
+### 1. Live Focus Timer (`Shift+T`)
 
-Start a live timer directly from:
-- **Today** (`Focus timer` bar)
-- **Calendar**
-- Any **Project** or **Task** row (auto-linking client, project, and task context)
-- **Quick Search (<kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd>)** or global **<kbd>Shift</kbd>+<kbd>T</kbd>**
+Start and stop a live timer from **Today** (`Focus timer` bar), **Calendar**, any **Project** or **Task** row (inheriting client, project, and task context), **Quick Search (<kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd>)**, or the global **<kbd>Shift</kbd>+<kbd>T</kbd>** shortcut. While running, a compact **Running timer bar** remains accessible across every workspace page (including above the mobile bottom navigation bar).
 
-While running, a compact **Running timer bar** remains visible (including above the bottom nav bar on mobile) so you can jump back to the active task or stop the timer from any page.
+### 2. Automatic Scheduled Recording (`Auto track`)
 
-### 2. Automatic Recording from Scheduled Blocks
+Enable **Auto track** on any scheduled `Event` or `Work` block on **Calendar** (including blocks placed by **Auto-Slot**) to record elapsed time automatically as a `Time` entry:
 
-Enable **Auto track** on any scheduled `Event` or `Work` calendar block so elapsed work records automatically as a **Time** entry:
+- **Background accuracy:** A 1-minute server worker reconciles elapsed scheduled time continuously even when your browser closes, advancing a per-block `tracking_cursor` so edits never duplicate already-recorded minutes.
+- **Active plan required:** Background automatic calendar recording runs during an active 30-day free trial or paid subscription and pauses cleanly if a trial expires or a subscription lapses.
 
-- **Background accuracy:** A server-side worker reconciles elapsed authorized time every minute even when your browser tab is closed, using a per-plan cursor so historical edits never duplicate or regenerate already recorded time.
-- **Active plan required:** Background automatic calendar recording pauses whenever a 30-day free trial or paid subscription is no longer active or entitled (such as after trial expiry, cancellation, or a failed renewal).
-- **Manual timer precedence:** If you start a manual Focus timer during an auto-tracked block, automatic recording pauses cleanly with zero overlapping double-counted entries, then resumes cleanly when you stop.
-- **Retrospective blocks:** Adding **Auto track** to a past scheduled block prompts you to confirm recording those elapsed hours.
+### 3. Manual Entries & `⌘K` Natural-Language Quick Logging
 
-### 3. Manual Entries & Natural Language
+- **Manual logging:** Add or duplicate completed `Time` entries from **Calendar**, **Project**, or **Task** time logs.
+- **`⌘K` / `Ctrl+K` quick logging:** Type natural-language phrasing directly into Quick Search (for example, `"1.5h Acme homepage"` or `"45m design"`) for one-click **`Quick log`** or **`Start timer`** actions.
+- **Billable toggle:** Mark entries **Billable** or **Non-billable** per entry (Internal Projects default to non-billable so internal admin or training time never appears on client invoices).
 
-- Log completed hours manually from **Calendar**, **Project**, or **Task** time logs, or type natural-language time entries (such as `1.5h Acme homepage`) inside <kbd>⌘K</kbd>.
-- Toggle **Billable** vs. **Non-billable** per entry so non-billable internal prep never leaks onto client invoices while still tracking real team effort.
+## Automatic Recording Preemption
 
-## Installable PWA & Long-Running Timer Safeguards
+Starting a manual Focus timer while an **Auto track** scheduled block is active automatically **splits and trims** overlapping unbilled automatic recordings and advances `tracking_cursor` to match. You never get overlapping or double-billed `Time` entries, and automatic recording resumes cleanly once the manual timer stops.
 
-- **Installable Progressive Web App (PWA):** Install basetime on desktop or mobile for a focused app window with cached static assets and optional Web Push reminders.
-- **4-hour timer safeguard:** If a Focus timer runs continuously for more than 4 hours, Today's Focus timer bar displays a **4h+** warning with three quick actions: **Cap at 4h**, **Stop now**, or **Keep running**.
+## Time Integrity Safeguards
 
-## Forgotten Timer Trimming & Team Locks
+- **Future Time Guard:** Tracked `Time` entries cannot have `start_at` or `end_at` saved in the future. If an end timestamp extends past `now`, the editor blocks saving and provides a 1-click **`Set to end now`** button to snap the end time to the current moment.
+- **Retroactive Confirmation:** Logging `Time` directly into the past—or turning on **Auto track** for a past block—triggers an explicit confirmation notice before saving historical hours.
+- **4-Hour Forgotten-Timer Safeguard:** When a live Focus timer reaches **4 hours or more (`4h+`)** of continuous runtime, basetime plays a warning tone, badges the running timer bar **`4h+`**, and offers three actions on **Today**: **`Cap at 4h`**, **`Stop now`**, or **`Keep running`**.
+- **Trimming & editing:** Need to adjust yesterday's entry? Open the `Time` entry on **Calendar** or the task's time log to edit start/end times directly.
 
-- **Trimming & editing:** Forgot to stop your timer after finishing for the day? Open the recorded entry on **Calendar** or the task's time log to adjust start/end times or trim duration cleanly.
-- **Team approval lock:** When a team workspace enables weekly Monday–Sunday timesheet approvals, entries inside a submitted or approved week lock in the database (including imports and automatic recording) until an authorized approver returns or reopens the week.
+## Installable PWA & Offline Local Timer Queue
+
+Install basetime on desktop or mobile as a **Progressive Web App (PWA)** for a dedicated app window with cached static assets and reliable field tracking:
+
+- **Offline timer queue:** Start, stop, create, or update timer entries while offline (such as on-site visits or while traveling). Actions save locally in your browser queue preserving your exact original `start_at` and `end_at` timestamps—automatically coalescing offline start and stop pairs cleanly—and flush automatically to your workspace as soon as you reconnect.
+
+## Team Timesheet Approvals & Billing Boundary
+
+When a team workspace enables weekly Monday–Sunday timesheet sign-off under **Team → Timesheets**, submitted and approved weeks lock at the database level (blocking edits, imports, and automatic recording for that week) until an authorized approver returns or reopens the week with a reason.
 
 <Aside type="tip">
-  Remember: only **Time** entries appear in **Reports**, **Team budgets**, and **Invoice → Import unbilled time**. Planned meetings or work blocks without **Auto track** never inflate client bills.
+  Only **`Time`** entries feed **Reports**, **Team budgets**, **Retainer hour-banks**, and **Invoice → Import unbilled time**. Planned meetings and work blocks without **Auto track** never inflate client bills.
 </Aside>

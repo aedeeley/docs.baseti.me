@@ -1,12 +1,12 @@
 ---
 title: Themes, Nav & Accessibility
-description: Personalize your workspace with 9 built-in visual styles, light/dark/system modes, 23 mineral highlight colors, 7 quick-start accessibility profiles, reading tints, and sidebar controls.
+description: Personalize your workspace with 9 built-in themes, Light/Dark/System modes, Comfortable/Compact density, collapsible sidebar with up to 3 pinned widgets, and 40+ accessibility controls across 8 groups and 7 quick-start profiles.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 import ThemeDiagram from '../../../components/ThemeDiagram.astro';
 
-Every member can tailor basetime's appearance, spacing density, sidebar collapse state, and accessibility profile without affecting teammates, public booking pages, or client portals.
+Every member can tailor basetime's visual theme, interface density, collapsible sidebar widgets, and accessibility settings without affecting teammates, public booking links, or external client portals.
 
 <ThemeDiagram
   lightSrc="/diagrams/readme-themes-light.svg"
@@ -15,9 +15,9 @@ Every member can tailor basetime's appearance, spacing density, sidebar collapse
   caption="Nine built-in workspace styles paired with the 23-color mineral highlight palette for clients and calendar blocks."
 />
 
-## 9 Built-In Workspace Styles
+## 9 Built-In Workspace Themes & Density
 
-Open **Settings → Appearance & accessibility** (under **Color theme**) to switch immediately between nine calm, full-bleed themes—each supporting **Light**, **Dark**, and **System** color modes plus **Comfortable** or **Compact** interface density:
+Open **Settings → Appearance & accessibility** to switch instantly between **9 built-in themes**, each supporting **Light**, **Dark**, and **System** modes plus **Comfortable** or **Compact** interface density (and **Comfortable** / **Compact** calendar week-view spacing):
 
 | Style | Color Character |
 | :--- | :--- |
@@ -31,28 +31,47 @@ Open **Settings → Appearance & accessibility** (under **Color theme**) to swit
 | **Everforest** | Botanical sage light and forest canopy dark surfaces with calm leaf-green accents |
 | **Rosé Pine** | Dawn rose parchment and dusk violet dark surfaces with muted rose and iris accents |
 
-Client and calendar highlight colors stay consistent across all nine themes using basetime's **23-color mineral palette**, keeping work color-coding recognizable in both light and dark modes.
+Client and calendar highlight colors stay recognizable across all 9 themes using basetime's **23-color mineral palette**.
 
-## 7 Quick-Start Accessibility Profiles & Reading Controls
+## Collapsible Sidebar & 9 Configurable Sidebar Widgets
 
-Configure **Settings → Appearance & accessibility** using any of **7 curated quick-start accessibility profiles** (or keep **Default** or customize individual controls into a **Custom** mix):
+- **Collapsible desktop sidebar:** Click the collapse chevron next to the basetime mark in the left rail to toggle between the full navigation rail and compact icon mode.
+- **9 Configurable Sidebar Widgets (pin up to 3):** Customize the sidebar under **Navigation modules** to keep up to **3** widgets pinned at once:
+  - **Up next** (`upcoming`, enabled by default) — Next scheduled meetings and events
+  - **Clients** (`clients`) — Active clients, tracked hours, and shortcuts
+  - **Invoiced & owed** (`billing`) — Totals invoiced and open balances *(when invoicing is permitted)*
+  - **Projects** (`projects`) — Active projects and upcoming due dates
+  - **Tasks** (`tasks`) — Open tasks sorted by due date and urgency
+  - **Focus timer** (`timer`) — Start, monitor, and stop time tracking from anywhere
+  - **Recent alerts** (`alerts`) — Unread notifications and workspace updates
+  - **Weekly time** (`week`) — Tracked hours across the last seven days
+  - **Quick actions** (`quick-actions`) — One-click shortcuts to create clients, projects, or tasks
 
-1. **Low Vision** — High contrast, `135%` text scale (and manual scaling up to `200%`), bolder strokes, and crisp link highlights
-2. **Screen Reader & Keyboard** — Verbose live-region announcements, always-visible focus rings, keyboard hints, shape cues, and persistent alerts
-3. **Dyslexia-Friendly** — Open-counter dyslexia font (`200%` text scaling supported separately), relaxed line/word/letter spacing, left alignment, warm reading tint, and reading guide ruler
-4. **ADHD & Focus** — Focus reading mask, spotlight guide, reduced motion, ambient orb pause, and simplified distraction-free surfaces
+## Accessibility System (40+ Controls Across 8 Groups)
+
+Configure **Settings → Appearance & accessibility** with **7 quick-start profiles** (plus **Default** and **Custom**) or adjust **40+ individual controls across 8 groups**:
+
+### 7 Quick-Start Accessibility Profiles
+
+1. **Low Vision** — High contrast, `135%` text scale (manual scaling up to `200%`), bolder strokes, and crisp link highlights
+2. **Screen Reader & Keyboard** — Verbose live-region announcements, always-visible focus rings, keyboard hints, shape cues, and extended alerts
+3. **Dyslexia-Friendly** — Open-counter dyslexia font, relaxed line/word/letter spacing, left alignment, warm reading tint, and reading guide ruler
+4. **ADHD & Focus** — Focus reading mode, spotlight guide, reduced motion, ambient effect pause, and simplified distraction-free UI
 5. **Seizure & Motion Safe** — Zero animations (`none`), ambient effects paused, auto-scroll disabled, and soft glare contrast
-6. **Motor & Easy Tap** — Extra-large `52px+` interactive targets, large cursor option, thick accent focus ring, and extra confirmation on destructive actions
-7. **Color-Blind Safe** — Shape indicators, underlined links, high contrast, and optional **color-vision filters** (`protanopia`, `deuteranopia`, `tritanopia`, `achromatopsia`)
+6. **Motor & Easy Tap** — Extra-large `52px+` interactive targets, large cursor option, thick accent focus ring, and extra confirmation guards on destructive actions
+7. **Color-Blind Safe** — Non-color shape indicators, underlined links, high contrast, and optional color-vision filters
 
-Additional fine-grained controls include **Match OS preferences**, **Landmark / heading navigation** (<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>), **4 reading tints** (`Warm cream`, `Soft blue`, `Mint calm`, `Rose tint` at `10%`–`35%` opacity), **5 font families**, **Read Aloud** speech synthesis, a movable **Quick-access accessibility toolbar**, and JSON profile import/export.
+### 8 Fine-Grained Control Groups
 
-## Sidebar & Calendar Spacing Controls
-
-- **Collapsible desktop sidebar:** Click the collapse chevron next to the basetime mark in the left sidebar to switch between the full navigation rail and compact icon mode.
-- **Calendar week spacing:** Choose **Compact** or **Comfortable** week-view time grid height in **Settings → Appearance & accessibility**.
-- **In-place surface views:** Today presets/modules, Work list/card/board/table views, and Billing list/card layouts are adjusted directly in place on those pages and saved automatically to your account.
+1. **Vision & contrast:** **4 contrast modes** (`Standard`, `High` WCAG AAA, `Maximum` gradient-free, `Soft` glare-reduced), reduce transparency, and distinguish status by shape.
+2. **Color vision & glare relief:** **4 SVG color-vision deficiency (CVD) filters** (`protanopia`, `deuteranopia`, `tritanopia`, `achromatopsia`), **monochrome**, **saturation** (`0%–150%`), **invert colors**, and **4 reading tints** (`Warm cream`, `Soft blue`, `Mint calm`, `Rose tint` at `10%–35%` opacity).
+3. **Typography & readability:** **8 text scales** (`90%`, `100%`, `110%`, `120%`, `135%`, `150%`, `175%`, `200%`), **5 font families** (`default`, `legible-sans`, `dyslexia`, `serif`, `monospace`), line/letter/word/paragraph spacing, left alignment, bold text, and link/heading highlights.
+4. **Motion & seizure safety:** Motion level (`system`, `reduced`, `none` for zero motion), pause ambient effects, and disable auto-scroll.
+5. **Focus, keyboard & motor assistance:** Focus ring styles (`default`, `high-visibility`, `thick-accent`), always-visible focus rings, **`52px+` extra-large targets** (`default`, `large`, `extra-large`), **large cursor** (`large-dark` / `large-light`), keyboard hints, sticky tooltips, and **extra confirmation guards** before destructive actions.
+6. **Reading & cognitive tools:** **Line** or **Spotlight** reading guide (`28–96px` height), focus reading mode, simplified UI, and extended notification timers.
+7. **Speech, audio & screen reader:** Web Speech API **Read Aloud** bar (**`0.6–2.0×`** rate, pitch, **Click to speak**, voice picker), **verbose screen-reader announcements**, and visual sound cues.
+8. **Quick-access toolbar, shortcuts & backup:** Optional movable floating **Quick-Access Toolbar** (`bottom-left`, `bottom-right`, `top-right`), **Landmarks & Headings Navigator** (<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>, alongside <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>/<kbd>C</kbd>/<kbd>M</kbd>/<kbd>D</kbd>/<kbd>R</kbd>/<kbd>S</kbd> toggles and the `⌘K` Accessibility sub-mode), **Match OS preferences**, and **JSON profile backup export/import** (up to **64 KB**).
 
 <Aside type="tip">
-  All appearance, accessibility, Today, and sidebar collapse preferences sync per account in PostgreSQL across every signed-in device and browser tab—only a minimal non-sensitive visual boot hint stays in browser storage to prevent flash-of-unstyled-theme on load, and it clears automatically on sign-out. Use **Restore defaults** at the bottom of **Appearance & accessibility** anytime without affecting your clients, tasks, or invoices.
+  All theme, density, sidebar widget, sidebar collapse, and accessibility preferences sync per account in PostgreSQL across every signed-in browser tab—only a minimal non-sensitive visual boot hint stays in browser storage to prevent flash-of-unstyled-theme on load, and it clears automatically on sign-out. Use **Restore defaults** anytime without affecting your clients, tasks, or invoices.
 </Aside>

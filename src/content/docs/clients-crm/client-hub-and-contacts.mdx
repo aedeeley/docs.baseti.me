@@ -1,12 +1,12 @@
 ---
 title: 360° Client Hub & Contacts
-description: Manage multi-stakeholder client contacts, unified timeline notes and call logs, reusable message snippets, custom fields, follow-up reminders, and client colors.
+description: Manage multi-stakeholder contacts, Work/Conversation/Requests/Client access tabs, custom fields, follow-up snoozing, merge-tag snippets, client testimonials, and leader-only atomic client merges.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 import ScreenFrame from '../../../components/ScreenFrame.astro';
 
-Every client opens into a **360&deg; Client Hub** combining relationship history, multi-stakeholder contacts, projects, billing totals, requests, deliverables, and portal access in one place.
+Every client opens into a **360&deg; Client Hub** uniting projects, billing totals, multi-stakeholder contacts, timeline history, structured requests, testimonials, and 90-day portal access in one place.
 
 <ScreenFrame
   src="/screens/clients.webp"
@@ -14,36 +14,44 @@ Every client opens into a **360&deg; Client Hub** combining relationship history
   caption="360° Client Hub uniting the Client Billing Strip, Conversation timeline, Work, Requests, Contacts, and Portal access."
 />
 
-## Client Hub Tabs & Billing Strip
+## Client Hub Tabs, Billing Strip & Wait Clock
 
-- **Client Billing Strip:** Displays live total invoiced, paid, outstanding balance, and unbilled time at the top of the Client Hub (respecting **Manage invoices** team permissions).
-- **Conversation, Work, Requests & Client access:** Switch cleanly between communication history, active projects/tasks, portal requests, deliverables, and 90-day portal link management.
-- **23 Mineral Client Colors:** Assign a signature highlight color from the 23-color mineral palette. Under basetime's *Color Has a Job* rule, that client color carries consistently across projects, tasks, and scheduled calendar blocks.
+- **Four dedicated tabs (`Work`, `Conversation`, `Requests`, `Client access`):** Move smoothly between active projects and tasks (**Work**), messages and internal logs (**Conversation**), structured client questionnaires (**Requests**), and 90-day portal sharing controls (**Client access**).
+- **Client Billing Strip:** Displays live total invoiced, paid, outstanding balance, and unbilled time at the top of the Client Hub (respecting **Manage invoices** permissions).
+- **Internal Wait Clock chip:** When a client has open requests, pending shared deliverables, or unpaid invoices waiting **48 hours or more** (or overdue), a compact **`Waiting on client`** indicator summarizes the longest pending item. See [Client Pulse & Wait Clock](/clients-crm/client-pulse-and-wait-clock/).
+- **23 Mineral Client Colors:** Assign a signature color from basetime's 23-color mineral palette. Under the *Color Has a Job* rule, that client color carries consistently across projects, tasks, and calendar blocks.
 
 ## Multi-Stakeholder Contacts
 
-Store multiple contacts per client with name, role title, email, phone, notes, and two role flags:
+Real engagements rarely involve just one person—an architecture project may include a homeowner, site superintendent, and bookkeeper, while an IT retainer may involve an operations director and an accounts payable inbox. Store multiple contacts per client with name, role title, email, phone, notes, and two role flags:
 
-- **Primary contact** — Enforced to at most one primary contact per client, synced back to the client's primary display fields.
-- **Billing contact** — Marks billing stakeholders for estimates and invoices.
+- **Primary contact:** Enforced to at most **one primary contact** per client, automatically synced back to the client's primary display fields.
+- **Billing contact:** Marks billing stakeholders for estimates, contracts, and invoices.
 
-*(In team workspaces, only the team leader can change contact email addresses or reassign the client owner.)*
+*(In team workspaces, editing contact email addresses, designating **Primary** or **Billing** flags, creating/deleting clients, and reassigning the client owner are restricted to the **Leader** or solo workspace owner.)*
 
 ## Unified Timeline: Message vs. Private Note vs. Touchpoints
 
-A single composer in **Conversation** switches clearly between three modes:
+A single composer in **Conversation** switches cleanly between three modes:
 
 | Composer Mode | Visibility | Purpose |
 | :--- | :--- | :--- |
-| **Message client** | Visible in the 90-day Client Portal (with optional email notification) | Client questions, scope updates, and portal replies |
-| **Private note** | **Internal only** — never shown in portals | Team context, meeting prep, account notes |
-| **Log touchpoint** | **Internal only** — never shown in portals | Log a manual call, meeting, or email touchpoint (with optional subject) |
+| **Message client** | Visible in the 90-day Client Portal (with optional email notification) | Client updates, approvals, and replies (clients can reply straight from email via [Reply-by-Email](/clients-crm/custom-domains-and-reply-by-email/)) |
+| **Private note** | **Internal only** — never shown in portals | Team context, site visit notes, account strategy |
+| **Log touchpoint** | **Internal only** — never shown in portals | Log an offline call, meeting, or external email touchpoint (with optional subject) |
 
-The Client Hub timeline also merges intake submissions, bookings, estimates, invoices, deliverables, and system lifecycle events—filterable by `All`, `Messages`, `Notes & calls`, and `Milestones`. Posting any activity updates the client's recent-activity timestamp.
+The Client Hub timeline also merges intake submissions, bookings, estimates, contracts, invoices, deliverables, and system lifecycle events—filterable by `All`, `Messages`, `Notes & calls`, and `Milestones`. Posting any activity updates the client's recent-activity timestamp.
 
-## Reusable Message Snippets with Merge Tokens
+## Tags, Lead Sources, Custom Fields & Follow-Ups
 
-Insert built-in or workspace-saved message templates directly from the snippet picker with automatic variable expansion:
+- **Tags (up to 20):** Add up to **20 tags** (`≤32` characters each) per client for fast segmentation in Directory (for example, `Q4-Audit`, `HVAC-Service`, or `Retainer`).
+- **Lead sources:** Pick from **8 built-in presets** (`Referral`, `Website`, `Intake form`, `Booking link`, `Social`, `Repeat client`, `Outbound`, `Other`) or enter a custom source.
+- **Workspace custom fields (up to 12):** Team leaders and solo operators can define up to **12 custom client fields** under **Settings → Clients**, choosing from `text`, `number`, `select` (up to **25** options), `date`, or `url`.
+- **Inline follow-ups:** Set a follow-up date using one-click presets (`Tomorrow`, `+3d`, `+1w`, `+1m`) and a note (up to 240 characters), or click **`Done & log`** to save a private completion note and clear the reminder. Due follow-ups also surface in Today's **Needs attention** queue with `+3d` snooze.
+
+## Reusable Message Snippets (5 Merge Tokens)
+
+Insert built-in or saved workspace message templates directly from the snippet picker in **Conversation** or **Client Inbox** with automatic token expansion:
 
 - `{{contact_first_name}}`
 - `{{client_name}}`
@@ -51,11 +59,36 @@ Insert built-in or workspace-saved message templates directly from the snippet p
 - `{{portal_link}}`
 - `{{booking_link}}`
 
-## Custom Fields (Up to 12) & Follow-Up Snoozing
+If a client does not yet have an active portal link or your workspace has no enabled booking link, basetime automatically runs **empty-link cleanup**—stripping dangling link intro clauses or standalone prompt lines so clients never see awkward punctuation or raw `{{...}}` placeholders. *(Merge tokens apply to CRM message snippets; contract and clause templates insert static terms.)*
 
-- **Workspace-defined custom fields:** Team leaders/owners can define up to **12 custom client fields** under **Settings → Clients**, choosing from `text`, `number`, `select` (up to 25 options), `date`, or `url`.
-- **Inline follow-ups:** Set a follow-up date with one-click presets (`Tomorrow`, `+3d`, `+1w`, `+1m`) and a follow-up note (up to 240 characters), or click **Done & log** to save a private completion note and clear the reminder. Follow-ups also appear on Today's **Needs attention** queue with `+3d` snooze.
+## Client Testimonial Card
+
+After completing a project through the 4-step **Wrap Up Engagement** offboarding flow, the **Client Testimonial Card** in Client Hub captures your client's satisfaction rating and written quote so you can copy or archive verified feedback alongside their engagement history. See [Retainers, Scope-Drift & Offboarding](/work-schedule/retainers-scope-drift-and-offboarding/).
+
+## Leader-Only Atomic Client Merge (`Merge client`)
+
+If a prospect inquired under two email addresses or a duplicate client record was created before matching stakeholders, workspace **Leaders** (and solo owners) can combine the duplicate into the main client record using **Merge client** inside the target client's **360&deg; Client Hub**.
+
+Merging runs atomically inside the database and cannot be undone:
+
+- **Moves 13 entity tables into the target client:**
+  1. Projects
+  2. Tasks
+  3. Calendar and tracked time entries
+  4. Client activities (conversation messages, private notes, touchpoints, and system logs)
+  5. Client information requests
+  6. Stakeholder contacts
+  7. Bookings
+  8. Intake submissions
+  9. Deliverables
+  10. Expenses
+  11. Recurring invoice schedules
+  12. CRM opportunities
+  13. Unissued draft documents (draft estimates, contracts, and invoices)
+- **Resets portal sharing on moved items:** Any projects, tasks, or deliverables moved from the source client automatically have `shared_with_client` reset to `false` so nothing from the duplicate record appears inside the target client's portal until you deliberately review and share it.
+- **Preserves immutable financial history:** Issued, accepted, and paid estimates, contracts, and invoices remain permanently anchored to their original snapshot (`merged_into_client_id`) and roll up cleanly under the target client in Client Hub, Client Portal, and Reports—never mutating issued accounting records.
+- **Archives & revokes old access:** The source client is archived and its previous 90-day portal link is immediately revoked.
 
 <Aside type="tip">
-  When adding a new client manually, basetime warns you if an active client already shares the same name or contact email. Past clients can be archived anytime while preserving their full timeline, project, and billing history in Reports. See [Importing & Exporting Clients](/getting-started/importing-clients/).
+  When creating a client manually, basetime warns you if an active client already shares the same name or contact email. To migrate existing client lists in bulk (up to 250 rows per CSV), see [Importing & Exporting Clients](/getting-started/importing-clients/), and to send automated weekly client summaries, see [Client Pulse & Wait Clock](/clients-crm/client-pulse-and-wait-clock/).
 </Aside>

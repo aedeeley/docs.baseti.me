@@ -1,12 +1,12 @@
 ---
 title: Teams, Roles & Permissions
-description: Set up a multi-seat team workspace, invite teammates, assign Leader, Manager, and Member roles with granular permission overrides, manage seat billing, and transfer ownership.
+description: Set up a multi-seat team workspace, invite teammates with 7-day email or copyable links, enforce the 15-permission RBAC matrix, transfer leadership safely, recover access on /team-access, and collaborate in real-time Messages.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 import ScreenFrame from '../../../components/ScreenFrame.astro';
 
-Upgrade any workspace into a collaborative **Team** under **Team** in the main navigation—managing **Members**, **Assignments**, **Timesheets**, and **Budgets** alongside **Settings & plan** (**Settings** and **Plan & seats**) in one place.
+Upgrade any solo workspace into a collaborative **Team** under **Team** in the main navigation—managing **Members**, **Assignments** (with the Weekly Capacity Strip), **Timesheets**, and **Budgets** alongside **Settings & plan** in one place for consulting firms, accounting practices, creative studios, engineering teams, and field-service crews.
 
 <ScreenFrame
   src="/screens/team.webp"
@@ -14,40 +14,81 @@ Upgrade any workspace into a collaborative **Team** under **Team** in the main n
   caption="Team workspace managing Members, Assignments, Timesheets, Budgets, and Settings & plan."
 />
 
-## Roles & Granular Permissions
+## Roles & 15-Permission RBAC Matrix
 
-Every teammate holds one of three base roles, customizable with granular permission overrides by the **Leader**:
+Every teammate holds one of three base roles—**Leader**, **Manager**, or **Member**—with **15 granular per-member permission overrides** customizable by the Leader for non-leaders:
 
-| Role | Default Scope | Typical Responsibilities |
-| :--- | :--- | :--- |
-| **Leader** | Full workspace, billing & ownership control | Controls subscription & seats, White-Label add-on, client portal links, custom fields, workspace webhooks, ownership transfers, and role overrides |
-| **Manager** | Assigned projects & scoped operational control | Manages assigned projects and tasks; optionally granted timesheet approval, budget visibility, or invoicing permissions |
-| **Member** | Assigned work & personal time recording | Views assigned clients/projects/tasks and logs their own time; never sees private billing/rates unless explicitly granted |
+| Permission Key | Label | Leader | Manager Default | Member Default |
+| :--- | :--- | :---: | :---: | :---: |
+| `manage_projects` | Create and manage projects | Yes | Yes | No |
+| `manage_assignments` | Assign people to work | Yes | Yes | No |
+| `view_team_time` | View team time | Yes | Yes | No |
+| `edit_team_time` | Edit team time | Yes | No | No |
+| `view_team_reports` | View team reports | Yes | Yes | No |
+| `export_reports` | Export reports | Yes | Yes | Yes |
+| `publish_reports` | Publish reports for clients | Yes | No | No |
+| `view_budgets` | View project budgets | Yes | Yes | No |
+| `view_rates` | View billing and cost rates | Yes | No | No |
+| `manage_rates` | Manage rates | Yes | No | No |
+| `manage_invoices` | Manage invoices | Yes | No | No |
+| `manage_integrations` | Manage integrations | Yes | No | No |
+| `client_communication` | Communicate with clients | Yes | No | No |
+| `manage_members` | Invite and manage members | Yes | No | No |
+| `approve_time` | Approve team timesheets | Yes | No | No |
 
-Granular permissions (such as **Manage invoices**, **Client communication**, **Manage integrations**—allowing non-leaders to connect OAuth 2.1 AI apps and manage their own personal `bt_*` API/MCP tokens while keeping workspace webhooks leader-only—viewing team reports, publishing shared reports, approving full-week timesheets, and viewing project hour budgets) are enforced both in the UI and at the API/PostgreSQL Row-Level Security layer.
+Every role and permission override is enforced in both the workspace UI and at the API and **PostgreSQL Row-Level Security (RLS)** layers. Non-leaders only see clients and projects they are assigned to, and cost or billing rates stay hidden unless `view_rates` is enabled.
 
-## Inviting Teammates & Managing Seat Capacity
+### Leader-Only Exclusives
+
+Even when a Manager or Member holds broad permission overrides, the following workspace controls remain strictly **Leader-only**:
+
+- **Subscription, seats & add-ons:** Managing subscription plans, adding or reducing seats, and enabling or disabling the optional White-Label add-on
+- **Ownership transfer:** Initiating workspace leadership transfer
+- **Client lifecycle governance:** Creating or deleting clients, running atomic **Merge client**, and editing a client's `contactEmail` via MCP
+- **Role & permission overrides:** Promoting/demoting Managers and Members and editing per-member permission overrides
+- **Approved timesheet reopening:** Reopening an already-approved Monday–Sunday timesheet (with a required reason)
+- **Workspace webhooks & full token oversight:** Creating, testing, or deleting outbound webhooks and managing all workspace `bt_*` API tokens *(non-leaders with `manage_integrations` can only manage their own personal `bt_*` tokens and Connected AI Apps)*
+- **Full workspace JSON export:** Downloading complete **Schema v2** workspace JSON backups
+
+## Invitations, Seat Capacity & Member Removal
 
 <Steps>
 
-1. **Invite by verified email**
+1. **Send 7-day email invites or copyable invite links**
 
-   Open **Team → Members** and send an invitation. Invitations reserve a seat for **7 days** and require the recipient to authenticate using the **matching verified email address**.
+   Open **Team → Members** to send an email invitation. Every pending invitation **reserves a purchased seat immediately for 7 days** and requires the recipient to authenticate using the **matching verified email address**.
 
-2. **Seat pricing & trial capacity**
+   Need to share an invitation directly in onboarding chat? Use **Copyable Invite Links**—the **Leader** can copy an invite link for any pending invitation, while teammates granted `manage_members` can copy invite links for standard **Member** invitations.
 
-   - **30-day free trial:** Includes up to **5 team seats** free.
-   - **Paid workspaces:** **$19/month** (**$180/year**) for the first seat, plus **+$9/month** (**+$84/year**, saving $24/year) per additional seat up to **100 self-serve seats** (**1,000 max**).
-   - **Adding seats mid-cycle:** Shows a live Stripe proration quote and takes effect upon payment.
-   - **Reducing seats:** To lower your next renewal bill, reduce seats in **Team → Settings & plan**—the reduction is scheduled for your next billing cycle with no prorated refund, and capacity cannot fall below active members plus unexpired 7-day invitations.
+2. **Manage seat capacity & pricing**
 
-3. **Removing members or transferring ownership**
+   - **30-day free trial:** Includes up to **5 team seats** free with no card required.
+   - **Paid workspaces:** **$19/month** (**$180/year**) for the first seat, plus **+$9/seat/month** (**+$84/seat/year**) per additional seat up to **100 self-serve seats** (**1,000** hard workspace limit).
+   - **Adding seats mid-cycle:** Shows a live Stripe proration quote inside **Team → Settings & plan** and takes effect upon payment.
+   - **Reducing seats:** Reduces your purchased seat count for the **next renewal cycle** via Stripe Subscription Schedule with no prorated mid-cycle refund, and capacity cannot drop below active members plus unexpired 7-day reserved invitations.
 
-   - Removing a member stops active recording, revokes workspace access immediately (invalidating OAuth 2.1 MCP access and personal `bt_*` API tokens), and unassigns incomplete tasks while preserving their historical time and work attribution. **Removing a teammate does not change your purchased seat capacity**—the freed seat stays available for a replacement. To lower your next renewal bill, reduce seats separately in **Team → Settings & plan** (scheduled for the next billing cycle with no prorated refund).
-   - Leaders can transfer workspace ownership to another member under **Team → Settings & plan** (or **Settings → Team**) while preserving the active subscription, payment method, and client portal links (leaders must transfer ownership before deleting their own user identity).
+3. **Remove a teammate without losing history**
+
+   Removing a member under **Team → Members** immediately stops any active timer, revokes workspace access (invalidating OAuth 2.1 AI connections and personal `bt_*` API tokens), and unassigns incomplete tasks while keeping all historical time entries, approvals, and work attribution intact.
+
+   **Removing a teammate leaves your purchased seat capacity unchanged**—the freed seat stays ready for a replacement. To lower your next renewal bill, reduce seats separately in **Team → Settings & plan**.
 
 </Steps>
 
+## Ownership Transfer & `/team-access` Recovery
+
+- **Single active workspace per account:** Each basetime account belongs to **one active workspace at a time** (there is no multi-workspace switcher).
+- **Transferring leadership (`owner_user_id` vs. `billing_payer_user_id`):** Leaders can initiate an ownership transfer under **Team → Settings & plan** (or **Settings → Team**). When the invited teammate accepts, **`owner_user_id` and the `Leader` role transfer immediately** to the new leader while client portals and workspace data stay uninterrupted. However, **`billing_payer_user_id` remains with the prior billing payer until their existing Stripe subscription ends or is canceled**.
+- **Prior billing payer access on `/team-access`:** While their Stripe subscription remains active after transferring leadership, the prior payer gets a **`Manage billing`** link on `/team-access` so they can inspect invoices or cancel their Stripe subscription cleanly without affecting the new leader's workspace ownership.
+- **Recovery options on `/team-access`:** Teammates who have been removed from a team or whose team subscription has lapsed land on **`/team-access`**, where they can **accept another pending team invitation**, **leave the team**, or **start their own solo workspace** while retaining clean access control.
+
+## Team Collaboration in Messages (`/messages`)
+
+Team workspaces unlock real-time internal messaging alongside client threads inside the **Messages** dock (`/messages`), powered by Cloudflare Durable Objects WebSockets:
+
+- **4 Team Conversation Types:** Organize internal discussion across **Direct** (1:1), **Team** (workspace-wide), **Project**, and **Task** threads on the **Team** tab, strictly separated from the **Clients** tab and external 90-day Client Portals.
+- **Rich real-time interactions:** Supports 8,000-character messages (`**bold**`, `*italic*`, `` `code` ``, auto-links), threaded replies, `@mentions`, up to **10** clickable work record reference chips, up to **10** message quotes, **12 emoji reactions** (`👍 ❤️ 😂 🎉 👀 🙏 ✅ 🚀 🔥 💯 👏 🤔`), **live typing indicators**, and **online presence dots**.
+
 <Aside type="note">
-  Joining an existing team consumes personal trial eligibility if you haven't subscribed separately. Internal team channels and direct messages in the **Messages** dock stay strictly separated from external client portals.
+  Joining an existing team consumes personal 30-day free trial eligibility if you have not subscribed separately. See [Alerts Hub & Messages Dock](/today/alerts-and-messages/) for the full walkthrough of team threads, Client Inbox, and the 6-category Alerts Hub.
 </Aside>
