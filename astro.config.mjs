@@ -9,7 +9,7 @@ export default defineConfig({
     starlight({
       title: 'basetime',
       description:
-        'Official documentation for basetime — the client-work operating system for client-based businesses: CRM pipeline, 90-day and custom-domain portals, reply-by-email, scheduling, auto-time tracking, retainers & scope-drift radar, contracts, Sign-Pay-Book onboarding rail, invoicing, 4-tab live reports, teams, 15 outbound webhooks, and 25 MCP tools + 4 playbooks.',
+        'Official documentation for basetime — the client-work operating system for client-based businesses: CRM pipeline, 90-day and custom-domain portals, reply-by-email, scheduling, auto-time tracking, retainers & scope-drift radar, 12 built-in contract templates + 27 categorized clauses, Sign-Pay-Book onboarding rail, Estimates → Invoices → Payments → Expenses → Contracts billing flow, 4-tab live reports, teams, 15 outbound webhooks, and 25 MCP tools + 4 playbooks.',
       favicon: '/favicon.svg',
       head: [
         {
@@ -81,7 +81,7 @@ export default defineConfig({
         starlightLlmsTxt({
           projectName: 'basetime',
           description:
-            'All your client work, in one focused app. Complete user, team, and developer documentation for solo operators and service teams running client-based businesses on basetime (baseti.me / app.baseti.me) — covering CRM, 90-day & custom-domain portals, reply-by-email, retainers & scope-drift radar, contracts, Sign-Pay-Book onboarding rail, time tracking, invoicing, 4-tab reports, teams, 15 webhooks, and 25 MCP tools + 4 playbooks.',
+            'All your client work, in one focused app. Complete user, team, and developer documentation for solo operators and service teams running client-based businesses on basetime (baseti.me / app.baseti.me) — covering CRM, 90-day & custom-domain portals, reply-by-email, retainers & scope-drift radar, 12 built-in contract templates + 27 categorized clauses, Sign-Pay-Book onboarding rail, time tracking, Estimates → Invoices → Payments → Expenses → Contracts billing flow, 4-tab reports, teams, 15 webhooks, and 25 MCP tools + 4 playbooks.',
           optionalLinks: [
             {
               label: 'basetime Marketing Site',
@@ -92,6 +92,23 @@ export default defineConfig({
               label: 'basetime App',
               url: 'https://app.baseti.me',
               description: 'Signed-in workspace and public client portals.',
+            },
+            {
+              label: '12 Contract Templates & 27 Clauses',
+              url: 'https://baseti.me/templates',
+              description:
+                'Browse all 12 built-in contract templates across 5 categories and 27 categorized clauses.',
+            },
+            {
+              label: 'Product Changelog',
+              url: 'https://baseti.me/changelog',
+              description: 'Recent basetime releases and Wave 3 updates.',
+            },
+            {
+              label: 'baseti.me LLM Index',
+              url: 'https://baseti.me/llms.txt',
+              description:
+                'Canonical product and marketing overview index for AI assistants.',
             },
           ],
         }),
@@ -180,15 +197,11 @@ export default defineConfig({
           ],
         },
         {
-          label: 'Contracts, Billing & Reports',
+          label: 'Billing, Contracts & Reports',
           items: [
             {
               label: 'Estimates & Verified E-Signatures',
               slug: 'billing-reports/estimates-and-esignatures',
-            },
-            {
-              label: 'Contracts & Onboarding Rail',
-              slug: 'billing-reports/contracts-and-onboarding-rail',
             },
             {
               label: 'Invoicing, Retainers & Expenses',
@@ -197,6 +210,10 @@ export default defineConfig({
             {
               label: 'Payments, Stripe & PayPal',
               slug: 'billing-reports/payments',
+            },
+            {
+              label: 'Contracts, Templates & Onboarding Rail',
+              slug: 'billing-reports/contracts-and-onboarding-rail',
             },
             {
               label: 'Live Reports, Exports & Sharing',

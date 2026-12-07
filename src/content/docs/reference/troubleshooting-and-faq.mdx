@@ -11,7 +11,7 @@ Quick solutions to the most common workspace, billing, team, and integration que
 
 Navigation visibility reflects your active workspace state and role permissions:
 
-1. **Billing (`Estimates`, `Contracts`, `Invoices`, `Expenses`, `Payments`):** On a team workspace, **Billing** only appears if your role includes **`manage_invoices`**. Ask your Team Leader under **Team → Members**.
+1. **Billing (`Estimates` → `Invoices` → `Payments` → `Expenses` → `Contracts`):** On a team workspace, **Billing** only appears if your role includes **`manage_invoices`**. Ask your Team Leader under **Team → Members**.
 2. **Team sub-links (`Members`, `Assignments`, `Timesheets`, `Budgets`):** Team navigation expands once a multi-seat team is active, **Weekly Capacity Strip** on **Assignments** requires `Leader`, `Manager`, or `view_team_reports | view_budgets | manage_assignments`, and **Budgets** requires **`view_budgets`**.
 3. **Quick Search (<kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd>):** Press <kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd> anytime to jump straight to any permitted page, client, project, task, or Help Center article.
 
@@ -62,7 +62,7 @@ On **paid plans** (unavailable on the cardless 30-day free trial), Leaders can c
 
 1. Point a `CNAME` DNS record at `portal.baseti.me` and complete the TXT domain validation record shown in Settings.
 2. Watch provisioning progress through `pending_dns` → `pending_ssl` → `active`.
-3. Once active, client portal (`/client-portal/[token]`), document (`/d/[token]`), and shared report (`/reports/shared/[token]`) links automatically use your custom domain with strict edge isolation (**`404`** on all non-portal/internal routes, zero auth cookies read). See [Custom Domains & Reply-by-Email](/clients-crm/custom-domains-and-reply-by-email/).
+3. Once active, client portal (`/client-portal/[token]`), document (`/d/[token]`), and shared report (`/reports/shared/[token]`) links automatically use your custom domain (e.g., `portal.yourbrand.com`)—serving embedded Sign-Pay-Book kickoff bookings (`/api/bookings/public/[id]`), owner-verified public document/portal/deliverable/form actions (`requirePublicPortalOrigin`), and `/robots.txt` (`Disallow: /`) while returning **`404`** on all internal workspace/auth routes with zero auth cookies read. See [Custom Domains & Reply-by-Email](/clients-crm/custom-domains-and-reply-by-email/).
 
 ---
 
@@ -130,11 +130,12 @@ The public Interactive Demo ([baseti.me/demo](https://baseti.me/demo)) mounts an
 
 ---
 
-### How do I submit a support ticket in-app?
+### How do I search Helpbase or submit a support ticket in-app?
 
-Open **Help & FAQ** (`/help?view=support`, or `/support`) inside the workspace to use **Guided Support Tickets**:
+Open **Help & FAQ** (`/help`) to browse **128 built-in Helpbase articles across 16 categories** (including the dedicated `contract-templates-and-clause-library` guide covering templates, merge variables, and placeholder guards), or switch to **Guided Support Tickets** (`/help?view=support`, or `/support`):
 
 - Choose from **7 guided categories** (`Bug or issue`, `Billing & subscription`, `Account & access`, `Workflow & how-to`, `Integrations & API`, `Feature request`, `Security, privacy & legal`).
+- Under **Integrations & API**, pick from targeted subcategories including **`custom-domain`** (DNS `CNAME` to `portal.baseti.me`, `TXT` SSL verification, or custom domain routing) and **`reply-by-email`** (inbound client email threading or sender matching), alongside Google Calendar, Outlook Calendar, Stripe Connect, PayPal links, Webhooks, and MCP / API tokens.
 - Review the **3-step live Helpbase deflection** suggestions as you type.
 - Submit to receive a sequential **`SUP-1001+`** ticket ID and continue the conversation via threaded email replies.
 
@@ -149,5 +150,5 @@ basetime supports modern desktop and mobile browsers (Chrome, Safari, Firefox, E
 - Install basetime as a **Progressive Web App (PWA)** for an app-like mobile window with cached static assets and an **offline local timer queue** that saves timer start, stop, create, and update actions offline and auto-flushes with your original timestamps once reconnected.
 
 <Aside type="tip">
-  Still need help? Open a Guided Support Ticket at `/help?view=support` inside the app, reach out via [baseti.me/contact](https://baseti.me/contact), or email **info@baseti.me** for account, billing, refund, and privacy requests.
+  Still need help? Open a Guided Support Ticket at `/help?view=support` inside the app, browse [12 Contract Templates & 27 Clauses](https://baseti.me/templates) or [Product Changelog](https://baseti.me/changelog), reach out via [baseti.me/contact](https://baseti.me/contact), or email **info@baseti.me** for account, billing, refund, and privacy requests.
 </Aside>

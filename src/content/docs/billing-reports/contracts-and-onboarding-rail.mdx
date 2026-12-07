@@ -1,6 +1,6 @@
 ---
 title: Contracts & Onboarding Rail
-description: Issue standalone contracts with 50,000-character terms, reusable clause templates, and dual provider countersignatures, plus automate the 4-step Sign-Pay-Book Client Onboarding Rail on estimates.
+description: Draft standalone contracts from 12 built-in Contract Templates across 5 categories and 27 categorized Clauses across 8 categories with automatic merge variables, dual countersignatures, unresolved placeholder guards, and the 4-step Sign-Pay-Book Client Onboarding Rail.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
@@ -9,14 +9,51 @@ basetime brings standalone legal agreements, dual countersignatures, and post-si
 
 ## Standalone Contracts (`/invoices/contracts`)
 
-Open **Billing → Contracts** and click **New contract** to create formal service agreements, Master Service Agreements (MSAs), statements of work, or pure legal terms agreements:
+Open **Billing → Contracts** (inside the Billing workflow: **Estimates → Invoices → Payments → Expenses → Contracts**) and click **New contract** to create formal service agreements, Master Services Agreements (MSAs), statements of work, NDAs, or pure legal terms agreements:
 
 - **Optional line items (`0–200`):** Contracts work with zero line items for pure legal or policy agreements, or with **1–200 priced line items** (plus optional discounts and tax) when pricing belongs directly inside the contract.
 - **Up to `50,000`-character terms:** Draft comprehensive clauses covering scope boundaries, intellectual property, confidentiality, liability, cancellation, and governing law inside **Contract terms**.
-- **Reusable Clause library:** Click **Insert clause** to insert built-in **Standard Payment & Revision Clauses** or custom Clause templates saved under **Work → Templates**.
+- **Contract Templates & Clause Library:** Start from **12 built-in Contract Templates** across 5 categories via **Contract templates**, insert any of **27 categorized Clause templates** across 8 categories via **Clause library** (usable in both **Contracts** and **Estimate Agreement terms**), or save your own custom contract templates and clauses.
+- **Automatic party, date & currency merge variables:** Applying a Contract Template or Clause automatically populates `{{business_name}}`, `{{business_email}}`, `{{business_address}}`, `{{client_name}}`, `{{contact_name}}`, `{{client_email}}`, `{{client_address}}`, `{{project_title}}`, `{{effective_date}}`, `{{date}}`, and `{{currency}}` from your draft document (with clean bracketed fallbacks when a field is blank).
 
-<Aside type="note">
-  Clause templates insert **static text** into contracts and estimates—merge variables (`{{contact_first_name}}`, `{{client_name}}`, `{{business_name}}`, `{{portal_link}}`, `{{booking_link}}`) apply only to **CRM Message Snippets**, not contract or clause bodies. Review inserted clauses and fill in party or engagement specifics before sending.
+## 12 Built-In Contract Templates & 27 Categorized Clauses
+
+Browse all built-in agreements and clauses inside **Billing → Contracts**, **Estimate → Agreement terms**, or online at [baseti.me/templates](https://baseti.me/templates):
+
+### 12 Built-In Contract Templates (5 Categories)
+
+| Category | Built-In Contract Templates |
+| :--- | :--- |
+| **Core Agreements** (5) | *Master Services Agreement (MSA)*, *Statement of Work (SOW)*, *Independent Contractor / Freelance Agreement*, *Subcontractor Services Agreement*, *Contract Amendment / Change Order Addendum* |
+| **Retainers & Advisory** (2) | *Monthly Retainer Agreement*, *Consulting & Advisory Services Agreement* |
+| **Confidentiality** (2) | *Mutual Non-Disclosure Agreement (Mutual NDA)*, *Client Confidentiality Agreement (One-Way NDA)* |
+| **Creative & Tech** (1) | *Design, Creative & Development Agreement* |
+| **Field & Events** (2) | *Field, Trade & Home Services Agreement*, *Coaching, Training & Event Services Agreement* |
+
+When applying a Contract Template over existing draft text, choose **Replace** or **Append**—and click **Save current** inside **Contract templates** anytime to store your tailored agreement (including terms, optional line items, notes, and countersignature preference) as a custom workspace template (up to **100 custom workspace templates** across all template kinds).
+
+### 27 Categorized Clause Templates (8 Categories)
+
+Insert individual sections from **Clause library** inside both **Contracts** and **Estimates**, filter by category or keyword, or click **New clause** to save your own custom clauses:
+
+| Category | Built-In Clauses |
+| :--- | :--- |
+| **Payment & Billing** | *Deposit & Milestone Payments*, *Late Payment & Work Suspension*, *Reimbursable Expenses & Materials*, *Retainer Hours, Rollover & Overages*, *Project Cancellation & Kill Fee* *(plus Standard Payment & Revision Clauses under Agreements — 27 total)* |
+| **Scope & Changes** | *Scope of Work & Written Change Orders*, *Consolidated Revision Rounds*, *Deliverable Review & Deemed Acceptance*, *Client Inputs, Access & Approvals* |
+| **Schedule & Delays** | *Schedule & Client Delay Adjustments*, *Dormant Project Pause & Restart Fee* |
+| **Intellectual Property** | *IP Assignment Upon Full Payment*, *Provider Tools Retention & Client License*, *Portfolio & Attribution Rights* |
+| **Confidentiality & Data** | *Mutual Confidentiality (NDA Clause)*, *Client Data Handling & Security*, *Third-Party Accounts, Licenses & Open Source* |
+| **Liability & Warranties** | *Limitation of Liability*, *Workmanship Standard & Outcome Disclaimer*, *Mutual Indemnification* |
+| **Term & Termination** | *Termination for Notice or Material Breach*, *Mutual Non-Solicitation of Personnel* |
+| **Operations & Legal** | *Independent Contractor & Subcontractors*, *On-Site Access, Permits & Hidden Conditions*, *Force Majeure*, *Governing Law, Disputes & Electronic Signatures* |
+
+### Automatic Merge Variables & Unresolved `[Placeholder]` Guard
+
+- **Automatic party, date & currency substitution:** Whenever you apply a Contract Template or insert a Clause, basetime resolves `{{business_name}}`, `{{business_email}}`, `{{business_address}}`, `{{client_name}}`, `{{contact_name}}`, `{{client_email}}`, `{{client_address}}`, `{{project_title}}`, `{{effective_date}}`, `{{date}}`, and `{{currency}}` directly from your draft's business profile, selected client, title, issue date, and currency. Blank values fall back cleanly to readable bracketed labels (such as `[Provider / Business Name]`, `[Client Name]`, or `[Effective Date]`) so agreements never render raw `{{...}}` braces.
+- **Pre-send amber warning banner & send confirmation guard:** While any **Contract** or **Estimate** remains in draft, the editor scans terms in real time for remaining bracketed (`[...]`) or unreplaced (`{{...}}`) placeholders (such as `[State / Jurisdiction]`, fee amounts, or target dates). If any remain, a non-blocking **amber warning banner** lists the unresolved tokens right above or alongside your terms, and clicking to send opens a confirmation prompt (**Review terms** / **Continue anyway**) so unedited placeholders are never sent by accident.
+
+<Aside type="caution" title="Informational starter templates — not legal advice">
+  Starter contract templates and clauses are provided for **general informational convenience only and do not constitute legal advice**. Always review all bracketed placeholders (such as `[State / Jurisdiction]`, fees, and dates) and consult qualified legal counsel for your business and jurisdiction before sending. This notice is also displayed in-app inside the Template Picker, Contract Templates drawer, Clause Library drawer, and Contract terms section.
 </Aside>
 
 ## Dual Provider Countersignatures
@@ -51,7 +88,7 @@ When your client opens `/d/[token]`, they walk through one continuous 4-step che
 
 3. **Book Kickoff Call**
 
-   An embedded booking widget—pre-filled with the client's name, email, and phone number—displays open times checked live against your connected **Google Calendar** and **Microsoft Outlook** busy slots, **Personal Holidays**, workspace schedule, and **capacity guardrails** (`max_bookings_per_day` and `max_weekly_delivery_hours`). See [Calendar Sync & Booking Links](/work-schedule/calendar-sync-and-bookings/).
+   An embedded booking widget (`/api/bookings/public/[id]`, also served securely on **Custom Portal Domains** such as `portal.yourcompany.com`)—pre-filled with the client's name, email, and phone number—displays open times checked live against your connected **Google Calendar** and **Microsoft Outlook** busy slots, **Personal Holidays**, workspace schedule, and **capacity guardrails** (`max_bookings_per_day` and `max_weekly_delivery_hours`). See [Calendar Sync & Booking Links](/work-schedule/calendar-sync-and-bookings/) and [Custom Domains & Reply-by-Email](/clients-crm/custom-domains-and-reply-by-email/).
 
 4. **Enter Client Portal**
 

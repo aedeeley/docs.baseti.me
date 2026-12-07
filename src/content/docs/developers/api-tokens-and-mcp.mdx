@@ -87,7 +87,7 @@ Every `/api/mcp` request re-checks live account status, team membership, role, a
 - **`view_budgets`:** Required for `budget_status`; without it, `list_projects` returns `budgetMinutes: null`.
 - **`view_rates`:** Without it, hourly rates and monetary totals (`hourlyRateCents`, `amountCents`) are redacted to `null` in `list_projects`, `list_clients`, and `unbilled_summary`.
 - **`view_team_time`:** Without it, non-leaders only see their own time entries in `budget_status` and `unbilled_summary`.
-- **Private calendar isolation:** `list_calendar_entries` **never exposes another teammate's private `meeting` or `event` rows**.
+- **Private calendar & Google API Limited Use isolation:** `list_calendar_entries` **never exposes another teammate's private `meeting` or `event` rows** and **explicitly excludes Google Calendar-synced entries (`source === 'google'`)** in compliance with Google API Limited Use policy.
 - **`client_communication`:** Required for `get_client`, `update_client`, `log_client_activity`, `list_opportunities`, `create_opportunity`, `update_opportunity_stage`, and `list_follow_ups` (scoped to assigned projects/clients for non-leaders).
 - **`manage_invoices`:** Required for `list_invoices` (sanitized—never returns public tokens or signature hashes), `create_draft_invoice` (**always draft-only**—never issues or emails invoices), and `log_expense`.
 
@@ -114,7 +114,7 @@ Every tool returned by `tools/list` publishes a human-readable `title` and MCP t
 | :--- | :---: | :--- |
 | `list_projects` | Read | `clientId?`, `status?` (`active` \| `paused` \| `complete`), `includeArchived?`, `limit?` (`1`–`100`). Redacts `budgetMinutes` (`view_budgets`) and `hourlyRateCents` (`view_rates`). |
 | `budget_status` | Read | `projectId?`. Summarizes project hour budgets vs. recorded time. Requires `view_budgets`; own entries only without `view_team_time`. |
-| `list_calendar_entries` | Read | `startAt?`, `endAt?`, `kind?` (`meeting` \| `event` \| `time`), `clientId?`, `projectId?`, `limit?` (`1`–`100`). **Never exposes another member's private `meeting` or `event` rows.** |
+| `list_calendar_entries` | Read | `startAt?`, `endAt?`, `kind?` (`meeting` \| `event` \| `time`), `clientId?`, `projectId?`, `limit?` (`1`–`100`). **Excludes Google Calendar-synced entries (`source === 'google'`) per Google API Limited Use policy, and never exposes another member's private `meeting` or `event` rows.** |
 | `create_project` | Write | `name` *(req)*, `clientId?` (`null` = internal project), `status?`, `budgetMinutes?`, `dueDate?`, `hourlyRateCents?`, `sharedWithClient?`. Requires `manage_projects`. |
 | `create_calendar_block` | Write | `title` *(req)*, `startAt` *(req)*, `endAt` *(req)*, `kind?` (`event` \| `meeting`), `clientId?`, `projectId?`, `taskId?`, `location?`, `notes?`, `billable?`. Schedules a block for your own user. |
 
@@ -249,6 +249,6 @@ curl -sS https://app.baseti.me/api/mcp \
   }
 }
 ```
-*For Claude (Web & Desktop) and ChatGPT custom connectors, enter `https://app.baseti.me/api/mcp` directly without headers—OAuth 2.1 discovery and DCR run automatically.*
+*For Claude (Web & Desktop) and ChatGPT custom connectors, enter `https://app.baseti.me/api/mcp` directly without headers—OAuth 2.1 discovery and DCR run automatically. Machine-readable docs are also published at [docs.baseti.me/llms.txt](/llms.txt), [/llms-small.txt](/llms-small.txt), [/llms-full.txt](/llms-full.txt), and [baseti.me/llms.txt](https://baseti.me/llms.txt).*
   </TabItem>
 </Tabs>

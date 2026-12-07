@@ -1,6 +1,6 @@
 ---
 title: Projects, Tasks & Checklists
-description: Organize client and internal projects across 23 mineral colors, List/Board/Table task views, checklists, recurring tasks, and 4 reusable template types.
+description: Organize client and internal projects across 23 mineral colors, List/Board/Table task views, checklists, recurring tasks, and 5 reusable template types (46 built-in starters).
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -52,19 +52,20 @@ Set a **Recurrence** rule inside any task editor—great for monthly bookkeeping
 - **DST and month-end clamping:** Next due dates advance safely without skipping months—for example, a monthly task due on `Jan 31` clamps cleanly to `Feb 28`/`Feb 29` or `Apr 30` instead of overflowing into the next month.
 - **Automatic next occurrence:** Completing a recurring task idempotently spawns the next `Ready` task with the updated due date while cloning its checklist items and assignees.
 
-## Reusable Templates (4 Kinds)
+## Reusable Templates (5 Kinds)
 
-Open **New from template** on **Work → Projects** (or open **Templates** from project/document/message pickers) to manage up to **100 custom workspace templates** alongside **8 built-in starter templates** across four kinds:
+Open **New from template** on **Work → Projects** (or open **Templates** inside Contracts, Estimates, and Client Hub pickers) to manage up to **100 custom workspace templates** alongside **46 built-in starter templates** across five kinds:
 
 | Template Kind | Built-In Starters | What It Stores & Applies |
 | :--- | :--- | :--- |
-| **`project`** | *Marketing Website Launch*, *Brand Identity Sprint*, *Monthly Maintenance Retainer* | **1–50 tasks** (up to **30 checklist items** per task), optional hour budget, relative project & task due-day offsets, task recurrence rules, portal sharing flag, and `client_next_step`. Click **Save as template** in the `...` menu of any existing client project to turn it into a reusable blueprint. |
+| **`project`** | *Marketing Website Launch*, *Brand Identity Sprint*, *Monthly Maintenance Retainer* (3) | **1–50 tasks** (up to **30 checklist items** per task), optional hour budget, relative project & task due-day offsets, task recurrence rules, portal sharing flag, and `client_next_step`. Click **Save as template** in the `...` menu of any existing client project to turn it into a reusable blueprint. |
+| **`contract`** | **12 built-in Contract Templates** across 5 categories (*Core Agreements*, *Retainers & Advisory*, *Confidentiality*, *Creative & Tech*, *Field & Events*) | Complete reusable agreements with up to `50,000`-char terms, optional line items, notes, countersignature default, and automatic party/date/currency merge variables (`{{business_name}}`, `{{client_name}}`, `{{contact_name}}`, `{{effective_date}}`, `{{date}}`, `{{currency}}`, etc.). Click **Save current** inside **Contract templates** to save custom contract templates, or browse [baseti.me/templates](https://baseti.me/templates). |
 | **`estimate`** | Custom workspace templates | **1–100 line items** (including per-item `Before work starts` or `At project completion` payment timing), estimate notes, and terms. |
-| **`clause`** | *Standard Payment & Revision Clauses* | Reusable static agreement language (up to 8,000 characters per clause) ready to insert into Estimates and standalone Contracts. |
-| **`message`** | *Discovery call follow-up*, *Proposal check-in*, *Project kickoff welcome*, *Quarterly client check-in* | Reusable CRM snippets supporting the 5 merge tokens (`{{contact_first_name}}`, `{{client_name}}`, `{{business_name}}`, `{{portal_link}}`, `{{booking_link}}`) with automatic cleanup of empty link sentences. |
+| **`clause`** | **27 categorized Clauses** across 8 categories (plus *Standard Payment & Revision Clauses*) | Reusable agreement language (up to 8,000 characters per clause) usable in both **Contracts** and **Estimate Agreement terms** with automatic party, date, and currency merge variable substitution. |
+| **`message`** | *Discovery call follow-up*, *Proposal check-in*, *Project kickoff welcome*, *Quarterly client check-in* (4) | Reusable CRM snippets supporting the 5 message merge tokens (`{{contact_first_name}}`, `{{client_name}}`, `{{business_name}}`, `{{portal_link}}`, `{{booking_link}}`) with automatic cleanup of empty link sentences. |
 
 <Aside type="note">
-  Merge tokens apply only to **`message`** CRM snippets. **`clause`** templates insert clean static text into Contracts and Estimates so you can review exact wording before sending.
+  **Contract & Clause merge variables vs. legal review:** Both **`contract`** and **`clause`** templates automatically resolve `{{business_name}}`, `{{business_email}}`, `{{business_address}}`, `{{client_name}}`, `{{contact_name}}`, `{{client_email}}`, `{{client_address}}`, `{{project_title}}`, `{{effective_date}}`, `{{date}}`, and `{{currency}}` when applied (falling back cleanly to readable bracketed placeholders when blank). Starter templates and clauses are provided for informational convenience only (**not legal advice**), and drafts highlight any remaining bracketed placeholders (`[State / Jurisdiction]`, fees, dates) with an amber banner and pre-send confirmation guard—see [Contracts & Onboarding Rail](/billing-reports/contracts-and-onboarding-rail/).
 </Aside>
 
 ## Hour Budgets, Retainers & Scope Protection

@@ -1,6 +1,6 @@
 ---
 title: Calendar Sync & Booking Links
-description: Connect two-way Google and Outlook Calendars, run one-time .ics imports, protect capacity with daily and weekly caps, and publish free or paid guest booking links.
+description: Connect two-way Google and Outlook Calendars (with Google API Limited Use MCP isolation), create 1-click Google Meet links with up to 25 external guests, run one-time .ics imports, protect capacity, and publish free or paid booking links.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
@@ -11,9 +11,15 @@ Keep external meetings synchronized and let clients self-book discovery calls, s
 
 Connect **Google Calendar** or **Microsoft Outlook / 365** under **Settings → Integrations** (or **Calendar → Calendar tools → Calendar connections…**). Note that signing into basetime with Google or Microsoft OAuth for authentication does *not* automatically grant calendar access—calendar sync permissions are authorized separately.
 
-- **Google Calendar (2-way CRUD):** Requests strictly `calendar.events` and `calendar.calendarlist.readonly` scopes (never Gmail, Drive, or Contacts). Refresh tokens are encrypted at rest with **AES-256-GCM**. Built-in **schedule-drift conflict guards** protect auto-tracked blocks—if Google moves or deletes an auto-tracked event, basetime preserves all already-recorded `Time` entries and prompts in the editor before changing future recording. Disconnecting immediately revokes and deletes stored tokens without removing your basetime history (edited imported events keep a local copy).
-- **Microsoft Outlook / 365 (2-way CRUD):** Requests `offline_access`, `Calendars.ReadWrite`, and `User.Read` with compare-and-swap (CAS) refresh-token rotation, **Windows-to-IANA timezone mapping**, and live busy-time conflict checking. Older read-only connections display a one-click **Reconnect for 2-way sync** prompt.
+- **Google Calendar (2-way CRUD & Google API Limited Use isolation):** Requests strictly `calendar.events` and `calendar.calendarlist.readonly` scopes (never Gmail, Drive, or Contacts). Refresh tokens are encrypted at rest with **AES-256-GCM**. Per **Google API Limited Use** policy, Google Calendar-synced entries (`source === 'google'`) are strictly excluded from external MCP AI tool responses (`list_calendar_entries`—see [MCP OAuth 2.1 & API Tokens](/developers/api-tokens-and-mcp/)). Built-in **schedule-drift conflict guards** protect auto-tracked blocks—if Google moves or deletes an auto-tracked event, basetime preserves all already-recorded `Time` entries and prompts in the editor before changing future recording. Disconnecting immediately revokes and deletes stored tokens without removing your basetime history (edited imported events keep a local copy).
+- **Microsoft Outlook / 365 (2-way CRUD):** Requests `offline_access`, `Calendars.ReadWrite`, and `User.Read` with compare-and-swap (CAS) refresh-token rotation, **Windows-to-IANA timezone mapping**, and live busy-time conflict checking alongside Google Calendar. Older read-only connections display a one-click **Reconnect for 2-way sync** prompt.
 - **Fail-closed conflict checks:** Connected calendar events appear on **Calendar**, block **Find time** and **Auto-Slot**, and are checked live before showing or confirming public **Booking links** (if an external availability lookup fails, basetime never advertises unchecked slots).
+
+### 1-Click Google Meet, 25 External Guests & Video Controls
+
+- **1-click Google Meet generation:** Toggle **Google Meet** inside the Calendar block editor (or pick **New Google Meet** in Calendar tools) to generate a live Google Meet link through your connected Google Calendar on save—and enable automatic Google Meet creation on confirmed [Booking links](/work-schedule/calendar-sync-and-bookings/#public--paid-booking-links-bookid).
+- **Invite up to 25 external email guests:** Add up to **25** guest email addresses directly in the block editor (or tap the **`+ Invite <email>`** chip to pull in the linked client's contact email in one click).
+- **Smart `Join` / `Copy` popover controls:** Paste any `https://` meeting link (Google Meet `meet.google.com`, Zoom `*.zoom.us`, Microsoft Teams `teams.microsoft.com` / `teams.live.com`, or generic `https://` video URLs) to surface one-click **`Join <provider>`** and **`Copy`** actions inside both Calendar hover popovers and the editor.
 
 ## One-Time `.ics` File Import
 
