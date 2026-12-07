@@ -1,6 +1,6 @@
 ---
 title: Account, Sign-In & Data Export
-description: Manage OAuth sign-in providers, email OTP codes, profile avatar, timezone, 165 default currencies, full JSON backups, weekly digests, and account deletion.
+description: Manage OAuth sign-in providers, email OTP codes, profile avatar, timezone, 165 default currencies, full JSON backups (including when lapsed), weekly digests, data retention, and account deletion.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -30,15 +30,15 @@ Under **Settings → Account → Sign-in & security**, you can authenticate with
 Under **Settings → Account → Privacy & data**:
 
 - **Weekly Monday summary email:** Toggle a concise Monday morning digest summarizing open tasks, unbilled hours, and overdue invoices.
-- **Download JSON export:** Export a complete, portable JSON backup of your clients, projects, tasks, calendar entries, messages, and invoices anytime. *(On team workspaces, workspace-wide JSON exports are restricted to the team leader.)*
+- **Download JSON export:** Export a complete, portable JSON backup of your clients, projects, tasks, calendar entries, messages, and invoices anytime while active. If your 30-day free trial expires, your paid subscription is canceled or refunded, or a renewal payment fails, workspace owners and team leaders can also download a full JSON export directly from `/subscribe`. *(On team workspaces, workspace-wide JSON exports are restricted to the team leader.)*
 
-## Account Deletion & 90-Day Data Retention
+## Data Retention & Account Deletion
 
-Canceling a subscription or letting a free trial expire **never deletes your data immediately**. basetime retains workspace records for **at least 90 days** so you can export a JSON backup or resubscribe without losing client history (with advance notice sent to your account email before any routine cleanup of long-inactive accounts).
+basetime does **not** automatically delete inactive workspaces. Whether a 30-day free trial ends or a paid subscription is canceled or lapses, your workspace data stays safely stored until you return, download a JSON backup, or request permanent deletion.
 
-To request immediate permanent deletion of your account or stored data:
+To request permanent deletion of your account or stored data:
 
-1. Download a backup via **Settings → Account → Privacy & data → Download JSON export**.
+1. Download a backup via **Settings → Account → Privacy & data → Download JSON export** while active—or directly from `/subscribe` if your trial has ended, your plan is canceled/refunded, or a renewal payment has failed.
 2. If you lead a team workspace, transfer ownership first under **Team → Settings & plan** or **Settings → Team** (non-leaders must leave or be removed before deleting an identity).
-3. Cancel any active subscription under **Manage billing**.
+3. Cancel any active subscription under **Settings → Account → Manage billing**.
 4. Email **info@baseti.me** from your registered account email specifying what you would like permanently deleted. *(Certain billing, tax, signed-agreement audit, and statutory withdrawal records must be retained where legally required.)*

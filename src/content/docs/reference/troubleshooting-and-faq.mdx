@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting & FAQ
-description: Quick answers for missing navigation tabs, scheduled blocks not appearing in Reports, locked timesheets or signed estimates, missing currency values, expired 90-day portals, MCP OAuth 2.1 / API errors, and mobile usage.
+description: Quick answers for missing navigation tabs, scheduled blocks not appearing in Reports, locked timesheets or signed estimates, missing currency values, expired 90-day portals, failed renewals and lapsed exports, team seat billing, MCP OAuth 2.1 / API errors, and mobile usage.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -22,6 +22,7 @@ basetime separates **planned schedule items** (`Event` and `Work`) from **worked
 
 - Open the block on **Calendar**: either switch its type to **Time** to log actual hours, or keep it as an **Event**/**Work** block and enable **Auto track** so elapsed hours record automatically.
 - Adding **Auto track** to a block that is already in the past? Confirm the prompt in the editor to record those past elapsed hours.
+- Confirm your workspace has an **active 30-day free trial or paid subscription**—background automatic calendar recording pauses whenever a trial or paid plan is no longer active.
 
 ---
 
@@ -50,6 +51,20 @@ Portal links remain active for **90 days**. When a link expires:
 
 - **Self-service client renewal:** If the client opens an expired link and has an email address on file, the expired page offers a **Request fresh link** button that emails a new 90-day portal URL directly to them.
 - **Leader renewal or rotation:** Inside **Client Hub → Client access**, the workspace leader can click **Renew**, **Replace link** (which immediately revokes older URLs), or **Send portal invite** anytime.
+
+---
+
+### What happens if my trial ends, my plan cancels, or a renewal payment fails?
+
+- **No automatic deletion of inactive workspaces:** basetime does **not** automatically delete inactive workspaces. Whether a 30-day free trial ends or a paid subscription is canceled or lapses, your workspace data stays safely stored until you return, download a JSON backup, or email **info@baseti.me** from your account email to request permanent deletion *(subject to legal-retention requirements for billing, tax, signed-agreement audit, and withdrawal records)*.
+- **Failed renewal recovery:** When a renewal payment fails, workspace access and background automatic calendar recording pause until the payment is settled. Signing in routes the workspace leader directly to `/subscribe`, where clicking **Update payment method** opens the Stripe billing portal *(while active, **Settings → Account → Manage billing** is also available)*.
+- **Downloading a JSON backup when lapsed:** Workspace owners and team leaders with an expired trial, canceled/refunded plan, or failed payment can download a full **JSON export** directly from `/subscribe` (in addition to **Settings → Account → Privacy & data** while active).
+
+---
+
+### Does removing a teammate lower my team seat bill automatically?
+
+No. Removing a teammate under **Team → Members** revokes their access immediately and preserves their historical work **without changing your purchased seat capacity**—freeing the seat for a replacement. To lower your next renewal bill, reduce seats in **Team → Settings & plan**, which schedules the reduction for your next billing cycle with no prorated refund.
 
 ---
 
