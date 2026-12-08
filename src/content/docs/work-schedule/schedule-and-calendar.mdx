@@ -25,7 +25,7 @@ Switch across **Day**, responsive **1–7 Day Week**, and **Month** views (plus 
 | **`Time`** | Recorded actual worked hours (billable or non-billable) | **Yes** — only `Time` entries feed Reports, Team Budgets, and Invoice time import |
 
 - **Temporal split-cards:** Auto-tracked scheduled blocks stay unified on Calendar with live visual progress fills (`recorded`, `passed`, or `mixed`) while in progress, then hand off cleanly to a standalone `Time` entry after completion. Blocks created entirely in the past save automatically as `Time` entries (with retroactive confirmation).
-- **Filtering & duplication:** Filter by client, project, calendar source (`basetime`, `Google Calendar`, `Outlook Calendar`), or entry type (`All`, `Planned work`, `Recorded time`), adjust week spacing, and duplicate entries directly from the block editor.
+- **Filtering & duplication:** Filter by client, project, calendar source (`Basetime`, `Google Calendar`, `Outlook Calendar`), or entry type (`All`, `Planned work`, `Recorded time`), adjust week spacing, and duplicate entries directly from the block editor.
 
 ## Direct Manipulation & 50-Step Undo / Redo
 
@@ -38,7 +38,7 @@ Switch across **Day**, responsive **1–7 Day Week**, and **Month** views (plus 
 
 Open **Find time** in the Calendar toolbar to scan open availability across your chosen duration (`15–120` minutes), date range, working hours, and optional weekends. **Find time** automatically accounts for:
 
-- Existing basetime events, work blocks, and client bookings
+- Existing Basetime events, work blocks, and client bookings
 - Live busy times from connected Google and Microsoft Outlook calendars
 - Your saved personal **Holidays & time off**
 
@@ -63,11 +63,11 @@ Workspace members with rate visibility (`view_rates`) can toggle **Revenue** in 
 
 ## 1-Click Google Meet, 25 Guest Invites & Video Join / Copy
 
-Turn any scheduled consultation, advisory call, or walkthrough into an online meeting without leaving basetime:
+Turn any scheduled consultation, advisory call, or walkthrough into an online meeting without leaving Basetime:
 
 - **1-click Google Meet:** Toggle **Google Meet** inside the block editor—or choose **New Google Meet** in Calendar tools—to generate a live Google Meet link via your connected [Google Calendar](/work-schedule/calendar-sync-and-bookings/) when saving (worked alongside **2-way Microsoft Outlook Calendar sync**; Google Calendar-synced entries `source === 'google'` are excluded from MCP `list_calendar_entries` per Google API Limited Use policy).
 - **Up to 25 external email guests:** Add up to **25** guest email addresses directly in the editor, or click the **`+ Invite <email>`** chip to pull in the linked client's contact email in one tap.
-- **Smart video link detection (`Join` & `Copy`):** Paste any `https://` video link into a block's location field—basetime automatically recognizes `meet.google.com` (**Google Meet**), `zoom.us` / `*.zoom.us` (**Zoom**), `teams.microsoft.com` / `teams.live.com` (**Microsoft Teams**), or generic `https://` meeting URLs (**Video call**) and adds one-click **`Join <provider>`** and **`Copy`** actions on hover popovers and inside the editor.
+- **Smart video link detection (`Join` & `Copy`):** Paste any `https://` video link into a block's location field—Basetime automatically recognizes `meet.google.com` (**Google Meet**), `zoom.us` / `*.zoom.us` (**Zoom**), `teams.microsoft.com` / `teams.live.com` (**Microsoft Teams**), or generic `https://` meeting URLs (**Video call**) and adds one-click **`Join <provider>`** and **`Copy`** actions on hover popovers and inside the editor.
 
 ## Personal Recurring Holidays & Time Off
 

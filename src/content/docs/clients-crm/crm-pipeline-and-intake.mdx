@@ -1,12 +1,12 @@
 ---
 title: CRM Pipeline & Intake Forms
-description: Track prospects across basetime's 5-stage opportunity pipeline, capture leads with rate-limited public intake forms and duplicate-safe quarantine, and convert won deals into active clients.
+description: Track prospects across Basetime's 5-stage opportunity pipeline, capture leads with rate-limited public intake forms and duplicate-safe quarantine, and convert won deals into active clients.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 import ScreenFrame from '../../../components/ScreenFrame.astro';
 
-basetime integrates lead capture and opportunity tracking directly into **Work → Clients**, switching cleanly between three views—**Directory**, **Pipeline**, and **Intake**—so inbound inquiries flow straight into projects, schedules, estimates, contracts, and invoices without copying data between apps.
+Basetime integrates lead capture and opportunity tracking directly into **Work → Clients**, switching cleanly between three views—**Directory**, **Pipeline**, and **Intake**—so inbound inquiries flow straight into projects, schedules, estimates, contracts, and invoices without copying data between apps.
 
 <ScreenFrame
   src="/screens/pipeline.webp"
@@ -57,7 +57,7 @@ Create up to **50 public intake forms** per workspace under **Work → Clients �
 
 ## Duplicate-Safe Quarantine (`Needs review`)
 
-When someone submits an intake form using an email address that already belongs to an existing **`active`**, **`past`**, or previously converted client (checking both primary and secondary stakeholder contact emails), basetime prevents accidental duplicate lead creation or silent overwrites:
+When someone submits an intake form using an email address that already belongs to an existing **`active`**, **`past`**, or previously converted client (checking both primary and secondary stakeholder contact emails), Basetime prevents accidental duplicate lead creation or silent overwrites:
 
 - The submission enters a quarantined **`Needs review`** queue inside **Clients → Intake**, flagging the suggested matching client.
 - Team members with **Communicate with clients** permission (or the team leader) open the review drawer to inspect the answers and choose one of three resolution actions:
@@ -66,5 +66,5 @@ When someone submits an intake form using an email address that already belongs 
   3. **Dismiss (`dismiss`)** — Closes out spam, test, or duplicate inquiries without cluttering your client directory.
 
 <Aside type="note" title="Lightweight CRM by design">
-  basetime's CRM is intentionally focused on client-work pipelines. It does **not** include a visual multi-step workflow or automation builder, two-way Gmail/IMAP inbox synchronization, mass email marketing drip campaigns, or probability-weighted revenue forecasting. For automated integrations when leads or deals change, see [Outbound Webhooks & HMAC](/developers/webhooks/) and [MCP OAuth 2.1 & API Tokens](/developers/api-tokens-and-mcp/), and for email thread replies directly into client timelines, see [Custom Domains & Reply-by-Email](/clients-crm/custom-domains-and-reply-by-email/).
+  Basetime's CRM is intentionally focused on client-work pipelines. It does **not** include a visual multi-step workflow or automation builder, two-way Gmail/IMAP inbox synchronization, mass email marketing drip campaigns, or probability-weighted revenue forecasting. For automated integrations when leads or deals change, see [Outbound Webhooks & HMAC](/developers/webhooks/) and [MCP OAuth 2.1 & API Tokens](/developers/api-tokens-and-mcp/), and for email thread replies directly into client timelines, see [Custom Domains & Reply-by-Email](/clients-crm/custom-domains-and-reply-by-email/).
 </Aside>

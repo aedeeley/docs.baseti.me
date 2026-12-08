@@ -32,17 +32,17 @@ On any **active paid plan** (custom domains are unavailable on the 30-day cardle
 
 ### Automatic URL Rewriting
 
-As soon as your custom domain reaches **`active`**, basetime automatically rewrites newly generated public links across three client-facing surfaces (such as `https://portal.yourbrand.com/...`):
+As soon as your custom domain reaches **`active`**, Basetime automatically rewrites newly generated public links across three client-facing surfaces (such as `https://portal.yourbrand.com/...`):
 
 - **90-Day Client Portals:** `/client-portal/[token]` (including portal form requests and deliverable reviews)
 - **Public Documents & Sign-Pay-Book Rail:** `/d/[token]` (estimates, contracts, invoices, plus embedded Sign-Pay-Book kickoff booking requests via `/api/bookings/public/[id]`)
 - **Published Shared Read-Only Reports:** `/reports/shared/[token]`
 
-Pair your custom subdomain with the **White-Label Client Portal** add-on (**+$19/mo** or **+$180/yr**) to display your own logo, brand name, tagline, and WCAG-AA-clamped accent color, override root basetime favicons with your custom logo (or a neutral blank icon when no logo is set), and hide basetime footers across portals, PDFs, booking links, and emails. See [White-Label Client Branding](/teams-customization/white-label-branding/).
+Pair your custom subdomain with the **White-Label Client Portal** add-on (**+$19/mo** or **+$180/yr**) to display your own logo, brand name, tagline, and WCAG-AA-clamped accent color, override root Basetime favicons with your custom logo (or a neutral blank icon when no logo is set), and hide Basetime footers across portals, PDFs, booking links, and emails. See [White-Label Client Branding](/teams-customization/white-label-branding/).
 
 ### Strict Edge Isolation & Security
 
-basetime isolates custom portal domains at the request proxy and API layers so client-facing subdomains never expose internal workspace tools, session cookies, or cross-tenant records:
+Basetime isolates custom portal domains at the request proxy and API layers so client-facing subdomains never expose internal workspace tools, session cookies, or cross-tenant records:
 
 - **Allowlisted public paths & `/robots.txt` only:** Custom portal domains serve only public portals (`/client-portal/[token]`), public documents (`/d/[token]`), shared reports (`/reports/shared/[token]`), embedded Sign-Pay-Book kickoff booking requests (`/api/bookings/public/[id]`), public document/portal/deliverable/form actions (`/api/invoicing/public/...`, `/api/deliverables/portal/[token]`, `/api/client-forms/portal/...`), branding assets, and **`/robots.txt`** (returning **`Disallow: /`** so search engines never index custom portal subdomains).
 - **`404` on all internal workspace & auth routes:** Every non-portal, workspace, and authentication route—including `/login`, `/signup`, `/today`, `/invoices`, `/team`, and internal APIs—returns **`404`** on custom domains with `Cache-Control: private, no-store`, `Referrer-Policy: no-referrer`, and `X-Robots-Tag: noindex, nofollow`.
@@ -66,14 +66,14 @@ Open **Messages** (`/messages`) and select the **Clients** tab (solo workspaces 
 ### How HMAC-Signed Reply-by-Email Works
 
 1. **Outbound `Reply-To` embedding:** Every outbound client message email sent from Client Hub, Client Inbox, or Friday Client Pulse sets an HMAC-SHA256 signed address (`reply+<token>@<inbound-domain>`) alongside standard **RFC 5322 threading headers** (`Message-ID`, `In-Reply-To`, `References`) so replies stay grouped in the client's email thread.
-2. **Inbound verification & loop protection:** When a client replies from Gmail, Outlook, Apple Mail, or any email client, basetime validates the webhook signature and replay window, verifies the HMAC `+token` against an active portal link, and confirms the `From` address matches the client's **primary or secondary stakeholder contact emails**.
+2. **Inbound verification & loop protection:** When a client replies from Gmail, Outlook, Apple Mail, or any email client, Basetime validates the webhook signature and replay window, verifies the HMAC `+token` against an active portal link, and confirms the `From` address matches the client's **primary or secondary stakeholder contact emails**.
 3. **Auto-responder rejection & quote cleanup:** Out-of-office auto-replies (`Auto-Submitted`, `Precedence`, `X-Autoreply`, `X-Autorespond`), bounce senders (`noreply`, `mailer-daemon`, `postmaster`), and self-loops are ignored automatically. Quoted thread history (`On ... wrote:`, `-----Original Message-----`, Outlook `From:/Sent:` headers, `>` quoted lines) and `-- ` email signatures are stripped cleanly, keeping plain text up to **`8,000` characters**.
 4. **Timeline & Inbox delivery:** The cleaned reply posts straight to the **360&deg; Client Hub** conversation timeline and **Client Inbox**, flagging the thread under **`Needs reply`** and notifying the workspace in real time.
 
 <Aside type="caution" title="Reply-by-Email scope and attachments">
-  Inbound email replies are **text-only** (up to `8,000` characters)—**email attachments are not imported** from email replies. When clients need to send spreadsheets, photos, PDFs, or source files, direct them to their **Client Portal Conversation**, where they can attach up to **5 files × 25 MB** directly. Additionally, Reply-by-Email only captures replies sent to basetime's signed thread addresses; it is **not** a full two-way Gmail or IMAP mailbox sync.
+  Inbound email replies are **text-only** (up to `8,000` characters)—**email attachments are not imported** from email replies. When clients need to send spreadsheets, photos, PDFs, or source files, direct them to their **Client Portal Conversation**, where they can attach up to **5 files × 25 MB** directly. Additionally, Reply-by-Email only captures replies sent to Basetime's signed thread addresses; it is **not** a full two-way Gmail or IMAP mailbox sync.
 </Aside>
 
 <Aside type="tip" title="Need DNS, SSL, or Reply-by-Email support?">
-  Open **Help & FAQ → Submit support ticket** (`/help?view=support`) inside basetime, select **Integrations & API**, and choose **`custom-domain`** (*Custom portal domain (DNS / SSL)* for `CNAME` to `portal.baseti.me` and `TXT` SSL verification) or **`reply-by-email`** (*Reply-by-Email* for inbound threading and sender matching).
+  Open **Help & FAQ → Submit support ticket** (`/help?view=support`) inside Basetime, select **Integrations & API**, and choose **`custom-domain`** (*Custom portal domain (DNS / SSL)* for `CNAME` to `portal.baseti.me` and `TXT` SSL verification) or **`reply-by-email`** (*Reply-by-Email* for inbound threading and sender matching).
 </Aside>

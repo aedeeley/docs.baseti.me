@@ -1,0 +1,113 @@
+---
+title: QuickBooks Online Sync
+description: Connect a US QuickBooks Online company via Intuit OAuth 2.0 for one-way USD sync of Customers, issued Estimates, issued Invoices, and Payments — with dry-run preview, collection-hold protection, and post-cancellation recovery.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+**QuickBooks Online Sync** is an optional one-way accounting integration (**`Basetime → QuickBooks Online`**) that keeps your US QuickBooks Online books aligned with your issued estimates, issued invoices, customers, and collected payments—while your existing Stripe, PayPal, and manual payment workflows continue collecting money inside Basetime.
+
+## Availability, Scope & Permissions
+
+- **Included on active paid subscriptions:** Available on paid workspaces (**$19/month** or **$180/year**, **+$9/seat/month** or **+$84/seat/year**) with **zero tier gates**. QuickBooks Online Sync is not available during the 30-day cardless free trial.
+- **US companies & USD documents only:** Connects to **US QuickBooks Online companies** with **USD** as their home currency and exports **USD** documents and payments only.
+- **Tax rules:** Supports non-taxable documents or documents using a **single tax-exclusive tax rate** that matches a selected QuickBooks sales-tax code. Multi-rate or **tax-inclusive** documents require accounting review before syncing.
+- **Who can configure sync:** Solo workspace owners, **Team Leaders**, or team members holding **both** **`manage_integrations`** and **`manage_invoices`** permissions.
+
+## What Syncs vs. What Stays in Basetime
+
+QuickBooks Online Sync is strictly a **one-way push (`Basetime → QuickBooks Online`)**:
+
+| Record | Direction & Behavior | Notes |
+| :--- | :--- | :--- |
+| **Customers** | **One-way push** | Match an existing active USD QuickBooks customer in settings to prevent duplicates; unmatched customers are created automatically on export with a `[Basetime …]` reference marker. |
+| **Issued Estimates** | **One-way push** | Only issued estimates sync (drafts never sync). Status maps to QuickBooks (`Pending`, `Accepted`, `Rejected`, `Closed`), and invoices converted from a synced estimate link back via `LinkedTxn`. |
+| **Issued Invoices** | **One-way push** | Only issued invoices sync (drafts never sync). QuickBooks online payment links (card, ACH, PayPal) are disabled on exported invoices so Basetime remains your sole checkout surface. Voiding a synced invoice voids it in QuickBooks. |
+| **Payments** | **One-way push** | Stripe, PayPal, and manually recorded payments map to separate QuickBooks **Bank** or **Other Current Asset** deposit/clearing accounts. Reversing a synced payment voids it in QuickBooks unless it is already part of a QuickBooks Deposit (in which case an accountant must handle the reversal). Refunds and disputes export gross receipts and flag for accounting review. |
+| **Expenses** | **Not synced** | **Expenses stay in Basetime.** Continue logging business overhead and billable project expenses with **25 MB** R2 receipts under **Billing → Expenses**, and export them via **Expenses CSV** or the **Annual Tax-Ready CSV** in [Live Reports](/billing-reports/reports-and-exports/). |
+
+## Connecting & Mapping QuickBooks Online
+
+<Steps>
+
+1. **Authorize via Intuit OAuth 2.0**
+
+   Open **Settings → Billing** (`/invoices/settings`) and scroll to **Accounting → QuickBooks Online**. Click **Connect QuickBooks** and authorize your US QuickBooks Online company through Intuit OAuth 2.0.
+   - During the OAuth handshake, Basetime uses a temporary `basetime_quickbooks_oauth` cookie to verify state.
+   - Once connected, Intuit OAuth tokens are encrypted at rest using **AES-256-GCM** and never exposed to browser clients.
+
+2. **Configure accounting mappings**
+
+   Expand **Sync settings and customer matching** (click **Load accounting choices** if your QuickBooks chart of accounts has not loaded yet) and configure:
+   - **Service item / income account:** Pick an active QuickBooks **Service** item connected to an active **Income** or **Other Income** account.
+   - **Deposit / clearing accounts:** Select an active QuickBooks **Bank** or **Other Current Asset** account for each payment source:
+     - **Stripe payments**
+     - **PayPal payments**
+     - **Manually recorded payments**
+   - **Sales tax mapping (optional):** Leave blank if you only sync non-taxable documents. For taxable documents, expand **Sales tax mapping**, choose an active QuickBooks sales-tax code (**QuickBooks tax code**), and enter the exact **Matching tax rate (%)** for that single tax-exclusive rate (sales tax must also be enabled in your QuickBooks company preferences).
+
+3. **Match existing QuickBooks customers (optional)**
+
+   Under **Match an existing customer**, pair any Basetime customer with an existing active USD QuickBooks customer and click **Match customer**. Any customer without a pre-existing match is created automatically when their first document exports.
+
+4. **Enable automatic sync**
+
+   Check **Automatically sync new billing activity** and click **Save sync settings**. Automatic sync applies to **newly issued** documents going forward—older issued records are never exported without your explicit review.
+
+</Steps>
+
+<Aside type="note">
+  **Disconnecting & reconnecting:** Clicking **Disconnect** stops new exports and automatic enrollment while keeping your existing QuickBooks records and Basetime accounting history intact. When reconnecting later, you must reconnect the **original QuickBooks company**—existing accounting history cannot be moved to a different QuickBooks company.
+</Aside>
+
+## Dry-Run Historical Export & Linking Older Records
+
+If you already issued estimates or invoices in Basetime before enabling QuickBooks Online Sync, expand **Export older documents** in **Settings → Billing** (`/invoices/settings`):
+
+1. Click **Review older documents** to inspect prior issued documents and see upfront eligibility notes (for example, already enrolled, voided, non-USD, tax-inclusive, multi-rate tax, or inside a closed QuickBooks accounting period).
+2. **Already entered in QuickBooks?** Paste the existing QuickBooks record ID under **Already in QuickBooks? Enter its record ID** and click **Link existing record**. Basetime verifies customer matching, document totals, line items, and invoice balance before linking—never duplicating a manual entry silently.
+3. **Run a dry-run eligibility preview:** Select between **1 and 25** eligible documents and click **Preview selected exports**. Basetime checks each selected document against live QuickBooks data—including duplicate **`DocNumber`** collisions—and shows whether each record is **Ready to export** or needs review.
+4. Click **Export reviewed documents** to enroll the reviewed batch (including each selected invoice's payment history) into the background sync queue.
+
+<Aside type="tip">
+  A new payment recorded on an older, **unselected** invoice will not start a QuickBooks sync automatically—review and enroll that invoice first if you want it tracked in QuickBooks.
+</Aside>
+
+## Automated Queue, Webhook Reconciliation & `collection_hold`
+
+Once enabled, Basetime keeps enrolled records synchronized safely through three layers:
+
+1. **1-minute background queue:** A `pg_cron`-driven worker claims queued accounting jobs every minute, exports customers, documents, and payments idempotently, and verifies totals and line-item parity against QuickBooks responses.
+2. **Inbound Intuit webhooks (`intuit-signature`):** QuickBooks change notifications are verified cryptographically before inspecting affected synced customers, estimates, invoices, and payments (including newly created external payments applied to a synced invoice in QuickBooks).
+3. **Daily reconciliation:** Enrolled records are periodically re-checked against QuickBooks to catch drift even if a webhook was missed.
+
+### What Triggers a `collection_hold`
+
+To protect your customers from double-paying or receiving conflicting invoices, Basetime flags a document **Needs attention** and places a **`collection_hold`** whenever reconciliation detects a conflict, such as:
+
+- An **external edit** to a synced invoice, estimate, or payment directly inside QuickBooks.
+- A **deleted** QuickBooks record or unexpected **balance/parity mismatch** (for example, an external credit memo or unlinked payment recorded in QuickBooks).
+- A **closed QuickBooks accounting period** (`BookCloseDate` on or after the transaction date).
+- A **refund or dispute** recorded in Basetime that needs a corresponding accounting adjustment in QuickBooks.
+
+While a `collection_hold` is active on an invoice:
+- **New online checkout sessions and automated payment reminders are paused.**
+- **Payments already processing can still complete** through normal payment reconciliation.
+
+## Resolving Issues & Post-Cancellation Recovery
+
+Open **Needs attention** inside **Settings → Billing** (`/invoices/settings`) or go directly to **`/integrations/quickbooks/recovery`** (**Review your accounting sync**):
+
+- **Retry sync:** Re-queues the document after fixing a temporary error, reconnecting OAuth, or completing a missing customer mapping.
+- **Handled in QuickBooks:** After correcting the QuickBooks record (or recording a refund/dispute adjustment in QuickBooks), enter a required **Review note** describing what you handled and click **Handled in QuickBooks**. Basetime re-verifies document parity, invoice balance, unchanged payments, and ensures no payment attempts are actively processing before clearing the `collection_hold` and retrying sync.
+- **Link a payment already in QuickBooks:** If a client paid outside Basetime and the payment was recorded directly in QuickBooks, expand **Link a payment already in QuickBooks**, enter the **QuickBooks payment ID** and a **Review note**, and click **Verify and link payment**. Basetime verifies it is a single USD payment fully applied to that exact invoice and links (or adopts) it once without double-counting.
+
+<Aside type="caution">
+  **Access after a subscription ends:** **`/integrations/quickbooks/recovery`** remains accessible even if your Basetime billing subscription has ended—so you can always reconnect QuickBooks, retry, and resolve previously enrolled records. Setting up a new QuickBooks sync or exporting older documents requires an active paid subscription.
+</Aside>
+
+## Related Guides
+
+- [Invoicing, Retainers & Expenses](/billing-reports/invoicing-and-expenses/) — Invoices, recurring billing, and receipt-backed expenses (kept in Basetime).
+- [Payments, Stripe & PayPal](/billing-reports/payments/) — Stripe Connect, PayPal invoice links, and manually recorded payments.
+- [Live Reports, Exports & Sharing](/billing-reports/reports-and-exports/) — Annual Tax-Ready CSV export for expenses, collected revenue, and tax summaries.

@@ -5,7 +5,7 @@ description: Draft standalone contracts from 12 built-in Contract Templates acro
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 
-basetime brings standalone legal agreements, dual countersignatures, and post-signature client onboarding together so clients move from signing to kickoff without manual handoffs.
+Basetime brings standalone legal agreements, dual countersignatures, and post-signature client onboarding together so clients move from signing to kickoff without manual handoffs.
 
 ## Standalone Contracts (`/invoices/contracts`)
 
@@ -49,7 +49,7 @@ Insert individual sections from **Clause library** inside both **Contracts** and
 
 ### Automatic Merge Variables & Unresolved `[Placeholder]` Guard
 
-- **Automatic party, date & currency substitution:** Whenever you apply a Contract Template or insert a Clause, basetime resolves `{{business_name}}`, `{{business_email}}`, `{{business_address}}`, `{{client_name}}`, `{{contact_name}}`, `{{client_email}}`, `{{client_address}}`, `{{project_title}}`, `{{effective_date}}`, `{{date}}`, and `{{currency}}` directly from your draft's business profile, selected client, title, issue date, and currency. Blank values fall back cleanly to readable bracketed labels (such as `[Provider / Business Name]`, `[Client Name]`, or `[Effective Date]`) so agreements never render raw `{{...}}` braces.
+- **Automatic party, date & currency substitution:** Whenever you apply a Contract Template or insert a Clause, Basetime resolves `{{business_name}}`, `{{business_email}}`, `{{business_address}}`, `{{client_name}}`, `{{contact_name}}`, `{{client_email}}`, `{{client_address}}`, `{{project_title}}`, `{{effective_date}}`, `{{date}}`, and `{{currency}}` directly from your draft's business profile, selected client, title, issue date, and currency. Blank values fall back cleanly to readable bracketed labels (such as `[Provider / Business Name]`, `[Client Name]`, or `[Effective Date]`) so agreements never render raw `{{...}}` braces.
 - **Pre-send amber warning banner & send confirmation guard:** While any **Contract** or **Estimate** remains in draft, the editor scans terms in real time for remaining bracketed (`[...]`) or unreplaced (`{{...}}`) placeholders (such as `[State / Jurisdiction]`, fee amounts, or target dates). If any remain, a non-blocking **amber warning banner** lists the unresolved tokens right above or alongside your terms, and clicking to send opens a confirmation prompt (**Review terms** / **Continue anyway**) so unedited placeholders are never sent by accident.
 
 <Aside type="caution" title="Informational starter templates — not legal advice">
@@ -60,9 +60,9 @@ Insert individual sections from **Clause library** inside both **Contracts** and
 
 Both **Contracts** (via **Require my countersignature**) and **Estimates** support optional **Dual Provider Countersignature**:
 
-1. **Sign at issuance or after the client signs:** Countersign before sending so the client sees your signature on the issued document, or let the client verify and sign first (the agreement displays **Awaiting countersignature**) and click **Countersign now** inside basetime with your legal name, email, and optional title.
+1. **Sign at issuance or after the client signs:** Countersign before sending so the client sees your signature on the issued document, or let the client verify and sign first (the agreement displays **Awaiting countersignature**) and click **Countersign now** inside Basetime with your legal name, email, and optional title.
 2. **Client OTP verification & SHA-256 lock:** Clients review the contract in their browser, confirm electronic signature consent, and verify their identity with the same **6-digit email OTP** workflow (`10-minute` expiry, `5` incorrect attempts, `60-second` resend cooldown, `5` codes per agreement per hour) documented in [Estimates & Verified E-Signatures](/billing-reports/estimates-and-esignatures/).
-3. **Executed audit certificate:** Once both required signatures are recorded, basetime generates a dual-signature **SHA-256 PDF audit certificate** capturing both parties' timestamps, verified client email OTP evidence, provider countersigner details, consent version, and canonical snapshot hash—and moves the agreement to **`Executed`** (contracts) or **`Signed & approved`** (estimates).
+3. **Executed audit certificate:** Once both required signatures are recorded, Basetime generates a dual-signature **SHA-256 PDF audit certificate** capturing both parties' timestamps, verified client email OTP evidence, provider countersigner details, consent version, and canonical snapshot hash—and moves the agreement to **`Executed`** (contracts) or **`Signed & approved`** (estimates).
 
 ## 4-Step Sign-Pay-Book Client Onboarding Rail (`/d/[token]`)
 
@@ -72,7 +72,7 @@ Instead of making a newly signed client wait days for a deposit invoice, trade e
 - **Project template:** Choose a built-in template (*Marketing Website Launch*, *Brand Identity Sprint*, *Monthly Maintenance Retainer*) or any saved custom Project Template so the project, tasks, and checklists spawn automatically upon signature.
 - **Open client portal on completion:** Enable **Open client portal on completion** so your client receives a direct portal button as soon as onboarding steps are ready.
 
-*(Ensure a saved client is selected on the estimate so basetime can spawn the project and provision the client's 90-day portal automatically.)*
+*(Ensure a saved client is selected on the estimate so Basetime can spawn the project and provision the client's 90-day portal automatically.)*
 
 When your client opens `/d/[token]`, they walk through one continuous 4-step checklist:
 
@@ -84,7 +84,7 @@ When your client opens `/d/[token]`, they walk through one continuous 4-step che
 
 2. **Pay Deposit / Initial Invoice**
 
-   basetime issues the first scheduled invoice in the same transaction as signature. The client clicks **Pay** right inside the rail to pay via inline **Stripe Checkout** (or clicks your pasted **Open PayPal invoice** link). If an ACH/bank payment is still clearing, the step displays a settlement notice automatically.
+   Basetime issues the first scheduled invoice in the same transaction as signature. The client clicks **Pay** right inside the rail to pay via inline **Stripe Checkout** (or clicks your pasted **Open PayPal invoice** link). If an ACH/bank payment is still clearing, the step displays a settlement notice automatically.
 
 3. **Book Kickoff Call**
 
@@ -92,7 +92,7 @@ When your client opens `/d/[token]`, they walk through one continuous 4-step che
 
 4. **Enter Client Portal**
 
-   basetime spawns the project, tasks, and checklists from your selected Project Template and auto-provisions a passwordless **90-day Client Portal** (hosted on your **Custom Portal Domain**, such as `portal.yourcompany.com`, if configured). The client clicks **Enter client portal** to view shared tasks, requests, deliverables, and conversations immediately. See [90-Day Client Portals](/clients-crm/client-portals/) and [Custom Domains & Reply-by-Email](/clients-crm/custom-domains-and-reply-by-email/).
+   Basetime spawns the project, tasks, and checklists from your selected Project Template and auto-provisions a passwordless **90-day Client Portal** (hosted on your **Custom Portal Domain**, such as `portal.yourcompany.com`, if configured). The client clicks **Enter client portal** to view shared tasks, requests, deliverables, and conversations immediately. See [90-Day Client Portals](/clients-crm/client-portals/) and [Custom Domains & Reply-by-Email](/clients-crm/custom-domains-and-reply-by-email/).
 
 </Steps>
 

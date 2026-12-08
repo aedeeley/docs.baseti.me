@@ -1,11 +1,11 @@
 ---
 title: MCP OAuth 2.1 & API Tokens
-description: Connect Claude, ChatGPT, Claude Code, Cursor, VS Code, Zapier, Make, n8n, and scripts to basetime MCP Server v1.2.0 (https://app.baseti.me/api/mcp) over Streamable HTTP JSON-RPC 2.0 using OAuth 2.1 + PKCE + DCR or scoped bt_* tokens across 25 safety-annotated tools and 4 prompt playbooks.
+description: Connect Claude, ChatGPT, Claude Code, Cursor, VS Code, Zapier, Make, n8n, and scripts to Basetime MCP Server v1.2.0 (https://app.baseti.me/api/mcp) over Streamable HTTP JSON-RPC 2.0 using OAuth 2.1 + PKCE + DCR or scoped bt_* tokens across 25 safety-annotated tools and 4 prompt playbooks.
 ---
 
 import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
-basetime provides **MCP Server v1.2.0**, a stateless **Model Context Protocol (MCP)** endpoint over Streamable HTTP JSON-RPC 2.0 at `https://app.baseti.me/api/mcp` with two authentication methods:
+Basetime provides **MCP Server v1.2.0**, a stateless **Model Context Protocol (MCP)** endpoint over Streamable HTTP JSON-RPC 2.0 at `https://app.baseti.me/api/mcp` with two authentication methods:
 
 - **One-click OAuth 2.1 + PKCE (`S256`) + Dynamic Client Registration (DCR)** — Connect **Claude** (Web & Desktop) and **ChatGPT** using a custom MCP connector URL with automatic RFC 9728 discovery and interactive workspace consent.
 - **Scoped `bt_*` API tokens** — Authenticate **Claude Code**, **Cursor**, **VS Code**, **Zapier**, **Make**, **n8n**, and custom scripts with SHA-256 hashed `read` and/or `write` bearer tokens.
@@ -33,17 +33,17 @@ basetime provides **MCP Server v1.2.0**, a stateless **Model Context Protocol (M
 
 ## Connecting with OAuth 2.1 (Claude & ChatGPT)
 
-basetime supports **one-click OAuth 2.1 custom MCP connector authentication** for **Claude** (Web & Desktop) and **ChatGPT**—add `https://app.baseti.me/api/mcp` directly as a custom connector URL without manually creating client IDs, secrets, or `bt_*` tokens.
+Basetime supports **one-click OAuth 2.1 custom MCP connector authentication** for **Claude** (Web & Desktop) and **ChatGPT**—add `https://app.baseti.me/api/mcp` directly as a custom connector URL without manually creating client IDs, secrets, or `bt_*` tokens.
 
 <Steps>
 
 1. **Add `https://app.baseti.me/api/mcp` as a custom MCP connector**
 
-   In **Claude** (Web or Desktop) or **ChatGPT**, add `https://app.baseti.me/api/mcp` as a custom MCP connector URL. Your client discovers basetime's authorization server automatically via RFC 9728 (`/.well-known/oauth-protected-resource`) and registers itself via Dynamic Client Registration (DCR).
+   In **Claude** (Web or Desktop) or **ChatGPT**, add `https://app.baseti.me/api/mcp` as a custom MCP connector URL. Your client discovers Basetime's authorization server automatically via RFC 9728 (`/.well-known/oauth-protected-resource`) and registers itself via Dynamic Client Registration (DCR).
 
 2. **Sign in and approve consent**
 
-   Sign in to your basetime workspace when prompted and approve requested access on `https://app.baseti.me/oauth/consent` (requires an **active paid subscription**; unavailable during the cardless 30-day free trial).
+   Sign in to your Basetime workspace when prompted and approve requested access on `https://app.baseti.me/oauth/consent` (requires an **active paid subscription**; unavailable during the cardless 30-day free trial).
 
 3. **Manage or revoke connected AI apps anytime**
 
@@ -72,7 +72,7 @@ Use scoped `bt_*` API tokens for **Claude Code**, **Cursor**, **VS Code**, **Zap
 
 3. **Save the `bt_*` token immediately**
 
-   basetime stores only a **SHA-256 hash** of the token and a 12-character prefix (`token_prefix`), updating `last_used_at` at most once every 5 minutes. The full `bt_...` secret is displayed only once at creation. Revoke any token anytime under **Settings → Integrations → Webhooks & API**—even if a subscription later lapses.
+   Basetime stores only a **SHA-256 hash** of the token and a 12-character prefix (`token_prefix`), updating `last_used_at` at most once every 5 minutes. The full `bt_...` secret is displayed only once at creation. Revoke any token anytime under **Settings → Integrations → Webhooks & API**—even if a subscription later lapses.
 
 </Steps>
 
@@ -156,7 +156,7 @@ MCP Server v1.2.0 exposes **4 built-in AI Prompt Playbooks** discoverable via `p
 Mutating MCP tools (including `create_task`, `update_task` when completing a task, `complete_task`, `start_timer`, `stop_timer`, `log_time`, `create_client`, `update_client`, `create_opportunity`, and `update_opportunity_stage`) emit corresponding workspace [outbound webhooks](/developers/webhooks/) with `"source": "mcp"` inside `data` whether called via OAuth 2.1 or `bt_*` API tokens.
 
 <Aside type="tip">
-  If an automation consumes basetime webhooks and also calls `/api/mcp`, inspect `data.source === "mcp"` in incoming payloads to avoid infinite feedback loops.
+  If an automation consumes Basetime webhooks and also calls `/api/mcp`, inspect `data.source === "mcp"` in incoming payloads to avoid infinite feedback loops.
 </Aside>
 
 ## Quick Test & Client Configuration

@@ -5,7 +5,7 @@ description: Share passwordless 90-day client portals on standard or custom doma
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 
-**Client Portals** give your clients—whether a homeowner reviewing architectural plans, a business owner checking monthly accounting close deliverables, or an operations director approving a consulting roadmap—one passwordless place to view shared progress, answer requests, sign documents, approve deliverables, and pay invoices without creating a basetime account.
+**Client Portals** give your clients—whether a homeowner reviewing architectural plans, a business owner checking monthly accounting close deliverables, or an operations director approving a consulting roadmap—one passwordless place to view shared progress, answer requests, sign documents, approve deliverables, and pay invoices without creating a Basetime account.
 
 ## How 90-Day Portal Links & Self-Service Renewal Work
 
@@ -15,7 +15,7 @@ Every generated portal link (`/client-portal/[token]`) uses a cryptographic opaq
 - **Send portal invite:** Email the link directly to your client with optional [White-Label Client Branding](/teams-customization/white-label-branding/).
 - **Preview client view:** Inspect the exact client-facing portal before sharing.
 - **Renew, Replace, or Disable:** Extend access for another 90 days, rotate the link (immediately invalidating older links and previously emailed URLs), or disable portal access altogether.
-- **Self-service `Send me a fresh link`:** When a portal link has already expired or is within **24 hours or less** of expiring, opening the portal page lets the client click **`Send me a fresh link`**. Enforcing a **60-second per-IP cooldown**, basetime rotates the portal token and emails a fresh 90-day link to the client's address on file.
+- **Self-service `Send me a fresh link`:** When a portal link has already expired or is within **24 hours or less** of expiring, opening the portal page lets the client click **`Send me a fresh link`**. Enforcing a **60-second per-IP cooldown**, Basetime rotates the portal token and emails a fresh 90-day link to the client's address on file.
 
 <Aside type="note">
   Portal routes (`/client-portal/[token]`) and public document routes (`/d/[token]`) send strict `Cache-Control: private, no-store`, `Referrer-Policy: no-referrer`, and `X-Robots-Tag: noindex, nofollow, noarchive` headers so search engines never index client links and third-party sites never receive bearer tokens in `Referer` headers.
@@ -60,7 +60,7 @@ Structured **Client Requests** keep kickoff questionnaires, material selections,
 
 ## Strict Portal Privacy Boundary
 
-basetime enforces strict column-level and server-side filtering so internal CRM and operational data never leaks into a client portal:
+Basetime enforces strict column-level and server-side filtering so internal CRM and operational data never leaks into a client portal:
 
 | Visible in Client Portal | Always Hidden / Private |
 | :--- | :--- |

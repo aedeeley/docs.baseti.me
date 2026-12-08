@@ -7,6 +7,12 @@ import { Aside } from '@astrojs/starlight/components';
 
 Quick solutions to the most common workspace, billing, team, and integration questions.
 
+### What is Basetime?
+
+Basetime is a single, calm workspace for running a client-based business—from first inquiry and signed contract to scheduled work, client portals, and paid invoices. Built for solo operators and growing teams, it connects every step so your leads, calendar, hours, and billing stay in sync without retyping.
+
+---
+
 ### Why don't I see Billing, Budgets, or Team sub-links in my navigation?
 
 Navigation visibility reflects your active workspace state and role permissions:
@@ -19,7 +25,7 @@ Navigation visibility reflects your active workspace state and role permissions:
 
 ### Why isn't a scheduled meeting or work block showing up in Reports or Invoice time import?
 
-basetime separates **planned schedule items** (`Event` and `Work`) from **worked time** (**`Time`**) so future meetings or canceled blocks never inflate client bills:
+Basetime separates **planned schedule items** (`Event` and `Work`) from **worked time** (**`Time`**) so future meetings or canceled blocks never inflate client bills:
 
 - Open the block on **Calendar**: either switch its type to **Time** to log actual hours, or enable **Auto track** on an **Event**/**Work** block so elapsed hours record automatically.
 - Adding **Auto track** to a block already in the past? Confirm the prompt in the editor to record past elapsed hours.
@@ -29,7 +35,7 @@ basetime separates **planned schedule items** (`Event` and `Work`) from **worked
 
 ### Why is a time entry, contract, estimate, or invoice locked from editing?
 
-basetime locks records intentionally to protect payroll and agreement integrity:
+Basetime locks records intentionally to protect payroll and agreement integrity:
 
 - **Submitted or approved team timesheet:** Time entries inside a submitted or approved Monday–Sunday week lock in PostgreSQL. Approvers can return unapproved submissions; **only the Team Leader** can reopen an already-approved week under **Team → Timesheets** (with a required reason note).
 - **Signed contracts, estimates & linked invoices:** Once a client signs via 6-digit email OTP, scope, terms, optional add-ons, and child schedules lock under the **SHA-256 document fingerprint**. Create a new **Estimate** or **Change Order** (1-click from **Scope-Drift Radar**) rather than editing signed documents.
@@ -77,7 +83,7 @@ Portal links remain active for **90 days**. When a link expires (or is within 24
 
 ### What happens if my trial ends, my plan cancels, or a renewal payment fails?
 
-- **No automatic deletion:** basetime **never automatically deletes inactive workspaces**. Whether a trial ends or a paid subscription is canceled, refunded, or lapses, your data stays safely stored until you return, download a backup, or email **info@baseti.me** from your registered email to request permanent deletion.
+- **No automatic deletion:** Basetime **never automatically deletes inactive workspaces**. Whether a trial ends or a paid subscription is canceled, refunded, or lapses, your data stays safely stored until you return, download a backup, or email **info@baseti.me** from your registered email to request permanent deletion.
 - **Failed renewal recovery:** When a base renewal fails, workspace access and background automatic calendar recording pause until settled. Leaders land directly on **`/subscribe`** with **Update payment method** (Stripe Billing Portal) and **Download JSON export**.
 - **Downloading a JSON backup when lapsed:** Solo owners and team leaders can download a full **Schema v2 JSON export** directly from `/subscribe` anytime after a trial ends, a plan cancels/refunds, or a renewal fails.
 
@@ -93,7 +99,7 @@ Portal links remain active for **90 days**. When a link expires (or is within 24
 
 ### How do Ownership Transfer (`billing_payer_user_id`) and `/team-access` recovery work?
 
-- **Single active workspace per user:** Each basetime account belongs to **one active workspace at a time**.
+- **Single active workspace per user:** Each Basetime account belongs to **one active workspace at a time**.
 - **Ownership transfer keeps existing Stripe billing intact:** When a teammate accepts leadership transfer, **`owner_user_id` and the `Leader` role update immediately** to the new leader, while **`billing_payer_user_id` remains with the prior billing payer until their existing Stripe subscription ends**. The prior billing payer gets a **`Manage billing`** link on **`/team-access`** to manage or cancel that Stripe subscription cleanly.
 - **Recovering after removal or lapsed team access:** Removed or unseated teammates land on **`/team-access`**, where they can **accept another team invite**, **leave the team**, or **start their own solo workspace**. See [Teams, Roles & Permissions](/teams-customization/teams-and-permissions/).
 
@@ -107,7 +113,7 @@ No. Removing a teammate under **Team → Members** revokes their access and MCP/
 
 ### What happens when I disconnect Google or Outlook Calendar?
 
-Disconnecting under **Settings → Integrations** immediately revokes and deletes stored OAuth refresh tokens on basetime servers without deleting your basetime projects or time history.
+Disconnecting under **Settings → Integrations** immediately revokes and deletes stored OAuth refresh tokens on Basetime servers without deleting your Basetime projects or time history.
 
 ---
 
@@ -141,13 +147,13 @@ Open **Help & FAQ** (`/help`) to browse **128 built-in Helpbase articles across 
 
 ---
 
-### Which browsers are supported, and how do I use basetime on mobile?
+### Which browsers are supported, and how do I use Basetime on mobile?
 
-basetime supports modern desktop and mobile browsers (Chrome, Safari, Firefox, Edge). On narrow mobile screens:
+Basetime supports modern desktop and mobile browsers (Chrome, Safari, Firefox, Edge). On narrow mobile screens:
 
 - The left sidebar shifts to a **bottom navigation bar** (`Today`, `Calendar`, `Work`, `Billing`, `Team`, and `More`).
 - Tap **More** at the bottom-right to reach **Inbox**, **Search workspace**, **Settings**, **Help & FAQ**, and your **Account menu**.
-- Install basetime as a **Progressive Web App (PWA)** for an app-like mobile window with cached static assets and an **offline local timer queue** that saves timer start, stop, create, and update actions offline and auto-flushes with your original timestamps once reconnected.
+- Install Basetime as a **Progressive Web App (PWA)** for an app-like mobile window with cached static assets and an **offline local timer queue** that saves timer start, stop, create, and update actions offline and auto-flushes with your original timestamps once reconnected.
 
 <Aside type="tip">
   Still need help? Open a Guided Support Ticket at `/help?view=support` inside the app, browse [12 Contract Templates & 27 Clauses](https://baseti.me/templates) or [Product Changelog](https://baseti.me/changelog), reach out via [baseti.me/contact](https://baseti.me/contact), or email **info@baseti.me** for account, billing, refund, and privacy requests.

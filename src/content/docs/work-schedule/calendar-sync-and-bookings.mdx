@@ -9,11 +9,11 @@ Keep external meetings synchronized and let clients self-book discovery calls, s
 
 ## Two-Way Google Calendar & Microsoft Outlook Sync
 
-Connect **Google Calendar** or **Microsoft Outlook / 365** under **Settings → Integrations** (or **Calendar → Calendar tools → Calendar connections…**). Note that signing into basetime with Google or Microsoft OAuth for authentication does *not* automatically grant calendar access—calendar sync permissions are authorized separately.
+Connect **Google Calendar** or **Microsoft Outlook / 365** under **Settings → Integrations** (or **Calendar → Calendar tools → Calendar connections…**). Note that signing into Basetime with Google or Microsoft OAuth for authentication does *not* automatically grant calendar access—calendar sync permissions are authorized separately.
 
-- **Google Calendar (2-way CRUD & Google API Limited Use isolation):** Requests strictly `calendar.events` and `calendar.calendarlist.readonly` scopes (never Gmail, Drive, or Contacts). Refresh tokens are encrypted at rest with **AES-256-GCM**. Per **Google API Limited Use** policy, Google Calendar-synced entries (`source === 'google'`) are strictly excluded from external MCP AI tool responses (`list_calendar_entries`—see [MCP OAuth 2.1 & API Tokens](/developers/api-tokens-and-mcp/)). Built-in **schedule-drift conflict guards** protect auto-tracked blocks—if Google moves or deletes an auto-tracked event, basetime preserves all already-recorded `Time` entries and prompts in the editor before changing future recording. Disconnecting immediately revokes and deletes stored tokens without removing your basetime history (edited imported events keep a local copy).
+- **Google Calendar (2-way CRUD & Google API Limited Use isolation):** Requests strictly `calendar.events` and `calendar.calendarlist.readonly` scopes (never Gmail, Drive, or Contacts). Refresh tokens are encrypted at rest with **AES-256-GCM**. Per **Google API Limited Use** policy, Google Calendar-synced entries (`source === 'google'`) are strictly excluded from external MCP AI tool responses (`list_calendar_entries`—see [MCP OAuth 2.1 & API Tokens](/developers/api-tokens-and-mcp/)). Built-in **schedule-drift conflict guards** protect auto-tracked blocks—if Google moves or deletes an auto-tracked event, Basetime preserves all already-recorded `Time` entries and prompts in the editor before changing future recording. Disconnecting immediately revokes and deletes stored tokens without removing your Basetime history (edited imported events keep a local copy).
 - **Microsoft Outlook / 365 (2-way CRUD):** Requests `offline_access`, `Calendars.ReadWrite`, and `User.Read` with compare-and-swap (CAS) refresh-token rotation, **Windows-to-IANA timezone mapping**, and live busy-time conflict checking alongside Google Calendar. Older read-only connections display a one-click **Reconnect for 2-way sync** prompt.
-- **Fail-closed conflict checks:** Connected calendar events appear on **Calendar**, block **Find time** and **Auto-Slot**, and are checked live before showing or confirming public **Booking links** (if an external availability lookup fails, basetime never advertises unchecked slots).
+- **Fail-closed conflict checks:** Connected calendar events appear on **Calendar**, block **Find time** and **Auto-Slot**, and are checked live before showing or confirming public **Booking links** (if an external availability lookup fails, Basetime never advertises unchecked slots).
 
 ### 1-Click Google Meet, 25 External Guests & Video Controls
 
@@ -29,7 +29,7 @@ Need to bring over events from **Apple Calendar** or another calendar export? Op
 - **Non-billable defaults:** Imported `.ics` events are created on the `Event` layer as **non-billable** with `Auto track` turned off.
 
 <Aside type="note">
-  basetime supports **1-time `.ics` file imports** and attaches single-event **`.ics` files** to guest booking confirmations, reschedules, and cancellations—it does **not** currently expose an outbound live `webcal://` subscription feed.
+  Basetime supports **1-time `.ics` file imports** and attaches single-event **`.ics` files** to guest booking confirmations, reschedules, and cancellations—it does **not** currently expose an outbound live `webcal://` subscription feed.
 </Aside>
 
 ## Public & Paid Booking Links (`/book/[id]`)

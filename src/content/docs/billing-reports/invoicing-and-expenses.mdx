@@ -22,6 +22,7 @@ import ScreenFrame from '../../../components/ScreenFrame.astro';
 - **500-item Service Catalog:** Store up to **500 reusable services or products** (name, description, unit price, currency, tax rate, and payment timing) to insert standard packages in one click or save new line items straight back to your catalog.
 - **Import unbilled time & billable expenses:** Click **Import unbilled time** or **Import expenses** inside any draft invoice to pull recorded billable `Time` entries and unbilled billable expenses for that client or project—automatically linking them so hours and receipts are never double-billed. When weekly team timesheet approvals are active, importing team time requires every covered Monday–Sunday week to be approved first (see [Timesheets & Project Budgets](/teams-customization/timesheets-and-budgets/)).
 - **View tracking, cached PDFs & voiding:** Track when recipients view the public invoice link (`/d/[token]`), inspect layouts beforehand with **Recipient preview**, download cached branded PDFs, and **Void** uncollectible issued invoices while preserving audit trails and linked estimate schedule integrity.
+- **Optional QuickBooks Online sync (US/USD):** On active paid plans, connect a US QuickBooks Online company to push Customers, issued Estimates, issued Invoices, and Payments one way from Basetime to QuickBooks Online (non-taxable or single tax-exclusive USD documents). See [QuickBooks Online Sync](/billing-reports/quickbooks-online/).
 
 ## Proof-of-Work Summary Card
 
@@ -57,6 +58,7 @@ Track every out-of-pocket cost in **Billing → Expenses** (or directly inside a
   - **Business overhead:** Log non-client workspace expenses (software subscriptions, tools, office costs) with no client or project attached.
 - **Input tax/VAT & 25 MB R2 receipts:** Record included input tax/VAT for annual tax summaries, and either upload a receipt file up to **25 MB** directly to Cloudflare R2 (sharing your workspace quota of **250 MB on Trial / 10 GB on Paid plans**) or save an external receipt URL.
 - **Locking & CSV export:** Once a billable expense is linked to an invoice, its amount, client, and billable settings lock against accidental edits (and release automatically if removed from an unissued draft). Export filtered expense logs as **formula-safe CSV** anytime.
+- **Expenses stay in Basetime:** If you enable [QuickBooks Online Sync](/billing-reports/quickbooks-online/), **expenses are not synced to QuickBooks Online**—keep tracking receipts in Basetime and export them via **Expenses CSV** or the **Annual Tax-Ready CSV** in [Live Reports](/billing-reports/reports-and-exports/).
 
 ## Retainer Hour-Banks & Scope Protection
 

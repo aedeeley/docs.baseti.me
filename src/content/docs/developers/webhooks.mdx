@@ -5,7 +5,7 @@ description: Subscribe to 15 workspace and CRM events over SSRF-safe HTTPS on pa
 
 import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
-Subscribe to real-time **HMAC-SHA256 signed webhooks** under **Settings → Integrations → Webhooks & API** to connect basetime events to Zapier, Make, n8n, Cloudflare Workers, or your own backend across consulting, accounting, studio, or field-service workflows.
+Subscribe to real-time **HMAC-SHA256 signed webhooks** under **Settings → Integrations → Webhooks & API** to connect Basetime events to Zapier, Make, n8n, Cloudflare Workers, or your own backend across consulting, accounting, studio, or field-service workflows.
 
 ## Access, Roles & Limits
 
@@ -21,10 +21,10 @@ To keep webhook delivery safe and reliable, every destination URL is validated b
 - **Public domain names only:** Endpoints must resolve via a public domain name. **All raw IPv4 and IPv6 literals** (both private and public) are rejected, along with `localhost`, `ip6-localhost`, `*.localhost`, `.local`, `.internal`, single-label hostnames, `baseti.me` / `*.baseti.me`, and platform hostnames. Cloudflare Workers also enforces `global_fetch_strictly_public` at runtime to block DNS rebinding to private IP ranges.
 - **No redirects, 8-second timeout & body discarding:** Deliveries disallow HTTP redirects (`redirect: 'error'`) and time out after **8,000 ms**. Response bodies are discarded immediately, and network or timeout errors are sanitized. Return any `2xx` HTTP status promptly to mark the delivery `delivered`.
 
-Each webhook receives a dedicated signing secret prefixed with `whsec_`, shown **only once** at creation and encrypted at rest using **AES-256-GCM** on basetime servers.
+Each webhook receives a dedicated signing secret prefixed with `whsec_`, shown **only once** at creation and encrypted at rest using **AES-256-GCM** on Basetime servers.
 
 <Aside type="note">
-  **Rotating a webhook secret:** basetime does not expose an in-place secret rotation endpoint. To rotate a `whsec_...` signing secret without downtime, **create a new webhook** (which issues a fresh `whsec_...` secret), update your receiver to accept it, and **delete the old webhook**.
+  **Rotating a webhook secret:** Basetime does not expose an in-place secret rotation endpoint. To rotate a `whsec_...` signing secret without downtime, **create a new webhook** (which issues a fresh `whsec_...` secret), update your receiver to accept it, and **delete the old webhook**.
 </Aside>
 
 ## All 15 Subscribable Event Types (Plus `webhook.test`)
@@ -105,7 +105,7 @@ Payload JSON structure (for example, `invoice.paid`):
 
 ## Verifying `X-Basetime-Signature`
 
-basetime computes an **HMAC-SHA256** hex digest over `${timestamp}.${rawBody}` using your `whsec_...` signing secret. Always verify against the **raw UTF-8 request body** using a constant-time comparison, and reject stale timestamps (e.g., older than 5 minutes) to prevent replay attacks.
+Basetime computes an **HMAC-SHA256** hex digest over `${timestamp}.${rawBody}` using your `whsec_...` signing secret. Always verify against the **raw UTF-8 request body** using a constant-time comparison, and reject stale timestamps (e.g., older than 5 minutes) to prevent replay attacks.
 
 <Tabs>
   <TabItem label="Node.js / TypeScript">

@@ -77,7 +77,7 @@ Even when a Manager or Member holds broad permission overrides, the following wo
 
 ## Ownership Transfer & `/team-access` Recovery
 
-- **Single active workspace per account:** Each basetime account belongs to **one active workspace at a time** (there is no multi-workspace switcher).
+- **Single active workspace per account:** Each Basetime account belongs to **one active workspace at a time** (there is no multi-workspace switcher).
 - **Transferring leadership (`owner_user_id` vs. `billing_payer_user_id`):** Leaders can initiate an ownership transfer under **Team → Settings & plan** (or **Settings → Team**). When the invited teammate accepts, **`owner_user_id` and the `Leader` role transfer immediately** to the new leader while client portals and workspace data stay uninterrupted. However, **`billing_payer_user_id` remains with the prior billing payer until their existing Stripe subscription ends or is canceled**.
 - **Prior billing payer access on `/team-access`:** While their Stripe subscription remains active after transferring leadership, the prior payer gets a **`Manage billing`** link on `/team-access` so they can inspect invoices or cancel their Stripe subscription cleanly without affecting the new leader's workspace ownership.
 - **Recovery options on `/team-access`:** Teammates who have been removed from a team or whose team subscription has lapsed land on **`/team-access`**, where they can **accept another pending team invitation**, **leave the team**, or **start their own solo workspace** while retaining clean access control.

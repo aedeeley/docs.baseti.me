@@ -63,7 +63,7 @@ When building an estimate under **Billing → Estimates**:
 
 4. **Automatic initial invoice, signed PDF archive & CRM conversion**
 
-   In the same transaction as acceptance, basetime:
+   In the same transaction as acceptance, Basetime:
    - Archives a signed PDF containing the signature audit record and agreed schedule, and queues a signed-copy email to the client.
    - Creates the scheduled child invoices with locked scope, amounts, terms, and due dates, and **automatically issues the first invoice** (with PDF email queued; later installment and milestone invoices stay as drafts for your review).
    - Promotes a `lead` client to `active` (emitting `client.status_changed`), marks linked pipeline opportunities `Won` (emitting `opportunity.won`), and emits the `estimate.accepted` webhook.
@@ -84,5 +84,5 @@ See [Retainers, Scope-Drift & Offboarding](/work-schedule/retainers-scope-drift-
 On any estimate draft, toggle **Post-signature client rail** to turn acceptance into a 4-step **Sign → Pay → Book → Portal** onboarding experience—automatically collecting the deposit invoice, embedding your live kickoff booking link, spawning a project from a template, and opening the client's 90-day Client Portal on `/d/[token]`. Read the full walkthrough in [Contracts & Onboarding Rail](/billing-reports/contracts-and-onboarding-rail/).
 
 <Aside type="note" title="Contract & legal scope">
-  basetime's typed e-signature verifies access to the issued recipient mailbox at signing time—it does not establish government identity or use certificate-based digital signatures. Under the U.S. federal E-SIGN Act (15 U.S.C. &sect; 7001), enforceability still depends on your agreement terms and applicable jurisdiction. Once signed, an agreement locks permanently; additional work requires a linked Change Order or separate estimate.
+  Basetime's typed e-signature verifies access to the issued recipient mailbox at signing time—it does not establish government identity or use certificate-based digital signatures. Under the U.S. federal E-SIGN Act (15 U.S.C. &sect; 7001), enforceability still depends on your agreement terms and applicable jurisdiction. Once signed, an agreement locks permanently; additional work requires a linked Change Order or separate estimate.
 </Aside>

@@ -7,9 +7,9 @@ export default defineConfig({
   site: 'https://docs.baseti.me',
   integrations: [
     starlight({
-      title: 'basetime',
+      title: 'Basetime',
       description:
-        'Official documentation for basetime — the client-work operating system for client-based businesses: CRM pipeline, 90-day and custom-domain portals, reply-by-email, scheduling, auto-time tracking, retainers & scope-drift radar, 12 built-in contract templates + 27 categorized clauses, Sign-Pay-Book onboarding rail, Estimates → Invoices → Payments → Expenses → Contracts billing flow, 4-tab live reports, teams, 15 outbound webhooks, and 25 MCP tools + 4 playbooks.',
+        'Official documentation for Basetime — one connected workspace for client-based businesses, from first inquiry to final payment. Covers CRM pipeline, 90-day and custom-domain portals, reply-by-email, scheduling, auto-time tracking, retainers & scope-drift radar, 12 built-in contract templates + 27 categorized clauses, Sign-Pay-Book onboarding rail, Estimates → Invoices → Payments → Expenses → Contracts billing flow, optional QuickBooks Online sync, 4-tab live reports, teams, 15 outbound webhooks, and 25 MCP tools + 4 playbooks.',
       favicon: '/favicon.svg',
       head: [
         {
@@ -79,17 +79,17 @@ export default defineConfig({
       },
       plugins: [
         starlightLlmsTxt({
-          projectName: 'basetime',
+          projectName: 'Basetime',
           description:
-            'All your client work, in one focused app. Complete user, team, and developer documentation for solo operators and service teams running client-based businesses on basetime (baseti.me / app.baseti.me) — covering CRM, 90-day & custom-domain portals, reply-by-email, retainers & scope-drift radar, 12 built-in contract templates + 27 categorized clauses, Sign-Pay-Book onboarding rail, time tracking, Estimates → Invoices → Payments → Expenses → Contracts billing flow, 4-tab reports, teams, 15 webhooks, and 25 MCP tools + 4 playbooks.',
+            'From first inquiry to final payment, in one calm workspace. Basetime is a single, calm workspace for running a client-based business—from first inquiry and signed contract to scheduled work, client portals, and paid invoices. Built for solo operators and growing teams, it connects every step so your leads, calendar, hours, and billing stay in sync without retyping. Complete user, team, and developer documentation for Basetime (baseti.me / app.baseti.me) — covering CRM, 90-day & custom-domain portals, reply-by-email, retainers & scope-drift radar, 12 built-in contract templates + 27 categorized clauses, Sign-Pay-Book onboarding rail, time tracking, Estimates → Invoices → Payments → Expenses → Contracts billing flow, optional QuickBooks Online sync (US/USD), 4-tab reports, teams, 15 webhooks, and 25 MCP tools + 4 playbooks.',
           optionalLinks: [
             {
-              label: 'basetime Marketing Site',
+              label: 'Basetime Marketing Site',
               url: 'https://baseti.me',
               description: 'Product overview, live interactive demo, and pricing.',
             },
             {
-              label: 'basetime App',
+              label: 'Basetime App',
               url: 'https://app.baseti.me',
               description: 'Signed-in workspace and public client portals.',
             },
@@ -102,7 +102,7 @@ export default defineConfig({
             {
               label: 'Product Changelog',
               url: 'https://baseti.me/changelog',
-              description: 'Recent basetime releases and Wave 3 updates.',
+              description: 'Recent Basetime releases and updates.',
             },
             {
               label: 'baseti.me LLM Index',
@@ -210,6 +210,10 @@ export default defineConfig({
             {
               label: 'Payments, Stripe & PayPal',
               slug: 'billing-reports/payments',
+            },
+            {
+              label: 'QuickBooks Online Sync',
+              slug: 'billing-reports/quickbooks-online',
             },
             {
               label: 'Contracts, Templates & Onboarding Rail',
