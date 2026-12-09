@@ -208,7 +208,7 @@ export default defineConfig({
               slug: 'billing-reports/invoicing-and-expenses',
             },
             {
-              label: 'Payments, Stripe & PayPal',
+              label: 'Payments & Stripe',
               slug: 'billing-reports/payments',
             },
             {

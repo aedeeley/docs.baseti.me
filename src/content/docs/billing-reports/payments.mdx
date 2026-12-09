@@ -1,23 +1,22 @@
 ---
-title: Payments, Stripe & PayPal
-description: Accept online payments on invoices and paid bookings via Stripe Connect (1% capped at $10 USD), attach pasted PayPal invoice links ($0 Basetime fee), or log partial and offline payments.
+title: Payments & Stripe
+description: Accept online payments on invoices and paid bookings via Stripe Connect (1% capped at $10 USD) or log full, partial, and offline payments with $0 Basetime fee.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 
-Basetime gives client-based businesses flexible ways to collect payments—online via Stripe Checkout on both invoices and paid bookings, through your own pasted PayPal invoice link, or offline via ACH, wire transfer, check, or cash.
+Basetime gives client-based businesses flexible ways to collect payments—online via Stripe Checkout on both invoices and paid bookings, or offline via ACH, wire transfer, check, or cash.
 
 ## Payment Options & Platform Fee Schedule
 
 | Method | Client Experience | Basetime Platform Fee |
 | :--- | :--- | :--- |
 | **Stripe Connect (Invoices & Paid Bookings)** | Direct Stripe-hosted Checkout (card, ACH, and Stripe-supported local methods) from `/d/[token]` invoice links, the Onboarding Rail, and paid `/book/[id]` booking pages | **1% capped at $10 USD equivalent** per online payment (**waived — $0 — on charges under $10 USD**) |
-| **PayPal Invoice Link (Manual)** | **Open PayPal invoice** button linking to a `https://www.paypal.com/invoice/...` link you paste onto the invoice | **$0 Basetime fee** (standard PayPal merchant fees apply) |
-| **Offline / Manual Ledger** | Record full or partial **Bank transfer**, **Cash**, **Check**, **PayPal invoice**, or **Other** payments | **$0 Basetime fee** |
+| **Offline / Manual Ledger** | Record full or partial **Bank transfer**, **Cash**, **Check**, or **Other** payments | **$0 Basetime fee** |
 
 *(Standard Stripe processing fees apply directly through your connected Stripe account. Card numbers and security codes execute strictly on Stripe-hosted Checkout surfaces and never touch Basetime servers.)*
 
-## Setting Up Stripe Connect, PayPal Links & Manual Payments
+## Setting Up Stripe Connect & Manual Payments
 
 <Steps>
 
@@ -27,13 +26,9 @@ Basetime gives client-based businesses flexible ways to collect payments—onlin
    - Eligible issued invoices automatically offer Stripe Checkout and update to **Paid** via cryptographically verified webhooks.
    - Paid booking pages (`/book/[id]`) create a **30-minute hold** and Stripe Checkout session using the exact same **1% capped at $10 USD** fee schedule (see [Calendar Sync & Booking Links](/work-schedule/calendar-sync-and-bookings/)).
 
-2. **Attach a PayPal invoice link per invoice (optional)**
+2. **Record or undo manual and partial payments**
 
-   Basetime does not run automated PayPal Checkout. Instead, create an invoice inside PayPal matching the currency and amount due, then paste your PayPal invoice URL (`https://www.paypal.com/invoice/...`) into the **PayPal invoice (manual)** card on the Basetime invoice. Attaching a PayPal link hides the Stripe Checkout button on that invoice so clients see one clear checkout path; once settled in PayPal, click **Record payment** on the Basetime invoice.
-
-3. **Record or undo manual and partial payments**
-
-   Click **Record payment** on any issued invoice to log full or partial payments via **Bank transfer**, **Cash**, **Check**, **PayPal invoice**, or **Other**, with payment date and optional reference note. Partial payments recalculate the remaining balance automatically. If a manual payment was logged by mistake, click **Undo recording** (`reverse-payment`) on that payment row to mark it reversed and reopen the invoice balance.
+   Click **Record payment** on any issued invoice to log full or partial payments via **Bank transfer**, **Cash**, **Check**, or **Other**, with payment date and optional reference note. Partial payments recalculate the remaining balance automatically. If a manual payment was logged by mistake, click **Undo recording** (`reverse-payment`) on that payment row to mark it reversed and reopen the invoice balance.
 
 </Steps>
 
@@ -51,7 +46,7 @@ Basetime gives client-based businesses flexible ways to collect payments—onlin
 
 On active paid subscriptions (**$19/month**, **+$9/seat**, zero tier gates), you can connect a **US QuickBooks Online** company under **Settings → Billing** (`/invoices/settings`) for **one-way push (`Basetime → QuickBooks Online`)** of Customers, issued Estimates, issued Invoices, and Payments (USD, non-taxable or single tax-exclusive rate):
 
-- Map **Stripe payments**, **PayPal payments**, and **Manually recorded payments** to separate QuickBooks **Bank** or **Other Current Asset** deposit/clearing accounts so each payment rail reconciles cleanly while Basetime continues collecting payments.
+- Map **Stripe payments** and **Manually recorded payments** to separate QuickBooks **Bank** or **Other Current Asset** deposit/clearing accounts so each payment rail reconciles cleanly while Basetime continues collecting payments.
 - **Expenses stay in Basetime** (not synced to QuickBooks Online; track receipts in **Billing → Expenses** and export via the Annual Tax-Ready CSV).
 - If QuickBooks reconciliation detects an external edit, deleted record, closed book date (`BookCloseDate`), or balance mismatch, Basetime places a **`collection_hold`** that pauses new online checkout and payment reminders (while letting already-processing payments finish) until resolved at **`/integrations/quickbooks/recovery`**.
 

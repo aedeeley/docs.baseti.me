@@ -38,7 +38,7 @@ Each webhook receives a dedicated signing secret prefixed with `whsec_`, shown *
 | `task.created` | Task created in-app (`app`), generated from a client form response (`app`), or created via MCP `create_task` (`mcp`) |
 | `task.completed` | Incomplete task transitions to `complete` via toggle/edit (`app`) or MCP `update_task` / `complete_task` (`mcp`; idempotent) |
 | `invoice.sent` | Invoice issued in-app (`app`) or auto-issued by a recurring invoice schedule (`worker`, includes `schedule_id`) |
-| `invoice.paid` | Issued invoice becomes paid in full with no disputes or refunds, via manual/PayPal-link recording (`app`, includes `payment_method`) or online Stripe Checkout reconciliation (`public`, includes `provider`); fires once (idempotent) |
+| `invoice.paid` | Issued invoice becomes paid in full with no disputes or refunds, via manual payment recording (`app`, includes `payment_method`) or online Stripe Checkout reconciliation (`public`, includes `provider`); fires once (idempotent) |
 | `booking.confirmed` | Guest confirms a booking via `/book/<id>` (`public`). Also emits `client.created` (`lead_source: "booking"`) if automatic lead creation creates a new lead |
 | `booking.cancelled` | Confirmed booking is cancelled by the host in-app (`app`, `cancelled_by: "host"`) or by the guest via their manage link (`public`, `cancelled_by: "guest"`); fires once (idempotent) |
 
