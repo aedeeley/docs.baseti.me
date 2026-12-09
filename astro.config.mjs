@@ -9,7 +9,7 @@ export default defineConfig({
     starlight({
       title: 'Basetime',
       description:
-        'Official documentation for Basetime — one connected workspace for client-based businesses, from first inquiry to final payment. Covers CRM pipeline, 90-day and custom-domain portals, reply-by-email, scheduling, auto-time tracking, retainers & scope-drift radar, 12 built-in contract templates + 27 categorized clauses, Sign-Pay-Book onboarding rail, Estimates → Invoices → Payments → Expenses → Contracts billing flow, optional QuickBooks Online sync, 4-tab live reports, teams, 15 outbound webhooks, and 25 MCP tools + 4 playbooks.',
+        'Official documentation for Basetime — one connected workspace for client-based businesses, from first inquiry to final payment. Covers CRM pipeline, 90-day and custom-domain portals, reply-by-email, scheduling, auto-time tracking, retainers & scope-drift radar, 12 built-in contract templates + 27 categorized clauses, Sign-Pay-Book onboarding rail, Estimates → Invoices → Payments → Expenses → Contracts billing flow with Stripe and Square online invoicing, optional QuickBooks Online sync, 4-tab live reports, teams, 15 outbound webhooks, and 25 MCP tools + 4 playbooks.',
       favicon: '/favicon.svg',
       head: [
         {
@@ -81,7 +81,7 @@ export default defineConfig({
         starlightLlmsTxt({
           projectName: 'Basetime',
           description:
-            'From first inquiry to final payment, in one calm workspace. Basetime is a single, calm workspace for running a client-based business—from first inquiry and signed contract to scheduled work, client portals, and paid invoices. Built for solo operators and growing teams, it connects every step so your leads, calendar, hours, and billing stay in sync without retyping. Complete user, team, and developer documentation for Basetime (baseti.me / app.baseti.me) — covering CRM, 90-day & custom-domain portals, reply-by-email, retainers & scope-drift radar, 12 built-in contract templates + 27 categorized clauses, Sign-Pay-Book onboarding rail, time tracking, Estimates → Invoices → Payments → Expenses → Contracts billing flow, optional QuickBooks Online sync (US/USD), 4-tab reports, teams, 15 webhooks, and 25 MCP tools + 4 playbooks.',
+            'From first inquiry to final payment, in one calm workspace. Basetime is a single, calm workspace for running a client-based business—from first inquiry and signed contract to scheduled work, client portals, and paid invoices. Built for solo operators and growing teams, it connects every step so your leads, calendar, hours, and billing stay in sync without retyping. Complete user, team, and developer documentation for Basetime (baseti.me / app.baseti.me) — covering CRM, 90-day & custom-domain portals, reply-by-email, retainers & scope-drift radar, 12 built-in contract templates + 27 categorized clauses, Sign-Pay-Book onboarding rail, time tracking, Estimates → Invoices → Payments → Expenses → Contracts billing flow, Stripe Connect and Square online invoice payments (with Stripe Connect for paid booking pages), optional QuickBooks Online sync (US/USD), 4-tab reports, teams, 15 webhooks, and 25 MCP tools + 4 playbooks.',
           optionalLinks: [
             {
               label: 'Basetime Marketing Site',
@@ -208,7 +208,7 @@ export default defineConfig({
               slug: 'billing-reports/invoicing-and-expenses',
             },
             {
-              label: 'Payments & Stripe',
+              label: 'Payments, Stripe & Square',
               slug: 'billing-reports/payments',
             },
             {

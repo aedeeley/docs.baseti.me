@@ -1,6 +1,6 @@
 ---
 title: Invoicing, Retainers & Expenses
-description: Create invoices across 165 ISO currencies with a 500-item service catalog, Proof-of-Work cards, automated -3d/0d/+7d reminders, recurring schedules, and receipt-backed expense tracking.
+description: Create invoices across 165 ISO currencies with Stripe and Square online checkout, a 500-item service catalog, Proof-of-Work cards, automated -3d/0d/+7d reminders, recurring schedules, and receipt-backed expense tracking.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -23,6 +23,7 @@ import ScreenFrame from '../../../components/ScreenFrame.astro';
 - **Import unbilled time & billable expenses:** Click **Import unbilled time** or **Import expenses** inside any draft invoice to pull recorded billable `Time` entries and unbilled billable expenses for that client or project—automatically linking them so hours and receipts are never double-billed. When weekly team timesheet approvals are active, importing team time requires every covered Monday–Sunday week to be approved first (see [Timesheets & Project Budgets](/teams-customization/timesheets-and-budgets/)).
 - **View tracking, cached PDFs & voiding:** Track when recipients view the public invoice link (`/d/[token]`), inspect layouts beforehand with **Recipient preview**, download cached branded PDFs, and **Void** uncollectible issued invoices while preserving audit trails and linked estimate schedule integrity.
 - **Optional QuickBooks Online sync (US/USD):** On active paid plans, connect a US QuickBooks Online company to push Customers, issued Estimates, issued Invoices, and Payments one way from Basetime to QuickBooks Online (non-taxable or single tax-exclusive USD documents). See [QuickBooks Online Sync](/billing-reports/quickbooks-online/).
+- **Online & manual payment collection:** Connect **Stripe** (Stripe Connect) and/or **Square** (Square OAuth + Square Checkout supporting cards, Apple Pay, Google Pay, and Cash App Pay on currency-matched invoices) under **Settings → Invoicing & payments** (`/invoices/settings`)—both settle directly into your own merchant account at **1% capped at $10 USD** (waived under `$10 USD`; `$0` for exempt, Plus, Founding, and Complimentary accounts)—or record manual payments with **$0** Basetime fee. See [Payments, Stripe & Square](/billing-reports/payments/).
 
 ## Proof-of-Work Summary Card
 
@@ -42,7 +43,7 @@ Under **Payment methods & reminders** on an invoice or recurring schedule, opt i
 
 Open **Billing → Invoices → Recurring** to automate repeatable billing for ongoing clients—such as monthly bookkeeping retainers, quarterly IT support, or scheduled lawn and property maintenance:
 
-- Choose **Weekly**, **Monthly**, **Quarterly**, or **Annual** cadences, set the next run date and payment terms (`due days`), and include discounts, tax-inclusive settings, Stripe Checkout, and `-3 / 0 / +7` day reminders.
+- Choose **Weekly**, **Monthly**, **Quarterly**, or **Annual** cadences, set the next run date and payment terms (`due days`), and include discounts, tax-inclusive settings, online checkout (**Stripe Checkout** and/or **Square Checkout**), and `-3 / 0 / +7` day reminders.
 - A background worker processes due schedules automatically:
   - **Paid subscriptions:** Can **auto-issue and auto-email** each generated invoice directly to the client.
   - **30-day free trial:** Generates **drafts only** so you can review and send within your trial send limit.

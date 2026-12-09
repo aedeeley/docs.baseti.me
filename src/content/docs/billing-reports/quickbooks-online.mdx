@@ -5,7 +5,7 @@ description: Connect a US QuickBooks Online company via Intuit OAuth 2.0 for one
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 
-**QuickBooks Online Sync** is an optional one-way accounting integration (**`Basetime → QuickBooks Online`**) that keeps your US QuickBooks Online books aligned with your issued estimates, issued invoices, customers, and collected payments—while your existing Stripe and manual payment workflows continue collecting money inside Basetime.
+**QuickBooks Online Sync** is an optional one-way accounting integration (**`Basetime → QuickBooks Online`**) that keeps your US QuickBooks Online books aligned with your issued estimates, issued invoices, customers, and collected payments—while your existing Stripe, Square, and manual payment workflows continue collecting money inside Basetime.
 
 ## Availability, Scope & Permissions
 
@@ -23,7 +23,7 @@ QuickBooks Online Sync is strictly a **one-way push (`Basetime → QuickBooks On
 | **Customers** | **One-way push** | Match an existing active USD QuickBooks customer in settings to prevent duplicates; unmatched customers are created automatically on export with a `[Basetime …]` reference marker. |
 | **Issued Estimates** | **One-way push** | Only issued estimates sync (drafts never sync). Status maps to QuickBooks (`Pending`, `Accepted`, `Rejected`, `Closed`), and invoices converted from a synced estimate link back via `LinkedTxn`. |
 | **Issued Invoices** | **One-way push** | Only issued invoices sync (drafts never sync). QuickBooks online payment links are disabled on exported invoices so Basetime remains your sole checkout surface. Voiding a synced invoice voids it in QuickBooks. |
-| **Payments** | **One-way push** | Stripe and manually recorded payments map to separate QuickBooks **Bank** or **Other Current Asset** deposit/clearing accounts. Reversing a synced payment voids it in QuickBooks unless it is already part of a QuickBooks Deposit (in which case an accountant must handle the reversal). Refunds and disputes export gross receipts and flag for accounting review. |
+| **Payments** | **One-way push** | Stripe, Square, and manually recorded payments each map to separate QuickBooks **Bank** or **Other Current Asset** deposit/clearing accounts. Reversing a synced payment voids it in QuickBooks unless it is already part of a QuickBooks Deposit (in which case an accountant must handle the reversal). Refunds and disputes export gross receipts and flag for accounting review. |
 | **Expenses** | **Not synced** | **Expenses stay in Basetime.** Continue logging business overhead and billable project expenses with **25 MB** R2 receipts under **Billing → Expenses**, and export them via **Expenses CSV** or the **Annual Tax-Ready CSV** in [Live Reports](/billing-reports/reports-and-exports/). |
 
 ## Connecting & Mapping QuickBooks Online
@@ -32,7 +32,7 @@ QuickBooks Online Sync is strictly a **one-way push (`Basetime → QuickBooks On
 
 1. **Authorize via Intuit OAuth 2.0**
 
-   Open **Settings → Billing** (`/invoices/settings`) and scroll to **Accounting → QuickBooks Online**. Click **Connect QuickBooks** and authorize your US QuickBooks Online company through Intuit OAuth 2.0.
+   Open **Settings → Invoicing & payments** (`/invoices/settings`) and scroll to **Accounting → QuickBooks Online**. Click **Connect QuickBooks** and authorize your US QuickBooks Online company through Intuit OAuth 2.0.
    - During the OAuth handshake, Basetime uses a temporary `basetime_quickbooks_oauth` cookie to verify state.
    - Once connected, Intuit OAuth tokens are encrypted at rest using **AES-256-GCM** and never exposed to browser clients.
 
@@ -42,6 +42,7 @@ QuickBooks Online Sync is strictly a **one-way push (`Basetime → QuickBooks On
    - **Service item / income account:** Pick an active QuickBooks **Service** item connected to an active **Income** or **Other Income** account.
    - **Deposit / clearing accounts:** Select an active QuickBooks **Bank** or **Other Current Asset** account for each payment source:
      - **Stripe payments**
+     - **Square payments**
      - **Manually recorded payments**
    - **Sales tax mapping (optional):** Leave blank if you only sync non-taxable documents. For taxable documents, expand **Sales tax mapping**, choose an active QuickBooks sales-tax code (**QuickBooks tax code**), and enter the exact **Matching tax rate (%)** for that single tax-exclusive rate (sales tax must also be enabled in your QuickBooks company preferences).
 
@@ -61,7 +62,7 @@ QuickBooks Online Sync is strictly a **one-way push (`Basetime → QuickBooks On
 
 ## Dry-Run Historical Export & Linking Older Records
 
-If you already issued estimates or invoices in Basetime before enabling QuickBooks Online Sync, expand **Export older documents** in **Settings → Billing** (`/invoices/settings`):
+If you already issued estimates or invoices in Basetime before enabling QuickBooks Online Sync, expand **Export older documents** in **Settings → Invoicing & payments** (`/invoices/settings`):
 
 1. Click **Review older documents** to inspect prior issued documents and see upfront eligibility notes (for example, already enrolled, voided, non-USD, tax-inclusive, multi-rate tax, or inside a closed QuickBooks accounting period).
 2. **Already entered in QuickBooks?** Paste the existing QuickBooks record ID under **Already in QuickBooks? Enter its record ID** and click **Link existing record**. Basetime verifies customer matching, document totals, line items, and invoice balance before linking—never duplicating a manual entry silently.
@@ -90,12 +91,12 @@ To protect your customers from double-paying or receiving conflicting invoices, 
 - A **refund or dispute** recorded in Basetime that needs a corresponding accounting adjustment in QuickBooks.
 
 While a `collection_hold` is active on an invoice:
-- **New online checkout sessions and automated payment reminders are paused.**
+- **New online checkout sessions (Stripe and Square) and automated payment reminders are paused.**
 - **Payments already processing can still complete** through normal payment reconciliation.
 
 ## Resolving Issues & Post-Cancellation Recovery
 
-Open **Needs attention** inside **Settings → Billing** (`/invoices/settings`) or go directly to **`/integrations/quickbooks/recovery`** (**Review your accounting sync**):
+Open **Needs attention** inside **Settings → Invoicing & payments** (`/invoices/settings`) or go directly to **`/integrations/quickbooks/recovery`** (**Review your accounting sync**):
 
 - **Retry sync:** Re-queues the document after fixing a temporary error, reconnecting OAuth, or completing a missing customer mapping.
 - **Handled in QuickBooks:** After correcting the QuickBooks record (or recording a refund/dispute adjustment in QuickBooks), enter a required **Review note** describing what you handled and click **Handled in QuickBooks**. Basetime re-verifies document parity, invoice balance, unchanged payments, and ensures no payment attempts are actively processing before clearing the `collection_hold` and retrying sync.
@@ -108,5 +109,5 @@ Open **Needs attention** inside **Settings → Billing** (`/invoices/settings`) 
 ## Related Guides
 
 - [Invoicing, Retainers & Expenses](/billing-reports/invoicing-and-expenses/) — Invoices, recurring billing, and receipt-backed expenses (kept in Basetime).
-- [Payments & Stripe](/billing-reports/payments/) — Stripe Connect and manually recorded payments.
+- [Payments, Stripe & Square](/billing-reports/payments/) — Stripe Connect, Square OAuth + Square Checkout, and manually recorded payments.
 - [Live Reports, Exports & Sharing](/billing-reports/reports-and-exports/) — Annual Tax-Ready CSV export for expenses, collected revenue, and tax summaries.

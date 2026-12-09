@@ -8,7 +8,7 @@
 
 > **From first inquiry to final payment, in one calm workspace.** One connected workspace for client-based businesses.
 
-Official user, team, and developer documentation for **[Basetime](https://baseti.me)** — a single, calm workspace for running a client-based business, covering CRM, 90-day & custom-domain portals, scheduling, time tracking, contracts, invoicing, payments, optional QuickBooks Online sync (US/USD), 4-tab live reports, teams, webhooks, and MCP AI tools — built with **Astro**, **Starlight**, **Pagefind**, and **`starlight-llms-txt`**, deployed globally on **Cloudflare Workers Static Assets**.
+Official user, team, and developer documentation for **[Basetime](https://baseti.me)** — a single, calm workspace for running a client-based business, covering CRM, 90-day & custom-domain portals, scheduling, time tracking, contracts, invoicing, Stripe & Square payments, optional QuickBooks Online sync (US/USD), 4-tab live reports, teams, webhooks, and MCP AI tools — built with **Astro**, **Starlight**, **Pagefind**, and **`starlight-llms-txt`**, deployed globally on **Cloudflare Workers Static Assets**.
 
 <p>
   <a href="https://docs.baseti.me"><strong>Documentation</strong></a> ·

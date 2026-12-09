@@ -1,6 +1,6 @@
 ---
 title: Pricing, Trial & Refunds
-description: Transparent Basetime pricing — 30-day cardless free trial, $19/mo ($180/yr) base plan, +$9/seat (+$84/seat/yr), optional White-Label add-on, 10 GB paid R2 storage, 1% capped Stripe fees on invoices and paid bookings, and 14-day refunds.
+description: Transparent Basetime pricing — 30-day cardless free trial, $19/mo ($180/yr) base plan, +$9/seat (+$84/seat/yr), optional White-Label add-on, 10 GB paid R2 storage, 1% capped Stripe and Square online payment fees (waived under $10 USD), and 14-day refunds.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -14,10 +14,12 @@ Basetime is **one complete product** with transparent pricing for solo operators
 | **Base Workspace Plan (1st Seat)** | **$19 / mo** | **$180 / yr** *($15/mo equiv., save $48/yr — 21% off)* | Full access to CRM, 90-day portals, scheduling, timers, contracts, estimates, invoicing, expenses, 4-tab reports, webhooks & MCP |
 | **Additional Team Seats** | **+$9 / seat / mo** | **+$84 / seat / yr** *($7/seat/mo equiv., 22% off)* | Self-serve up to **100 seats** (**1,000** hard limit). Example **5-person team:** **$55/mo** or **$516/yr** (`$43/mo` equiv.) |
 | **White-Label Add-On** *(Optional)* | **+$19 / mo** | **+$180 / yr** *($15/mo equiv.)* | Custom logo, brand name, tagline, WCAG-AA-clamped accent color & `Hide Basetime branding` across portals, docs, booking, intake & emails |
-| **Stripe Connect Online Payments** *(Invoices & Paid Bookings)* | **1% capped at $10 USD** | **1% capped at $10 USD** | Applies identically to online invoice payments and paid bookings; **waived ($0)** on charges under **$10 USD** (plus standard Stripe processing rates) |
-| **Manual / Offline Payments** | **$0 Basetime fee** | **$0 Basetime fee** | Manual ACH, wire, check, or cash payment records |
+| **Online Payments (Stripe & Square)** | **1% capped at $10 USD** | **1% capped at $10 USD** | Applies to non-exempt Standard **Stripe Connect** (invoices & paid bookings) and eligible US/USD **Square** (invoices) checkouts; **waived ($0)** on charges under **$10 USD** and **$0** for exempt / Plus / Founding / Complimentary accounts (standard Stripe/Square processing rates apply separately) |
+| **Manual / Offline Payments** | **$0 Basetime fee** | **$0 Basetime fee** | Manual **Bank transfer**, **Cash**, **Check**, or **Other** payment records |
 
 *(New subscriptions are currently available to customers in the **United States**, billed in **USD** plus applicable sales tax. Invoices, estimates, and expenses themselves support **165 ISO currencies**.)*
+
+*(**Payment scope:** Both **Stripe** and **Square** support online **invoicing** and settle directly into your own merchant account. **Paid booking pages** remain **Stripe Connect**, and **Basetime workspace subscription billing** remains **Stripe**.)*
 
 ## 30-Day Cardless Free Trial & Storage Quotas
 
@@ -46,5 +48,5 @@ Every new workspace starts with a **30-day free trial** with **no credit card re
 | **EU / EEA statutory consumer withdrawal** | 14-day withdrawal right from contract conclusion where applicable | Submit at [baseti.me/withdrawal](https://baseti.me/withdrawal) or email **info@baseti.me** |
 
 <Aside type="tip">
-  For full details on Stripe Connect setup, `$0`-fee manual payments, and payment reversals, see [Payments & Stripe](/billing-reports/payments/). If you ever spot a duplicate charge or billing error, email **info@baseti.me** right away.
+  For full details on Stripe Connect and Square OAuth setup, `$0`-fee manual payments, and webhook reconciliation, see [Payments, Stripe & Square](/billing-reports/payments/). If you ever spot a duplicate charge or billing error, email **info@baseti.me** right away.
 </Aside>

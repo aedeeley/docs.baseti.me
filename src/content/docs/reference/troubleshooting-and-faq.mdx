@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting & FAQ
-description: Quick answers for missing tabs, $0 reports, R2 storage quotas, Custom Portal Domains DNS/SSL, Ownership Transfer & /team-access, 14-day self-serve refunds, MCP Server v1.2.0, Guided Support Tickets, and offline PWA timer support.
+description: Quick answers for missing tabs, $0 reports, R2 storage quotas, Custom Portal Domains DNS/SSL, Stripe & Square invoicing, Ownership Transfer & /team-access, 14-day self-serve refunds, MCP Server v1.2.0, Guided Support Tickets, and offline PWA timer support.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -97,6 +97,29 @@ Portal links remain active for **90 days**. When a link expires (or is within 24
 
 ---
 
+### Can I accept invoice payments with Square as well as Stripe?
+
+Yes. Open **Settings → Invoicing & payments** (`/invoices/settings`) to connect **Stripe** (Stripe Connect) and/or **Square** (Square OAuth):
+
+- **Direct merchant settlement:** Both **Stripe** and **Square** settle client invoice payments directly into your own connected merchant account.
+- **Square Checkout methods:** Clients can pay eligible invoices on Square-hosted Checkout using credit/debit **cards**, **Apple Pay**, **Google Pay**, and **Cash App Pay**, and Square Checkout also works inside Step 2 of the post-signature **Sign-Pay-Book Onboarding Rail**.
+- **Platform fee:** Matches Stripe—**1% capped at $10 USD** (waived / `$0` on charges under `$10 USD`) for non-exempt Standard Stripe and eligible US/USD Square invoice checkouts, **`$0` Basetime fee** for exempt / Plus / Founding / Complimentary accounts, and **`$0` Basetime fee** on manual payments (**Bank transfer**, **Cash**, **Check**, or **Other**). Standard Stripe and Square processing fees apply separately.
+- **Automatic webhook reconciliation:** Cryptographically verified webhooks reconcile Square payments, refunds, disputes, and OAuth disconnects automatically.
+- **Scope boundary:** Square applies to **invoicing**. **Paid booking pages (`/book/[id]`)** remain **Stripe Connect**, and **Basetime workspace subscription billing** remains **Stripe**. See [Payments, Stripe & Square](/billing-reports/payments/).
+
+---
+
+### Why isn't Square Checkout showing on an issued invoice?
+
+Check four requirements under **Settings → Invoicing & payments** (`/invoices/settings`) and on the invoice itself:
+
+1. **Active location with card processing:** On multi-location Square accounts, confirm you selected an **active Square location with credit-card processing enabled**.
+2. **Matching currency:** Square Checkout only appears when the invoice currency matches the selected Square location's currency (e.g., `USD` for a US Square location).
+3. **Active Square OAuth connection:** If Basetime access was revoked from your Square Dashboard, webhook reconciliation disables Square Checkout until you reconnect under **Settings → Invoicing & payments**.
+4. **Document holds:** An active QuickBooks **`collection_hold`** or an invoice holding only **At project completion** items pauses online checkout until resolved or released.
+
+---
+
 ### How do Ownership Transfer (`billing_payer_user_id`) and `/team-access` recovery work?
 
 - **Single active workspace per user:** Each Basetime account belongs to **one active workspace at a time**.
@@ -141,7 +164,7 @@ The public Interactive Demo ([baseti.me/demo](https://baseti.me/demo)) mounts an
 Open **Help & FAQ** (`/help`) to browse **128 built-in Helpbase articles across 16 categories** (including the dedicated `contract-templates-and-clause-library` guide covering templates, merge variables, and placeholder guards), or switch to **Guided Support Tickets** (`/help?view=support`, or `/support`):
 
 - Choose from **7 guided categories** (`Bug or issue`, `Billing & subscription`, `Account & access`, `Workflow & how-to`, `Integrations & API`, `Feature request`, `Security, privacy & legal`).
-- Under **Integrations & API**, pick from targeted subcategories including **`custom-domain`** (DNS `CNAME` to `portal.baseti.me`, `TXT` SSL verification, or custom domain routing) and **`reply-by-email`** (inbound client email threading or sender matching), alongside Google Calendar, Outlook Calendar, Stripe Connect, Webhooks, and MCP / API tokens.
+- Under **Integrations & API**, pick from targeted subcategories including **`custom-domain`** (DNS `CNAME` to `portal.baseti.me`, `TXT` SSL verification, or custom domain routing) and **`reply-by-email`** (inbound client email threading or sender matching), alongside Google Calendar, Outlook Calendar, Stripe Connect, Square, Webhooks, and MCP / API tokens.
 - Review the **3-step live Helpbase deflection** suggestions as you type.
 - Submit to receive a sequential **`SUP-1001+`** ticket ID and continue the conversation via threaded email replies.
 

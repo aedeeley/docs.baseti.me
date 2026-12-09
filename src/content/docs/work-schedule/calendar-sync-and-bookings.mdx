@@ -55,6 +55,7 @@ Open **Calendar → Calendar tools → Booking links** (or **Settings → Integr
    Set a session price (`price_cents > 0`) when charging for consultations, inspections, or paid coaching calls:
    - **With Stripe Connect connected:** Selecting a slot creates a **30-minute hold** (`pending_payment`) and sends the guest to **Stripe Checkout** (`1%` capped at `$10` USD equivalent platform fee, waived under `$10`—matching [online invoices](/billing-reports/payments/)). Bookings confirm via verified webhooks plus return-URL reconciliation; abandoned holds expire automatically.
    - **Without Stripe Connect:** Paid bookings confirm immediately with `payment_status: 'pending'` so you can invoice afterward.
+   - **Payment provider scope:** Paid booking pages use **Stripe Connect** (**Square** applies to online [invoicing](/billing-reports/payments/) only).
 
 4. **Share `/book/[id]` & capture CRM leads**
 

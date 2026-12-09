@@ -1,53 +1,73 @@
 ---
-title: Payments & Stripe
-description: Accept online payments on invoices and paid bookings via Stripe Connect (1% capped at $10 USD) or log full, partial, and offline payments with $0 Basetime fee.
+title: Payments, Stripe & Square
+description: Accept online invoice payments via Stripe Connect or Square OAuth + Square Checkout (1% capped at $10 USD, waived under $10 USD), collect paid bookings via Stripe Connect, or record manual and partial payments with $0 Basetime fee.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 
-Basetime gives client-based businesses flexible ways to collect payments—online via Stripe Checkout on both invoices and paid bookings, or offline via ACH, wire transfer, check, or cash.
+Basetime gives client-based businesses flexible ways to collect payments—online on invoices via **Stripe** (**Stripe Connect**) or **Square** (**Square OAuth + Square Checkout**), online on paid booking pages via **Stripe Connect**, or offline via **Bank transfer**, **Cash**, **Check**, or **Other**. Both Stripe and Square settle client payments directly into your own connected merchant account.
 
 ## Payment Options & Platform Fee Schedule
 
 | Method | Client Experience | Basetime Platform Fee |
 | :--- | :--- | :--- |
-| **Stripe Connect (Invoices & Paid Bookings)** | Direct Stripe-hosted Checkout (card, ACH, and Stripe-supported local methods) from `/d/[token]` invoice links, the Onboarding Rail, and paid `/book/[id]` booking pages | **1% capped at $10 USD equivalent** per online payment (**waived — $0 — on charges under $10 USD**) |
-| **Offline / Manual Ledger** | Record full or partial **Bank transfer**, **Cash**, **Check**, or **Other** payments | **$0 Basetime fee** |
+| **Stripe Connect (Invoices & Paid Bookings)** | Direct Stripe-hosted Checkout (card, ACH, and Stripe-supported local methods) from `/d/[token]` invoice links, recurring invoices, the Onboarding Rail, and paid `/book/[id]` booking pages | **1% capped at $10 USD equivalent** per online payment (**waived — $0 — on charges under $10 USD**; **$0** for exempt / Plus / Founding / Complimentary accounts) |
+| **Square OAuth + Square Checkout (Invoices)** | Direct Square-hosted Checkout (**credit/debit cards**, **Apple Pay**, **Google Pay**, and **Cash App Pay**) from `/d/[token]` invoice links, recurring invoices, and the Onboarding Rail when the invoice currency matches your selected Square location | **1% capped at $10 USD** per eligible US/USD online invoice payment (**waived — $0 — on charges under $10 USD**; **$0** for exempt / Plus / Founding / Complimentary accounts) |
+| **Offline / Manual Ledger (Invoices)** | Record full or partial **Bank transfer**, **Cash**, **Check**, or **Other** payments | **$0 Basetime fee** |
 
-*(Standard Stripe processing fees apply directly through your connected Stripe account. Card numbers and security codes execute strictly on Stripe-hosted Checkout surfaces and never touch Basetime servers.)*
+*(Standard Stripe and Square payment processing fees apply separately directly through your own merchant account. Card numbers, digital wallet credentials, and bank details execute strictly on Stripe-hosted and Square-hosted Checkout surfaces and never touch Basetime servers.)*
 
-## Setting Up Stripe Connect & Manual Payments
+<Aside type="note" title="Scope boundaries: Invoicing vs. Paid Bookings & Subscriptions">
+  - **Invoicing:** Both **Stripe** (Stripe Connect) and **Square** (Square OAuth + Square Checkout) support online invoice checkout and settle directly into your own merchant account.
+  - **Paid booking pages (`/book/[id]`):** Remain **Stripe Connect** only (see [Calendar Sync & Booking Links](/work-schedule/calendar-sync-and-bookings/)).
+  - **Basetime workspace subscription billing:** Base plans, team seats, the White-Label add-on, `/subscribe` recovery, and `/team-access` billing management remain **Stripe**.
+</Aside>
+
+## Setting Up Stripe Connect, Square OAuth & Manual Payments
 
 <Steps>
 
-1. **Connect Stripe for online invoices and paid bookings**
+1. **Connect Stripe (Stripe Connect) for online invoices and paid bookings**
 
-   Open **Settings → Business** (or **Billing → Settings** at `/invoices/settings`), click **Connect Stripe**, and complete Stripe Connect onboarding. Once verified:
+   Open **Settings → Invoicing & payments** (`/invoices/settings`), click **Connect Stripe**, and complete Stripe Connect onboarding. Once verified:
    - Eligible issued invoices automatically offer Stripe Checkout and update to **Paid** via cryptographically verified webhooks.
    - Paid booking pages (`/book/[id]`) create a **30-minute hold** and Stripe Checkout session using the exact same **1% capped at $10 USD** fee schedule (see [Calendar Sync & Booking Links](/work-schedule/calendar-sync-and-bookings/)).
 
-2. **Record or undo manual and partial payments**
+2. **Connect Square (Square OAuth) for online invoices**
 
-   Click **Record payment** on any issued invoice to log full or partial payments via **Bank transfer**, **Cash**, **Check**, or **Other**, with payment date and optional reference note. Partial payments recalculate the remaining balance automatically. If a manual payment was logged by mistake, click **Undo recording** (`reverse-payment`) on that payment row to mark it reversed and reopen the invoice balance.
+   Open **Settings → Invoicing & payments** (`/invoices/settings`), click **Connect Square**, and authorize your Square merchant account via **Square OAuth** (OAuth tokens are encrypted at rest using **AES-256-GCM** and never exposed to browsers):
+   - **Multi-location selection:** If your Square account has multiple locations, select an **active Square location with credit-card processing enabled** (you can switch your selected location anytime in **Settings → Invoicing & payments**).
+   - **Currency matching:** Square Checkout appears on issued invoices whose currency matches the selected Square location's currency (for example, `USD` for a US Square location). Invoices in a non-matching currency hide Square Checkout automatically while keeping Stripe (if connected) or manual payment recording available.
+   - **Square Checkout payment methods:** Clients pay directly on Square-hosted Checkout using **credit/debit cards**, **Apple Pay**, **Google Pay**, or **Cash App Pay**, settling straight into your Square account.
+   - **Onboarding Rail checkout:** Eligible initial invoices issued through the post-signature **Sign-Pay-Book Onboarding Rail** automatically support **Square Checkout** alongside **Stripe Checkout** (see [Contracts & Onboarding Rail](/billing-reports/contracts-and-onboarding-rail/)).
+
+3. **Record or undo manual and partial payments**
+
+   Click **Record payment** on any issued invoice to log full or partial payments via **Bank transfer**, **Cash**, **Check**, or **Other**, with payment date and optional reference note (`$0` Basetime fee). Partial payments recalculate the remaining balance automatically. If a manual payment was logged by mistake, click **Undo recording** (`reverse-payment`) on that payment row to mark it reversed and reopen the invoice balance.
 
 </Steps>
 
-## Payouts, Refunds, Disputes & Sales Tax
+## Automatic Webhook Reconciliation, Payouts, Refunds & Disputes
 
-- **Payouts & disputes:** Client payments settle directly into your connected Stripe account. Review payout schedules, respond to chargebacks/disputes, and issue refunds directly inside your **Stripe Dashboard** (linked from **Settings → Business** / `/invoices/settings`). Note that Basetime's **1% capped at $10** platform fee on Stripe Checkout is non-refundable if a charge is later refunded.
+- **Automatic webhook reconciliation (Stripe & Square):** Cryptographically verified webhooks keep Basetime invoice records synchronized automatically across both payment rails without manual status updates:
+  - **Payments:** Online invoice settlements update the invoice balance (marking it **Paid** once paid in full), immediately unlock payment-locked [Deliverables](/clients-crm/deliverables/), and emit idempotent `invoice.paid` [outbound webhooks](/developers/webhooks/) with `"provider": "stripe"` or `"provider": "square"`.
+  - **Refunds:** Refunds issued inside your **Stripe Dashboard** or **Square Dashboard** reconcile automatically onto the invoice ledger (and flag synced QuickBooks invoices for accounting review).
+  - **Disputes & chargebacks:** Open disputes and chargebacks from Stripe or Square reconcile automatically onto the invoice record and suppress automated payment reminders.
+  - **Square OAuth disconnects:** Disconnecting in **Settings → Invoicing & payments** or revoking Basetime access from your **Square Dashboard** reconciles automatically via webhook so inactive Square connections stop offering checkout links immediately.
+- **Payouts, refunds & disputes:** Client payments settle directly into your connected **Stripe** or **Square** account. Review payout schedules, respond to chargebacks/disputes, and issue refunds directly inside your **Stripe Dashboard** or **Square Dashboard** (linked from **Settings → Invoicing & payments** / `/invoices/settings`). Note that Basetime's **1% capped at $10 USD** platform fee on non-exempt online checkouts is non-refundable if a charge is later refunded.
 - **Paid booking cancellations & refunds:** Canceling a confirmed paid booking frees your calendar slot, sends `CANCEL` `.ics` notifications to both parties, and emits `booking.cancelled`—it does **not** issue an automatic Stripe refund. If a refund applies under your cancellation policy, issue it manually inside your **Stripe Dashboard**.
 - **Sales tax & seller responsibility:** You are the seller / merchant of record for client invoices and paid bookings. Configure applicable per-line tax rates, tax-inclusive pricing, and invoice terms based on your jurisdiction and business requirements.
 
 <Aside type="note">
-  Holding a completion balance on an invoice? Online Checkout and recorded payments exclude items marked **At project completion** until you click **Release completion payment** on the invoice (or release them through project offboarding).
+  Holding a completion balance on an invoice? Online Checkout (Stripe and Square) and recorded payments exclude items marked **At project completion** until you click **Release completion payment** on the invoice (or release them through project offboarding).
 </Aside>
 
 ## Optional QuickBooks Online Sync (US / USD)
 
-On active paid subscriptions (**$19/month**, **+$9/seat**, zero tier gates), you can connect a **US QuickBooks Online** company under **Settings → Billing** (`/invoices/settings`) for **one-way push (`Basetime → QuickBooks Online`)** of Customers, issued Estimates, issued Invoices, and Payments (USD, non-taxable or single tax-exclusive rate):
+On active paid subscriptions (**$19/month**, **+$9/seat**, zero tier gates), you can connect a **US QuickBooks Online** company under **Settings → Invoicing & payments** (`/invoices/settings`) for **one-way push (`Basetime → QuickBooks Online`)** of Customers, issued Estimates, issued Invoices, and Payments (USD, non-taxable or single tax-exclusive rate):
 
-- Map **Stripe payments** and **Manually recorded payments** to separate QuickBooks **Bank** or **Other Current Asset** deposit/clearing accounts so each payment rail reconciles cleanly while Basetime continues collecting payments.
+- Map **Stripe payments**, **Square payments**, and **Manually recorded payments** to separate QuickBooks **Bank** or **Other Current Asset** deposit/clearing accounts so each payment rail reconciles cleanly while Basetime continues collecting payments.
 - **Expenses stay in Basetime** (not synced to QuickBooks Online; track receipts in **Billing → Expenses** and export via the Annual Tax-Ready CSV).
-- If QuickBooks reconciliation detects an external edit, deleted record, closed book date (`BookCloseDate`), or balance mismatch, Basetime places a **`collection_hold`** that pauses new online checkout and payment reminders (while letting already-processing payments finish) until resolved at **`/integrations/quickbooks/recovery`**.
+- If QuickBooks reconciliation detects an external edit, deleted record, closed book date (`BookCloseDate`), or balance mismatch, Basetime places a **`collection_hold`** that pauses new online checkout sessions (Stripe and Square) and payment reminders (while letting already-processing payments finish) until resolved at **`/integrations/quickbooks/recovery`**.
 
 Read the full setup, dry-run historical export, and recovery walkthrough in [QuickBooks Online Sync](/billing-reports/quickbooks-online/).

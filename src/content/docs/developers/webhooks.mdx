@@ -38,7 +38,7 @@ Each webhook receives a dedicated signing secret prefixed with `whsec_`, shown *
 | `task.created` | Task created in-app (`app`), generated from a client form response (`app`), or created via MCP `create_task` (`mcp`) |
 | `task.completed` | Incomplete task transitions to `complete` via toggle/edit (`app`) or MCP `update_task` / `complete_task` (`mcp`; idempotent) |
 | `invoice.sent` | Invoice issued in-app (`app`) or auto-issued by a recurring invoice schedule (`worker`, includes `schedule_id`) |
-| `invoice.paid` | Issued invoice becomes paid in full with no disputes or refunds, via manual payment recording (`app`, includes `payment_method`) or online Stripe Checkout reconciliation (`public`, includes `provider`); fires once (idempotent) |
+| `invoice.paid` | Issued invoice becomes paid in full with no disputes or refunds, via manual payment recording (`app`, includes `payment_method`) or online Stripe Checkout or Square Checkout reconciliation (`public`, includes `provider`: `"stripe"` or `"square"`); fires once (idempotent) |
 | `booking.confirmed` | Guest confirms a booking via `/book/<id>` (`public`). Also emits `client.created` (`lead_source: "booking"`) if automatic lead creation creates a new lead |
 | `booking.cancelled` | Confirmed booking is cancelled by the host in-app (`app`, `cancelled_by: "host"`) or by the guest via their manage link (`public`, `cancelled_by: "guest"`); fires once (idempotent) |
 
@@ -94,6 +94,7 @@ Payload JSON structure (for example, `invoice.paid`):
 - **`data.source` attribution & loop protection:** Every event's `data` object includes `"source"` (`app`, `mcp`, `public`, or `worker`), making it easy to distinguish in-app actions, [MCP Server v1.2.0](/developers/api-tokens-and-mcp/) calls, public portal/form activity, and scheduled background jobs—and ignore `"source": "mcp"` events if your receiver also writes back via `/api/mcp`.
 - **Minor currency units:** Monetary amounts such as `total`, `paid_amount`, and `value_cents` are integers in minor currency units (for example, `15000` equals `$150.00` USD).
 - **Allowlisted payloads:** Outbound webhook payloads only include allowlisted fields—omitting private notes, guest phone numbers, booking manage tokens, and internal opportunity lost reasons or next-step notes.
+- **Payment provider attribution (`invoice.paid`):** Online invoice settlements emit `"provider": "stripe"` or `"provider": "square"` when `"source": "public"`, whereas manual invoice recordings include `"payment_method"` under `"source": "app"`.
 
 ## Async Delivery, Retries & 50-Item Delivery Log
 
